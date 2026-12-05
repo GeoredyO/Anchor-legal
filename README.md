@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./anchor_banner.svg" alt="ANCHOR — Proprioception, Force &amp; Mobilité 3D" width="100%" />
+  <img src="./anchor_banner.svg?v=2" alt="ANCHOR — Proprioception, Force &amp; Mobilité 3D" width="100%" />
 </p>
 
 <p align="center">
@@ -20,15 +20,32 @@
 
 ---
 
-## La proprioception, votre 6ᵉ sens
+## La proprioception & les 3 dimensions de l'espace
 
 > **Proprioception**  
 > La capacité de votre cerveau à percevoir en temps réel la position, le mouvement et la tension de chaque articulation dans les trois dimensions de l'espace — sans avoir besoin de la regarder. C'est elle qui orchestre la précision et la stabilité de vos gestes.
 
-Là où les exercices classiques restent figés sur un seul axe, **Anchor** explore les trois dimensions de votre corps pour mieux le maîtriser dans l'espace.
+### Les 3 dimensions travaillées par Anchor
 
-- **Mobilité :** la mobilité est l'amplitude dans laquelle vous possédez de la force et du contrôle. Lorsqu'une articulation manque de repères, le cerveau la verrouille par réflexe de protection : affiner votre proprioception rassure le système nerveux, lève ces freins et permet d'ancrer une mobilité durable sous tension maîtrisée.
-- **Mobilisation articulaire :** premier temps de la mobilité, la mobilisation articulaire met vos articulations en mouvement contrôlé pour éveiller leurs capteurs et ouvrir vos amplitudes sans fatigue nerveuse, avant que vos séances n'y construisent la force.
+Là où les exercices classiques restent figés sur un seul axe, **Anchor** entraîne votre corps sur ses trois plans de mouvement :
+
+1. **1ʳᵉ dimension — Avant / Arrière (plan sagittal) :** se baisser, pousser devant soi, tirer vers soi et avancer dans l'axe naturel du corps *(Goblet Squat, Soulevé Roumain, Tractions Anneaux, Pompes)*.
+2. **2ᵉ dimension — Gauche / Droite (plan frontal) :** rester solide sur un pied ou un appui, garder le bassin et le genou bien alignés *(Fente Bulgare, Gainage Latéral, Marche Chargée)*.
+3. **3ᵉ dimension — Rotation / Anti-rotation (plan transverse) :** tourner le buste avec aisance ou empêcher le dos de vriller quand une force vous tire sur le côté *(Pallof Press, Bird-Dog, Ouverture Thoracique)*.
+
+### De la mobilisation à la mobilité durable (comment tout s'enchaîne)
+
+1. **Mobilisation articulaire *(éveiller sans fatigue)* :** premier temps de la mobilité, la mobilisation articulaire met vos articulations en mouvement contrôlé pour éveiller leurs capteurs et ouvrir vos amplitudes sans fatigue nerveuse, avant que vos séances n'y construisent la force.
+2. **Mobilité *(ancrer la force dans l'amplitude)* :** la mobilité est l'amplitude dans laquelle vous possédez de la force et du contrôle. Lorsqu'une articulation manque de repères, le cerveau la verrouille par réflexe de protection : affiner votre proprioception rassure le système nerveux, lève ces freins et permet d'ancrer une mobilité durable sous tension maîtrisée.
+
+1. **1ʳᵉ dimension — Avant / Arrière (plan sagittal) :** se baisser, pousser devant soi, tirer vers soi et avancer dans l'axe naturel du corps *(Goblet Squat, Soulevé Roumain, Tractions Anneaux, Pompes)*.
+2. **2ᵉ dimension — Gauche / Droite (plan frontal) :** rester solide sur un pied ou un appui, garder le bassin et le genou bien alignés *(Fente Bulgare, Gainage Latéral, Marche Chargée)*.
+3. **3ᵉ dimension — Rotation / Anti-rotation (plan transverse) :** tourner le buste avec aisance ou empêcher le dos de vriller quand une force vous tire sur le côté *(Pallof Press, Bird-Dog, Ouverture Thoracique)*.
+
+### De la mobilisation à la mobilité durable (comment tout s'enchaîne)
+
+1. **Mobilisation articulaire *(éveiller sans fatigue)* :** premier temps de la mobilité, la mobilisation articulaire met vos articulations en mouvement contrôlé pour éveiller leurs capteurs et ouvrir vos amplitudes sans fatigue nerveuse, avant que vos séances n'y construisent la force.
+2. **Mobilité *(ancrer la force dans l'amplitude)* :** la mobilité est l'amplitude dans laquelle vous possédez de la force et du contrôle. Lorsqu'une articulation manque de repères, le cerveau la verrouille par réflexe de protection : affiner votre proprioception rassure le système nerveux, lève ces freins et permet d'ancrer une mobilité durable sous tension maîtrisée.
 
 ---
 
@@ -37,22 +54,22 @@ Là où les exercices classiques restent figés sur un seul axe, **Anchor** expl
 > Retrouvez la version interactive (cliquable en direct) sur [**https://georedyo.github.io/Anchor-legal/#ecrans**](https://georedyo.github.io/Anchor-legal/#ecrans).
 
 <p align="center">
-  <img src="./anchor_screens_preview.svg" alt="Constellation des 7 pôles moteurs, Lecteur biomécanique 2.5D et Flow Mobilité Active" width="100%" />
+  <img src="./anchor_screens_preview.svg?v=2" alt="Constellation des 7 pôles moteurs, Lecteur biomécanique 2.5D et Flow Mobilité Active" width="100%" />
 </p>
 
 ### 1. Constellation & Motricité (`7` Pôles · `91` Exercices)
 
 Anchor organise votre motricité autour de **7 pôles complémentaires** et adapte les variantes selon vos leviers morphologiques et vos fragilités :
 
-| Pôle moteur | Variantes | Exemples d'exercices | Rôle moteur |
+| Famille de mouvements | Variantes | Exemples d'exercices | Ce que ça change pour vous au quotidien |
 | :--- | :---: | :--- | :--- |
-| **Fondations** | `15` | *Bird-Dog, Dead Bug, Pallof Press, Suitcase Carry* | Stabilité rachidienne, ancrage du pied et anti-rotation 3D |
-| **Squat & Cuisses** | `22` | *Goblet Squat, Split Squat Bulgare, Hack Squat, Copenhagen Plank* | Force des jambes, alignement du genou et mobilité de hanche |
-| **Chaîne Postérieure** | `11` | *Soulevé Roumain Haltères, Hip Thrust, Nordic Curl, Turkish Get-Up* | Maîtrise de la charnière de hanche et chaîne lombaire |
-| **Tirages & Dos** | `13` | *Ring Row, Tirage Vertical, Face Pull, Rowing Unilatéral* | Contrôle scapulaire et équilibre postural des épaules |
-| **Poussées & Thorax** | `18` | *Pompes Strictes, Développé Haltères, Dips, Élévations Latérales* | Poussée horizontale/verticale avec omoplate stabilisée |
-| **Bras & Maîtrise** | `7` | *Curl Bayésien, Pushdown Poulie, Curl-to-OHP* | Contrôle fin des coudes sur amplitudes complètes |
-| **Vélocité Neurale** | `5` | *Pogo Jumps, Box Jumps, Squat Sauté, Pompes Plio* | Réactivité au sol, raideur tendineuse et coordination rapide |
+| **Fondations** | `15` | *Bird-Dog, Dead Bug, Pallof Press, Marche Chargée* | Garder le dos solide, le ventre gainé et des appuis sûrs dans tous vos gestes |
+| **Squat & Cuisses** | `22` | *Goblet Squat, Fente Bulgare, Hack Squat, Gainage Latéral* | Renforcer vos jambes en profondeur tout en gardant des genoux stables |
+| **Chaîne Postérieure** | `11` | *Soulevé Roumain Haltères, Hip Thrust, Nordic Curl* | Vous pencher et soulever sans tirer sur le bas du dos |
+| **Tirages & Dos** | `13` | *Tractions Anneaux, Tirage Vertical, Face Pull* | Redresser naturellement votre posture et sentir vos épaules plus légères |
+| **Poussées & Thorax** | `18` | *Pompes Strictes, Développé Haltères, Dips* | Pousser fort devant soi et au-dessus de la tête sans pincer les épaules |
+| **Bras & Maîtrise** | `7` | *Curl Bayésien, Poulie Triceps, Curl-to-OHP* | Renforcer vos bras et protéger vos coudes sur toute l'amplitude |
+| **Élan & Dynamisme** | `5` | *Petits Rebonds (Pogo), Sauts sur Box, Squat Sauté* | Retrouver du rebond, des appuis vifs et de la réactivité dans vos sports |
 
 ### 2. Lecteur biomécanique 2.5D & Tempo (`3·0·1·0`)
 Guidage vocal et rythmique en temps réel avec silhouette articulée calibrée sur vos segments, ajustement de charge par paliers (`2.0` / `2.5 kg`), ressenti de série en un tap (*Facile / Juste bien / Très intense / À l'échec*) et compatibilité audio avec votre musique.
