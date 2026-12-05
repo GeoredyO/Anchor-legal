@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="100%" role="img" aria-label="Anchor — Proprioception, Force &amp; Mobilité 3D">
+  <defs>
+    <radialGradient id="bgGlow" cx="22%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#9D4EDD" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#0C0914" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="goldGlow" cx="85%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wordmarkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F3F1F8"/>
+      <stop offset="52%" stop-color="#C77DFF"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9D4EDD"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="250" rx="22" fill="#000000"/>
+  <rect width="960" height="250" rx="22" fill="url(#bgGlow)"/>
+  <rect width="960" height="250" rx="22" fill="url(#goldGlow)"/>
+  <rect x="1" y="1" width="958" height="248" rx="21" fill="none" stroke="#9D4EDD" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Grille spatiale 3D subtile -->
+  <g stroke="#9D4EDD" stroke-opacity="0.09" stroke-width="1">
+    <line x1="0" y1="62" x2="960" y2="62"/>
+    <line x1="0" y1="125" x2="960" y2="125"/>
+    <line x1="0" y1="188" x2="960" y2="188"/>
+    <line x1="280" y1="0" x2="280" y2="250"/>
+    <line x1="620" y1="0" x2="620" y2="250"/>
+  </g>
+
+  <!-- Gyroscope / Emblème Anchor 3D animé -->
+  <g transform="translate(135, 125)">
+    <!-- Halo respirant -->
+    <circle r="76" fill="#9D4EDD" fill-opacity="0.08">
+      <animate attributeName="r" values="70;82;70" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="fill-opacity" values="0.06;0.16;0.06" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Orbite axe X -->
+    <ellipse rx="68" ry="26" fill="none" stroke="url(#ringGrad)" stroke-width="1.8" stroke-opacity="0.8">
+      <animateTransform attributeName="transform" type="rotate" from="24" to="384" dur="14s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Orbite axe Y -->
+    <ellipse rx="68" ry="26" fill="none" stroke="#D4AF37" stroke-width="1.4" stroke-opacity="0.65" stroke-dasharray="6 5">
+      <animateTransform attributeName="transform" type="rotate" from="-38" to="-398" dur="18s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Orbite axe Z -->
+    <circle r="50" fill="#0C0914" fill-opacity="0.88" stroke="#9D4EDD" stroke-opacity="0.55" stroke-width="1.5"/>
+
+    <!-- Emblème géométrique Anchor -->
+    <path d="M0 -28 L0 26" stroke="#F3F1F8" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="0" cy="-28" r="6" fill="none" stroke="#D4AF37" stroke-width="2.6"/>
+    <line x1="-15" y1="-10" x2="15" y2="-10" stroke="#9D4EDD" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-24 10 C-18 26, -8 30, 0 26 C8 30, 18 26, 24 10" fill="none" stroke="#F3F1F8" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="0" cy="26" r="3.5" fill="#10B981">
+      <animate attributeName="r" values="3;4.5;3" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Bloc Titre & Wordmark stylisé -->
+  <g transform="translate(245, 76)">
+    <rect x="0" y="-22" width="248" height="24" rx="12" fill="#9D4EDD" fill-opacity="0.18" stroke="#9D4EDD" stroke-opacity="0.45"/>
+    <circle cx="15" cy="-10" r="3.5" fill="#10B981">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="27" y="-6" fill="#D4AF37" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6">ENTRAÎNEMENT GUIDÉ 3D</text>
+
+    <text x="0" y="54" fill="url(#wordmarkGrad)" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="14">ANCHOR</text>
+
+    <text x="2" y="88" fill="#F3F1F8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">Réveillez votre 6ᵉ sens : la proprioception.</text>
+    <text x="2" y="114" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">Force · Mobilité durable · Guidage vocal &amp; biomécanique 2.5D · 100 % privé sur votre appareil</text>
+
+    <!-- Pilules rapides -->
+    <g transform="translate(0, 130)">
+      <rect width="124" height="26" rx="13" fill="#0C0914" stroke="#9D4EDD" stroke-opacity="0.5"/>
+      <text x="62" y="17" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">91 Exercices 3D</text>
+
+      <rect x="134" width="136" height="26" rx="13" fill="#0C0914" stroke="#D4AF37" stroke-opacity="0.5"/>
+      <text x="202" y="17" text-anchor="middle" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Flows Mobilité 3–15 min</text>
+
+      <rect x="280" width="142" height="26" rx="13" fill="#0C0914" stroke="#10B981" stroke-opacity="0.5"/>
+      <text x="351" y="17" text-anchor="middle" fill="#6EE7B7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Coffre AES-256 Local</text>
+    </g>
+  </g>
+</svg>
