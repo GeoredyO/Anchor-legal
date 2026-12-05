@@ -700,9 +700,88 @@
       50% { opacity: 0.45; transform: scale(0.82); }
     }
 
+    /* ================= ÉCHELLE DE PROPRIOCEPTION ================= */
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .ladder-card {
+      background: var(--surface);
+      border: 1px solid rgba(157, 78, 221, 0.28);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .ladder-card h3 {
+      font-size: 1.04rem;
+      margin-bottom: 12px;
+    }
+    .ladder-steps {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+    .ladder-step {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .ladder-step.peak {
+      border-color: rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.06);
+    }
+    .ladder-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(157, 78, 221, 0.36);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .ladder-step.peak .ladder-badge {
+      color: #fde68a;
+      border-color: rgba(212, 175, 55, 0.55);
+      background: rgba(212, 175, 55, 0.12);
+    }
+    .ladder-step strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+      color: var(--text);
+    }
+    .ladder-step span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .ladder-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(157, 78, 221, 0.08);
+      border: 1px solid rgba(157, 78, 221, 0.3);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .ladder-note strong {
+      color: var(--text);
+    }
+
     @media (max-width: 960px) {
       .hero, .vault-banner { grid-template-columns: 1fr; }
-      .defs-grid, .phones-grid, .phones-grid--two, .legal-grid { grid-template-columns: 1fr; }
+      .defs-grid, .ladder-grid, .phones-grid, .phones-grid--two, .legal-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -901,6 +980,90 @@
       </div>
     </section>
 
+    <section id="progression-proprio">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Échelle de Proprioception · Du guidé au libre</span>
+          <h2>Progresser palier par palier (Niveaux 1 à 5)</h2>
+        </div>
+        <p class="section-note">Chaque exercice est noté de 1 (geste guidé et stable) à 5 (mouvement libre exigeant pour l'équilibre). Anchor vous place au bon palier, sans jamais sauter d'étape.</p>
+      </div>
+
+      <div class="ladder-grid">
+        <article class="ladder-card">
+          <h3>Haut du corps · Vers les Tractions aux anneaux libres (Niv. 5/5)</h3>
+          <ol class="ladder-steps">
+            <li class="ladder-step">
+              <span class="ladder-badge">Niv. 2</span>
+              <div>
+                <strong>Tirage vertical guidé (ou tirage poitrine appuyée)</strong>
+                <span>Assis et stabilisé, pour apprendre à sentir et engager son dos sans porter tout son poids.</span>
+              </div>
+            </li>
+            <li class="ladder-step">
+              <span class="ladder-badge">Niv. 3</span>
+              <div>
+                <strong>Tractions assistées à l'élastique</strong>
+                <span>Premier mouvement suspendu, allégé pour apprivoiser la trajectoire et le gainage.</span>
+              </div>
+            </li>
+            <li class="ladder-step">
+              <span class="ladder-badge">Niv. 4</span>
+              <div>
+                <strong>Tractions strictes sur barre fixe</strong>
+                <span>Poids de corps complet, montée et descente maîtrisées sans élan.</span>
+              </div>
+            </li>
+            <li class="ladder-step peak">
+              <span class="ladder-badge">Niv. 5</span>
+              <div>
+                <strong>Tractions aux anneaux libres</strong>
+                <span>Les anneaux bougent dans toutes les directions : épaules, poignets et tronc stabilisent chaque centimètre.</span>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <article class="ladder-card">
+          <h3>Bas du corps · Vers le Squat Bulgare (Niv. 5/5)</h3>
+          <ol class="ladder-steps">
+            <li class="ladder-step">
+              <span class="ladder-badge">Niv. 2</span>
+              <div>
+                <strong>Presse à cuisses ou Squat guidé</strong>
+                <span>Bâtir la force des jambes sur un appui rassurant et parfaitement stable.</span>
+              </div>
+            </li>
+            <li class="ladder-step">
+              <span class="ladder-badge">Niv. 4</span>
+              <div>
+                <strong>Goblet Squat</strong>
+                <span>Un poids tenu devant la poitrine sert de contrepoids naturel pour garder le buste droit et descendre proprement.</span>
+              </div>
+            </li>
+            <li class="ladder-step">
+              <span class="ladder-badge">Niv. 4+</span>
+              <div>
+                <strong>Squat Bulgare au poids du corps</strong>
+                <span>Pied arrière sur banc, sans charge, pour apprivoiser l'équilibre sur une jambe.</span>
+              </div>
+            </li>
+            <li class="ladder-step peak">
+              <span class="ladder-badge">Niv. 5</span>
+              <div>
+                <strong>Squat Bulgare chargé</strong>
+                <span>Force, profondeur et stabilité complète sur une jambe.</span>
+              </div>
+            </li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="ladder-note">
+        <strong>Comment Anchor vous fait évoluer :</strong> dès que vos séances confirment un geste fluide (rythme respecté, ressenti maîtrisé et appuis solides), la Constellation débloque le palier suivant de la même famille — jamais trop tôt, jamais au hasard.
+      </div>
+    </section>
+
     <section id="ecrans">
       <div class="section-head">
         <div>
@@ -1003,7 +1166,7 @@
         <div class="phone-frame">
           <div class="phone-screen">
             <div class="notch"></div>
-            <div class="screen-kicker">Motricité · 7 Pôles · 91 Exercices</div>
+            <div class="screen-kicker">Motricité · 7 Pôles · Répertoire évolutif</div>
             <div class="screen-title">Constellation</div>
 
             <div class="ui-card" style="text-align:center;">
@@ -1024,31 +1187,31 @@
                     <circle r="13" fill="#9d4edd" fill-opacity="0.38" stroke="#d4af37" stroke-width="1.8">
                       <animate attributeName="r" values="11.5;14;11.5" dur="3s" repeatCount="indefinite"/>
                     </circle>
-                    <text y="3.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">15</text>
+                    <circle cx="0" cy="0" r="2.6" fill="#ffffff"/>
                   </g>
                   <g class="pole-node" data-pole="squat">
                     <circle cx="0" cy="-60" r="10.5" fill="#10b981" fill-opacity="0.28" stroke="#10b981" stroke-width="1.5"/>
-                    <text x="0" y="-56.5" text-anchor="middle" fill="#6ee7b7" font-size="8" font-weight="700">22</text>
+                    <circle cx="0" cy="-60" r="2.6" fill="#6ee7b7"/>
                   </g>
                   <g class="pole-node" data-pole="hinge">
                     <circle cx="54" cy="-30" r="9.5" fill="#d4af37" fill-opacity="0.25" stroke="#d4af37" stroke-width="1.5"/>
-                    <text x="54" y="-26.5" text-anchor="middle" fill="#fde68a" font-size="8" font-weight="700">11</text>
+                    <circle cx="54" cy="-30" r="2.6" fill="#fde68a"/>
                   </g>
                   <g class="pole-node" data-pole="pull">
                     <circle cx="54" cy="30" r="9.5" fill="#3b82f6" fill-opacity="0.25" stroke="#60a5fa" stroke-width="1.5"/>
-                    <text x="54" y="33.5" text-anchor="middle" fill="#93c5fd" font-size="8" font-weight="700">13</text>
+                    <circle cx="54" cy="30" r="2.6" fill="#93c5fd"/>
                   </g>
                   <g class="pole-node" data-pole="push">
                     <circle cx="0" cy="60" r="10" fill="#9d4edd" fill-opacity="0.28" stroke="#c77dff" stroke-width="1.5"/>
-                    <text x="0" y="63.5" text-anchor="middle" fill="#e9d8fd" font-size="8" font-weight="700">18</text>
+                    <circle cx="0" cy="60" r="2.6" fill="#e9d8fd"/>
                   </g>
                   <g class="pole-node" data-pole="arms">
                     <circle cx="-54" cy="30" r="9" fill="#d4af37" fill-opacity="0.24" stroke="#d4af37" stroke-width="1.5"/>
-                    <text x="-54" y="33.5" text-anchor="middle" fill="#fde68a" font-size="8" font-weight="700">7</text>
+                    <circle cx="-54" cy="30" r="2.6" fill="#fde68a"/>
                   </g>
                   <g class="pole-node" data-pole="velocity">
                     <circle cx="-54" cy="-30" r="9" fill="#10b981" fill-opacity="0.24" stroke="#10b981" stroke-width="1.5"/>
-                    <text x="-54" y="-26.5" text-anchor="middle" fill="#6ee7b7" font-size="8" font-weight="700">5</text>
+                    <circle cx="-54" cy="-30" r="2.6" fill="#6ee7b7"/>
                   </g>
                 </g>
               </svg>
@@ -1066,7 +1229,7 @@
 
             <div class="pole-detail">
               <div>
-                <strong id="poleTitle">Fondations · 15 variantes</strong>
+                <strong id="poleTitle">Fondations · Répertoire évolutif</strong>
                 <div class="pole-exos" id="poleExos">Bird-Dog, Dead Bug, Pallof Press, Suitcase Carry</div>
               </div>
               <div class="pole-role" id="poleRole">Garder le dos solide, le ventre gainé et des appuis sûrs dans tous vos mouvements du quotidien.</div>
@@ -1293,37 +1456,37 @@
     (function () {
       var poles = {
         foundation: {
-          title: 'Fondations · 15 variantes',
+          title: 'Fondations · Répertoire évolutif',
           exos: 'Bird-Dog, Dead Bug, Pallof Press, Marche Chargée, Pont Fessier',
           role: 'Garder le dos solide, le ventre gainé et des appuis sûrs dans tous vos mouvements du quotidien.'
         },
         squat: {
-          title: 'Squat & Cuisses · 22 variantes',
+          title: 'Squat & Cuisses · Répertoire évolutif',
           exos: 'Goblet Squat, Fente Bulgare, Hack Squat, Gainage Latéral',
           role: 'Renforcer vos jambes en profondeur tout en gardant des genoux stables et des hanches souples.'
         },
         hinge: {
-          title: 'Chaîne Postérieure · 11 variantes',
+          title: 'Chaîne Postérieure · Répertoire évolutif',
           exos: 'Soulevé Roumain Haltères, Hip Thrust, Nordic Curl, Relever Turc',
           role: 'Apprendre à vous pencher et soulever sans tirer sur le bas du dos, avec des fessiers et un arrière de cuisse forts.'
         },
         pull: {
-          title: 'Tirages & Dos · 13 variantes',
+          title: 'Tirages & Dos · Répertoire évolutif',
           exos: 'Tractions Anneaux, Tirage Vertical, Face Pull, Rowing Unilatéral',
           role: 'Redresser naturellement votre dos, ouvrir la poitrine et sentir vos épaules légères et équilibrées.'
         },
         push: {
-          title: 'Poussées & Thorax · 18 variantes',
+          title: 'Poussées & Thorax · Répertoire évolutif',
           exos: 'Pompes Strictes, Développé Haltères, Dips, Élévations Latérales',
           role: 'Pousser fort devant soi et au-dessus de la tête sans jamais pincer les épaules.'
         },
         arms: {
-          title: 'Bras & Maîtrise · 7 variantes',
+          title: 'Bras & Maîtrise · Répertoire évolutif',
           exos: 'Curl Incliné, Curl Bayésien, Poulie Triceps, Curl-to-OHP',
           role: 'Renforcer vos bras et protéger vos coudes en maîtrisant chaque geste du début à la fin.'
         },
         velocity: {
-          title: 'Élan & Dynamisme · 5 variantes',
+          title: 'Élan & Dynamisme · Répertoire évolutif',
           exos: 'Petits Rebonds (Pogo), Sauts sur Box, Squat Sauté, Pompes Dynamiques',
           role: 'Retrouver du rebond, des appuis vifs et de la réactivité pour vos sports et vos déplacements.'
         }
@@ -1509,7 +1672,7 @@
         },
         advanced: {
           title: 'Maîtrise Technique & Force activé',
-          desc: 'Tout le répertoire des 91 exercices est accessible, avec progression adaptée aux charges élevées.'
+          desc: 'Tout le répertoire évolutif d\'Anchor est accessible, avec progression adaptée aux charges élevées.'
         }
       };
 

@@ -31,7 +31,7 @@
 
     <g transform="translate(0, 166)">
       <rect width="144" height="26" rx="13" fill="#0C0914" stroke="#9D4EDD" stroke-opacity="0.5"/>
-      <text x="72" y="17" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">7 Pôles · 91 Exercices</text>
+      <text x="72" y="17" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">7 Pôles · Évolutif</text>
 
       <rect x="154" width="142" height="26" rx="13" fill="#0C0914" stroke="#D4AF37" stroke-opacity="0.5"/>
       <text x="225" y="17" text-anchor="middle" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Flows Mobilité 3–15 min</text>

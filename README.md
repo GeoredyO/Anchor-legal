@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./anchor_banner.svg?v=2" alt="ANCHOR — Proprioception, Force &amp; Mobilité 3D" width="100%" />
+  <img src="./anchor_banner.svg?v=3" alt="ANCHOR — Proprioception, Force &amp; Mobilité 3D" width="100%" />
 </p>
 
 <p align="center">
@@ -7,12 +7,12 @@
 </p>
 
 <p align="center">
-  <!-- <strong>« Tout le monde a le droit de se sentir libre de ses mouvements. »</strong><br />-->
-  <strong><em>Permettez à votre cerveau de se reconnecter à chacun de vos mouvements.</em></strong>
+  <strong>« Tout le monde a le droit de se sentir libre de ses mouvements. »</strong><br />
+  <em>Permettez à votre cerveau de se reconnecter à chacun de vos mouvements.</em>
 </p>
 
 <p align="center">
-  <a href="https://georedyo.github.io/Anchor-legal/"><strong>Démo Interactive des Écrans</strong></a> ·
+  <a href="https://georedyo.github.io/Anchor-legal/"><strong>Ouvrir le site interactif complet (GitHub Pages)</strong></a> ·
   <a href="https://georedyo.github.io/Anchor-legal/privacy.html">Politique de Confidentialité</a> ·
   <a href="https://georedyo.github.io/Anchor-legal/terms.html">Conditions d'Utilisation</a> ·
   <a href="mailto:support.anchor@etik.com">Support</a>
@@ -51,6 +51,23 @@ Là où les exercices classiques restent figés sur un seul axe, **Anchor** entr
 1. **Mobilisation articulaire *(éveiller sans fatigue)* :** premier temps de la mobilité, la mobilisation articulaire met vos articulations en mouvement contrôlé pour éveiller leurs capteurs et ouvrir vos amplitudes sans fatigue nerveuse, avant que vos séances n'y construisent la force.
 2. **Mobilité *(ancrer la force dans l'amplitude)* :** la mobilité est l'amplitude dans laquelle vous possédez de la force et du contrôle. Lorsqu'une articulation manque de repères, le cerveau la verrouille par réflexe de protection : affiner votre proprioception rassure le système nerveux, lève ces freins et permet d'ancrer une mobilité durable sous tension maîtrisée.
 
+### Progresser palier par palier (Niveaux de proprioception 1 à 5)
+
+Chaque exercice est noté de **1** *(geste guidé et stable)* à **5** *(mouvement libre exigeant pour l'équilibre)*. Anchor vous place au bon palier, sans jamais sauter d'étape :
+
+- **Haut du corps — Vers les Tractions aux anneaux libres (`Niv. 5/5`) :**
+  1. **`Niv. 2` — Tirage vertical guidé *(ou tirage poitrine appuyée)* :** assis et stabilisé, pour apprendre à sentir et engager son dos sans porter tout son poids.
+  2. **`Niv. 3` — Tractions assistées à l'élastique :** premier mouvement suspendu, allégé pour apprivoiser la trajectoire et le gainage.
+  3. **`Niv. 4` — Tractions strictes sur barre fixe :** poids de corps complet, montée et descente maîtrisées sans élan.
+  4. **`Niv. 5` — Tractions aux anneaux libres :** les anneaux bougent dans toutes les directions — épaules, poignets et tronc stabilisent chaque centimètre.
+- **Bas du corps — Vers le Squat Bulgare (`Niv. 5/5`) :**
+  1. **`Niv. 2` — Presse à cuisses ou Squat guidé :** bâtir la force des jambes sur un appui rassurant et parfaitement stable.
+  2. **`Niv. 4` — Goblet Squat :** un poids tenu devant la poitrine sert de contrepoids naturel pour garder le buste droit et descendre proprement.
+  3. **`Niv. 4+` — Squat Bulgare au poids du corps :** pied arrière sur banc, sans charge, pour apprivoiser l'équilibre sur une jambe.
+  4. **`Niv. 5` — Squat Bulgare chargé :** force, profondeur et stabilité complète sur une jambe.
+
+> **Comment Anchor vous fait évoluer :** dès que vos séances confirment un geste fluide (rythme respecté, ressenti maîtrisé et appuis solides), la Constellation débloque le palier suivant de la même famille — jamais trop tôt, jamais au hasard.
+
 ---
 
 ## Calibré sur votre intention et votre niveau
@@ -62,7 +79,7 @@ Avant même votre première séance, Anchor s'ajuste à ce que vous recherchez e
 </p>
 
 - **Selon votre intention :** *Affiner sa Silhouette* · *Préserver le Dos & la Posture* · *Santé Articulaire & Longévité* · *Hypertrophie Proprioceptive*.
-- **Selon votre niveau :** *Initiation & Reprise* (guidage renforcé, zéro jargon) · *Pratiquant Régulier* (enchaînements rythmés) · *Maîtrise Technique & Force* (répertoire complet des 91 exercices).
+- **Selon votre niveau :** *Initiation & Reprise* (guidage renforcé, zéro jargon) · *Pratiquant Régulier* (enchaînements rythmés) · *Maîtrise Technique & Force* (accès à tout le répertoire évolutif).
 - **En option — Transfert sportif & Mouvements clés :** vous pratiquez un sport (ou vous vous en inspirez : course, raquette, escalade, natation, combat…) ou vous rêvez de débloquer un mouvement clé (première traction, squat sur une jambe, dips…) ? Choisissez jusqu'à 2 sports ou 2 mouvements clés : Anchor intègre automatiquement les étapes progressives dans vos séances.
 
 ---
@@ -72,22 +89,22 @@ Avant même votre première séance, Anchor s'ajuste à ce que vous recherchez e
 > Retrouvez la version interactive complète (cliquable en direct) sur [**https://georedyo.github.io/Anchor-legal/#ecrans**](https://georedyo.github.io/Anchor-legal/#ecrans).
 
 <p align="center">
-  <img src="./anchor_screens_preview.svg?v=3" alt="Constellation des 7 pôles moteurs, Lecteur biomécanique 2.5D et Flow Mobilité Active" width="100%" />
+  <img src="./anchor_screens_preview.svg?v=4" alt="Constellation des 7 pôles moteurs, Lecteur biomécanique 2.5D et Flow Mobilité Active" width="100%" />
 </p>
 
-### 1. Constellation & Motricité (`7` Pôles · `91` Exercices)
+### 1. Constellation & Motricité (7 Pôles · Catalogue évolutif)
 
-Anchor organise votre motricité autour de **7 pôles complémentaires** et adapte les variantes selon vos leviers morphologiques et vos fragilités :
+Anchor organise votre motricité autour de **7 pôles complémentaires** au sein d'un **catalogue évolutif** qui s'enrichit au fil des mises à jour, en adaptant chaque variante à vos leviers morphologiques et à vos fragilités :
 
-| Famille de mouvements | Variantes | Exemples d'exercices | Ce que ça change pour vous au quotidien |
-| :--- | :---: | :--- | :--- |
-| **Fondations** | `15` | *Bird-Dog, Dead Bug, Pallof Press, Marche Chargée* | Garder le dos solide, le ventre gainé et des appuis sûrs dans tous vos gestes |
-| **Squat & Cuisses** | `22` | *Goblet Squat, Fente Bulgare, Hack Squat, Gainage Latéral* | Renforcer vos jambes en profondeur tout en gardant des genoux stables |
-| **Chaîne Postérieure** | `11` | *Soulevé Roumain Haltères, Hip Thrust, Nordic Curl* | Vous pencher et soulever sans tirer sur le bas du dos |
-| **Tirages & Dos** | `13` | *Tractions Anneaux, Tirage Vertical, Face Pull* | Redresser naturellement votre posture et sentir vos épaules plus légères |
-| **Poussées & Thorax** | `18` | *Pompes Strictes, Développé Haltères, Dips* | Pousser fort devant soi et au-dessus de la tête sans pincer les épaules |
-| **Bras & Maîtrise** | `7` | *Curl Bayésien, Poulie Triceps, Curl-to-OHP* | Renforcer vos bras et protéger vos coudes sur toute l'amplitude |
-| **Élan & Dynamisme** | `5` | *Petits Rebonds (Pogo), Sauts sur Box, Squat Sauté* | Retrouver du rebond, des appuis vifs et de la réactivité dans vos sports |
+| Famille de mouvements | Exemples d'exercices | Ce que ça change pour vous au quotidien |
+| :--- | :--- | :--- |
+| **Fondations** | *Bird-Dog, Dead Bug, Pallof Press, Marche Chargée* | Garder le dos solide, le ventre gainé et des appuis sûrs dans tous vos gestes |
+| **Squat & Cuisses** | *Goblet Squat, Fente Bulgare, Hack Squat, Gainage Latéral* | Renforcer vos jambes en profondeur tout en gardant des genoux stables |
+| **Chaîne Postérieure** | *Soulevé Roumain Haltères, Hip Thrust, Nordic Curl* | Vous pencher et soulever sans tirer sur le bas du dos |
+| **Tirages & Dos** | *Tractions Anneaux, Tirage Vertical, Face Pull* | Redresser naturellement votre posture et sentir vos épaules plus légères |
+| **Poussées & Thorax** | *Pompes Strictes, Développé Haltères, Dips* | Pousser fort devant soi et au-dessus de la tête sans pincer les épaules |
+| **Bras & Maîtrise** | *Curl Bayésien, Poulie Triceps, Curl-to-OHP* | Renforcer vos bras et protéger vos coudes sur toute l'amplitude |
+| **Élan & Dynamisme** | *Petits Rebonds (Pogo), Sauts sur Box, Squat Sauté* | Retrouver du rebond, des appuis vifs et de la réactivité dans vos sports |
 
 ### 2. Lecteur biomécanique 2.5D & Tempo (`3·0·1·0`)
 Guidage vocal et rythmique en temps réel avec silhouette articulée calibrée sur vos segments, ajustement de charge par paliers (`2.0` / `2.5 kg`), ressenti de série en un tap (*Facile / Juste bien / Très intense / À l'échec*) et compatibilité audio avec votre musique.

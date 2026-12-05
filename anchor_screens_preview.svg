@@ -21,7 +21,7 @@
     <rect x="97" y="18" width="84" height="16" rx="8" fill="#151022"/>
     <circle cx="163" cy="26" r="2.5" fill="#9D4EDD"/>
 
-    <text x="26" y="56" fill="#D4AF37" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.3">MOTRICITÉ · 7 PÔLES · 91 EXERCICES</text>
+    <text x="26" y="56" fill="#D4AF37" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.3">MOTRICITÉ · 7 PÔLES · ÉVOLUTIF</text>
     <text x="26" y="77" fill="#F3F1F8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Constellation</text>
 
     <!-- Graphe Constellation 7 pôles -->
@@ -39,41 +39,41 @@
         <line x1="0" y1="0" x2="-60" y2="33"/>
         <line x1="0" y1="0" x2="-60" y2="-33"/>
       </g>
-      <!-- Pôle 1 central : Fondations (15) -->
+      <!-- Pôle 1 central : Fondations -->
       <circle r="13" fill="#9D4EDD" fill-opacity="0.35" stroke="#D4AF37" stroke-width="2">
         <animate attributeName="r" values="11.5;14;11.5" dur="3s" repeatCount="indefinite"/>
       </circle>
-      <text x="0" y="3.5" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="800">15</text>
+      <circle cx="0" cy="0" r="2.6" fill="#FFFFFF"/>
       <text x="0" y="24" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700">Fondations</text>
 
-      <!-- Pôle 2 : Squat (22) -->
+      <!-- Pôle 2 : Squat -->
       <circle cx="0" cy="-66" r="10" fill="#10B981" fill-opacity="0.28" stroke="#10B981" stroke-width="1.6"/>
-      <text x="0" y="-62.5" text-anchor="middle" fill="#6EE7B7" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700">22</text>
+      <circle cx="0" cy="-66" r="2.6" fill="#6EE7B7"/>
       <text x="0" y="-81" text-anchor="middle" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="8">Squat</text>
 
-      <!-- Pôle 3 : Ch. Postérieure (11) -->
+      <!-- Pôle 3 : Ch. Postérieure -->
       <circle cx="60" cy="-33" r="9.5" fill="#D4AF37" fill-opacity="0.25" stroke="#D4AF37" stroke-width="1.6"/>
-      <text x="60" y="-29.5" text-anchor="middle" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700">11</text>
+      <circle cx="60" cy="-33" r="2.6" fill="#FDE68A"/>
       <text x="68" y="-45" text-anchor="middle" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="7.5">Ch. Post.</text>
 
-      <!-- Pôle 4 : Tirages (13) -->
+      <!-- Pôle 4 : Tirages -->
       <circle cx="60" cy="33" r="9.5" fill="#3B82F6" fill-opacity="0.25" stroke="#60A5FA" stroke-width="1.6"/>
-      <text x="60" y="36.5" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700">13</text>
+      <circle cx="60" cy="33" r="2.6" fill="#93C5FD"/>
       <text x="66" y="52" text-anchor="middle" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="7.5">Tirages</text>
 
-      <!-- Pôle 5 : Poussées (18) -->
+      <!-- Pôle 5 : Poussées -->
       <circle cx="0" cy="66" r="10" fill="#9D4EDD" fill-opacity="0.28" stroke="#C77DFF" stroke-width="1.6"/>
-      <text x="0" y="69.5" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700">18</text>
+      <circle cx="0" cy="66" r="2.6" fill="#E9D8FD"/>
       <text x="0" y="86" text-anchor="middle" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="8">Poussées</text>
 
-      <!-- Pôle 6 : Bras & Maîtrise (7) -->
+      <!-- Pôle 6 : Bras & Maîtrise -->
       <circle cx="-60" cy="33" r="9" fill="#D4AF37" fill-opacity="0.24" stroke="#D4AF37" stroke-width="1.5"/>
-      <text x="-60" y="36.5" text-anchor="middle" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700">7</text>
+      <circle cx="-60" cy="33" r="2.6" fill="#FDE68A"/>
       <text x="-64" y="52" text-anchor="middle" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="7.5">Bras</text>
 
-      <!-- Pôle 7 : Vélocité (5) -->
+      <!-- Pôle 7 : Vélocité -->
       <circle cx="-60" cy="-33" r="9" fill="#10B981" fill-opacity="0.24" stroke="#10B981" stroke-width="1.5"/>
-      <text x="-60" y="-29.5" text-anchor="middle" fill="#6EE7B7" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="700">5</text>
+      <circle cx="-60" cy="-33" r="2.6" fill="#6EE7B7"/>
       <text x="-64" y="-45" text-anchor="middle" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="7.5">Vélocité</text>
     </g>
 
