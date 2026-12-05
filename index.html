@@ -2373,6 +2373,20 @@
     </footer>
   </div>
 
+  <dialog class="beta-modal" id="betaModal" aria-labelledby="betaModalTitle">
+    <div class="beta-modal-head">
+      <h3 id="betaModalTitle">Rejoindre la bêta ANCHOR</h3>
+      <button class="beta-modal-close" id="betaModalClose" type="button" aria-label="Fermer">&times;</button>
+    </div>
+    <p class="beta-modal-desc">Envoyez votre demande à notre adresse support en précisant si vous êtes sur iOS ou Android :</p>
+    <code class="beta-modal-email">support.anchor@etik.com</code>
+    <div class="beta-modal-actions">
+      <a class="btn btn-primary" id="betaMailtoLink" href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20rejoindre%20la%20b%C3%AAta%20priv%C3%A9e%20ANCHOR.%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20iOS%20%2F%20Android">Ouvrir mon application mail</a>
+      <button class="btn btn-ghost" id="betaCopyBtn" type="button">Copier support.anchor@etik.com</button>
+    </div>
+    <div class="beta-copy-feedback" id="betaCopyFeedback" aria-live="polite"></div>
+  </dialog>
+
   <script>
     (function () {
       var poles = {
@@ -3082,6 +3096,7 @@
 
       document.querySelectorAll('[data-beta-cta]').forEach(function (cta) {
         cta.addEventListener('click', function (e) {
+          if (!betaModal) return;
           e.preventDefault();
           openBetaModal();
         });
@@ -3124,19 +3139,5 @@
       }
     })();
   </script>
-
-  <dialog class="beta-modal" id="betaModal" aria-labelledby="betaModalTitle">
-    <div class="beta-modal-head">
-      <h3 id="betaModalTitle">Rejoindre la bêta ANCHOR</h3>
-      <button class="beta-modal-close" id="betaModalClose" type="button" aria-label="Fermer">&times;</button>
-    </div>
-    <p class="beta-modal-desc">Envoyez votre demande à notre adresse support en précisant si vous êtes sur iOS ou Android :</p>
-    <code class="beta-modal-email">support.anchor@etik.com</code>
-    <div class="beta-modal-actions">
-      <a class="btn btn-primary" id="betaMailtoLink" href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20rejoindre%20la%20b%C3%AAta%20priv%C3%A9e%20ANCHOR.%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20iOS%20%2F%20Android">Ouvrir mon application mail</a>
-      <button class="btn btn-ghost" id="betaCopyBtn" type="button">Copier support.anchor@etik.com</button>
-    </div>
-    <div class="beta-copy-feedback" id="betaCopyFeedback" aria-live="polite"></div>
-  </dialog>
 </body>
 </html>
