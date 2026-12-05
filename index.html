@@ -1239,16 +1239,65 @@
       font-weight: 800;
     }
 
-    .science-strip {
-      margin-top: 64px;
-      padding-top: 40px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    .science-accordion {
+      margin-top: 44px;
+      background: #08060d;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .science-summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 56px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .science-summary::-webkit-details-marker { display: none; }
+    .science-summary-kicker {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 2px;
+    }
+    .science-summary-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .science-summary-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--lavender);
+      background: rgba(76, 29, 149, 0.34);
+      border: 1px solid rgba(199, 125, 255, 0.32);
+      border-radius: 999px;
+      padding: 6px 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .science-summary:hover .science-summary-pill { border-color: var(--accent-soft); }
+    .science-pill-close { display: none; }
+    .science-accordion[open] .science-pill-open { display: none; }
+    .science-accordion[open] .science-pill-close { display: inline; }
+    .science-accordion[open] .science-summary {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .science-accordion-body {
+      padding: 20px 22px 24px;
     }
     .science-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 36px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
     .science-ref {
       font-size: 0.92rem;
@@ -1662,6 +1711,8 @@
       .ladder-family-btn { flex: 1 1 100%; text-align: left; }
       .transfer-card { padding: 18px; }
       .transfer-chip { min-height: 48px; }
+      .science-summary { flex-wrap: wrap; padding: 16px; }
+      .science-accordion-body { padding: 16px; }
     }
     @media (max-width: 400px) {
       .mob-zones { flex-wrap: wrap; justify-content: center; gap: 6px; }
@@ -1780,8 +1831,8 @@
         </span>
       </a>
       <div class="nav-links">
-        <a href="#seance-live">En séance</a>
         <a href="#calibrage">Calibrage</a>
+        <a href="#seance-live">En séance</a>
         <a href="#efficacite">Gain de temps</a>
         <a href="#proprioception">Méthode 3D</a>
         <a href="#mobilite-live">Sas Mobilité</a>
@@ -1810,7 +1861,7 @@
         <p class="hero-sub">Là où les exercices classiques restent figés sur un seul axe, Anchor explore les trois dimensions de votre corps pour construire force, mobilité et maîtrise dans l'espace.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" data-beta-cta href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20rejoindre%20la%20b%C3%AAta%20priv%C3%A9e%20ANCHOR.%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20iOS%20%2F%20Android">Rejoindre la bêta</a>
-          <a class="btn btn-ghost" href="#seance-live">Tester les écrans</a>
+          <a class="btn btn-ghost" href="#calibrage">Tester les écrans</a>
         </div>
         <p class="hero-platform-note">Application mobile à télécharger sur iOS &amp; Android (accès bêta sur invitation) · 100 % fonctionnelle hors-ligne.</p>
       </div>
@@ -1847,8 +1898,148 @@
       </div>
     </header>
 
-    <section id="seance-live" class="reveal">
+    <section id="calibrage" class="reveal">
       <div class="section-head">
+        <div>
+          <span class="section-kicker">Calibrage Initial · 2 Minutes</span>
+          <h2>Calibré sur votre intention et votre niveau</h2>
+        </div>
+        <p class="section-note">Choisissez une intention et votre point de départ pour voir comment Anchor adapte immédiatement vos séances.</p>
+      </div>
+
+      <div class="phones-grid phones-grid--two">
+        <!-- TÉLÉPHONE A : INTENTION -->
+        <div class="phone-frame app-chassis spot-card">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="screen-kicker">Calibrage · Votre Intention</div>
+            <div class="screen-title">Votre Intention</div>
+
+            <div class="ui-card" style="padding:10px 12px;text-align:center;">
+              <div id="goalBadge" style="font-size:0.68rem;font-weight:700;color:#c77dff;letter-spacing:0.08em;margin-bottom:4px;">MUSCLE DENSE · MAÎTRISE DU GESTE</div>
+              <svg viewBox="0 0 240 42" width="100%" height="36" aria-hidden="true">
+                <path id="goalWavePath" fill="none" stroke="#c77dff" stroke-width="2.4" stroke-linecap="round">
+                  <animate attributeName="d"
+                    values="M8 22 Q44 6 80 22 T152 22 T232 22; M8 22 Q44 38 80 22 T152 22 T232 22; M8 22 Q44 6 80 22 T152 22 T232 22"
+                    dur="3s" repeatCount="indefinite"/>
+                </path>
+              </svg>
+            </div>
+
+            <div class="choice-list">
+              <button class="choice-btn" type="button" data-goal="silhouette" style="--choice-accent:#60a5fa;">
+                <small>AFFÛTAGE · DÉPENSE ACTIVE</small>
+                <strong>Affiner sa Silhouette</strong>
+                <span>Rythme soutenu pour tonifier tout le corps.</span>
+              </button>
+              <button class="choice-btn" type="button" data-goal="spine" style="--choice-accent:#e2e8f0;">
+                <small>DÉCOMPRESSION · DOS PRÉSERVÉ</small>
+                <strong>Préserver le Dos &amp; la Posture</strong>
+                <span>Renforce la sangle profonde en protégeant le dos.</span>
+              </button>
+              <button class="choice-btn" type="button" data-goal="joints" style="--choice-accent:#d4af37;">
+                <small>ZÉRO FROTTEMENT · MOBILITÉ</small>
+                <strong>Santé Articulaire &amp; Longévité</strong>
+                <span>Mouvements fluides pour bouger sans raideur.</span>
+              </button>
+              <button class="choice-btn active" type="button" data-goal="hypertrophy" style="--choice-accent:#c77dff;">
+                <small>MUSCLE DENSE · TENSION CONTRÔLÉE</small>
+                <strong>Hypertrophie Proprioceptive</strong>
+                <span>Construire du muscle solide grâce à un geste précis.</span>
+              </button>
+            </div>
+
+            <div class="pole-detail" style="margin-top:2px;">
+              <div class="pole-role" id="goalEffect">Anchor adapte le tempo, l'intensité et le choix d'exercices à ce cap précis.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TÉLÉPHONE B : NIVEAU -->
+        <div class="phone-frame app-chassis featured spot-card">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="screen-kicker">Calibrage · Votre Expérience</div>
+            <div class="screen-title">Votre Niveau</div>
+
+            <div class="choice-list">
+              <button class="choice-btn active" type="button" data-level="beginner" style="--choice-accent:#60a5fa;">
+                <small>GUIDAGE RENFORCÉ · BASES SÛRES</small>
+                <strong>Initiation &amp; Reprise</strong>
+                <span>Débutant ou reprise après une pause : consignes très simples et zéro jargon.</span>
+              </button>
+              <button class="choice-btn" type="button" data-level="intermediate" style="--choice-accent:#d4af37;">
+                <small>ENCHAÎNEMENTS RYTHMÉS · PROGRESSION</small>
+                <strong>Pratiquant Régulier</strong>
+                <span>Séances fluides avec montée en charge progressive et variété équilibrée.</span>
+              </button>
+              <button class="choice-btn" type="button" data-level="advanced" style="--choice-accent:#c77dff;">
+                <small>RÉPERTOIRE COMPLET · HAUTE INTENSITÉ</small>
+                <strong>Maîtrise Technique &amp; Force</strong>
+                <span>Habitué aux charges lourdes : déverrouille toutes les variantes avancées.</span>
+              </button>
+            </div>
+
+            <div class="mob-note" id="levelEffectBox" style="margin-top:auto;border-color:rgba(96, 165, 250, 0.45);">
+              <strong id="levelEffectTitle" style="color:#60a5fa;">Initiation &amp; Reprise activé</strong>
+              <span id="levelEffectDesc">Les gestes techniques risqués sont écartés, les repères vocaux sont simplifiés et le ressenti reste 100 % intuitif.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="transfer-card spot-card" id="transferCard">
+        <div class="transfer-head">
+          <span class="section-kicker" style="margin-bottom:4px;">En option · Calibrage Athlétique</span>
+          <h3>Transfert sportif &amp; Mouvements clés</h3>
+          <p>Vous pratiquez un sport ou rêvez de débloquer un mouvement clé&nbsp;? Sélectionnez jusqu'à 2 disciplines et 2 objectifs pour voir comment Anchor adapte votre programme.</p>
+        </div>
+
+        <div class="transfer-grid">
+          <div class="transfer-col">
+            <div class="transfer-col-head">
+              <span>Disciplines (13 sports · 6 familles)</span>
+              <span class="transfer-count" id="sportCount">1/2</span>
+            </div>
+            <div class="transfer-chips">
+              <button class="transfer-chip" type="button" data-transfer-sport="Posture &amp; Pilates" aria-pressed="false">Posture &amp; Pilates</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Course, Vélo &amp; Natation" aria-pressed="false">Course, Vélo &amp; Natation</button>
+              <button class="transfer-chip is-active" type="button" data-transfer-sport="Sports Collectifs" aria-pressed="true">Sports Collectifs</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Raquettes &amp; Golf" aria-pressed="false">Raquettes &amp; Golf</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Escalade, Pole &amp; Danse" aria-pressed="false">Escalade, Pole &amp; Danse</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Sports de Combat" aria-pressed="false">Sports de Combat</button>
+            </div>
+          </div>
+
+          <div class="transfer-col transfer-col--gold">
+            <div class="transfer-col-head">
+              <span>Mouvements Clés</span>
+              <span class="transfer-count" id="skillCount">1/2</span>
+            </div>
+            <div class="transfer-chips">
+              <button class="transfer-chip is-active" type="button" data-transfer-skill="Première traction" aria-pressed="true">Première traction</button>
+              <button class="transfer-chip" type="button" data-transfer-skill="Squat sur une jambe" aria-pressed="false">Squat sur une jambe</button>
+              <button class="transfer-chip" type="button" data-transfer-skill="Dips maîtrisés" aria-pressed="false">Dips maîtrisés</button>
+              <button class="transfer-chip" type="button" data-transfer-skill="Pompes aux anneaux" aria-pressed="false">Pompes aux anneaux</button>
+              <button class="transfer-chip" type="button" data-transfer-skill="Équilibre mains" aria-pressed="false">Équilibre mains</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="transfer-impact" id="transferImpact" aria-live="polite">
+          <strong>Impact en séance :</strong> Sports Collectifs + Première traction — Anchor intègre automatiquement : appuis explosifs, freinage, réceptions et protection des ischios · progression des tirages.
+        </div>
+      </div>
+    </section>
+
+    <section id="mantra" class="mantra-band reveal" aria-label="Manifeste Anchor">
+      <div class="halo-aura halo-aura--mantra" aria-hidden="true"></div>
+      <blockquote>«&nbsp;Tout le monde a le droit de se sentir libre de ses mouvements.&nbsp;»</blockquote>
+      <p>Permettez à votre cerveau de se reconnecter à chacun de vos mouvements.</p>
+    </section>
+
+    <section id="seance-live" class="reveal">
+      <div class="section-head" style="margin-top:0;">
         <div>
           <span class="section-kicker">Au Cœur de Votre Pratique · Touchez pour tester</span>
           <h2>Constellation &amp; Lecteur biomécanique 2.5D</h2>
@@ -1998,153 +2189,6 @@
             </div>
           </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="mantra" class="mantra-band reveal" aria-label="Manifeste Anchor">
-      <div class="halo-aura halo-aura--mantra" aria-hidden="true"></div>
-      <blockquote>«&nbsp;Tout le monde a le droit de se sentir libre de ses mouvements.&nbsp;»</blockquote>
-      <p>Permettez à votre cerveau de se reconnecter à chacun de vos mouvements.</p>
-    </section>
-
-    <section id="calibrage" class="reveal">
-      <div class="section-head" style="margin-top:0;">
-        <div>
-          <span class="section-kicker">Calibrage Initial · 2 Minutes</span>
-          <h2>Calibré sur votre intention et votre niveau</h2>
-        </div>
-        <p class="section-note">Choisissez une intention et votre point de départ pour voir comment Anchor adapte immédiatement vos séances.</p>
-      </div>
-
-      <div class="phones-grid phones-grid--two">
-        <!-- TÉLÉPHONE A : INTENTION -->
-        <div class="phone-frame app-chassis spot-card">
-          <div class="phone-screen">
-            <div class="notch"></div>
-            <div class="screen-kicker">Calibrage · Votre Intention</div>
-            <div class="screen-title">Votre Intention</div>
-
-            <div class="ui-card" style="padding:10px 12px;text-align:center;">
-              <div id="goalBadge" style="font-size:0.68rem;font-weight:700;color:#c77dff;letter-spacing:0.08em;margin-bottom:4px;">MUSCLE DENSE · MAÎTRISE DU GESTE</div>
-              <svg viewBox="0 0 240 42" width="100%" height="36" aria-hidden="true">
-                <path id="goalWavePath" fill="none" stroke="#c77dff" stroke-width="2.4" stroke-linecap="round">
-                  <animate attributeName="d"
-                    values="M8 22 Q44 6 80 22 T152 22 T232 22; M8 22 Q44 38 80 22 T152 22 T232 22; M8 22 Q44 6 80 22 T152 22 T232 22"
-                    dur="3s" repeatCount="indefinite"/>
-                </path>
-              </svg>
-            </div>
-
-            <div class="choice-list">
-              <button class="choice-btn" type="button" data-goal="silhouette" style="--choice-accent:#60a5fa;">
-                <small>AFFÛTAGE · DÉPENSE ACTIVE</small>
-                <strong>Affiner sa Silhouette</strong>
-                <span>Rythme soutenu pour tonifier tout le corps.</span>
-              </button>
-              <button class="choice-btn" type="button" data-goal="spine" style="--choice-accent:#e2e8f0;">
-                <small>DÉCOMPRESSION · DOS PRÉSERVÉ</small>
-                <strong>Préserver le Dos &amp; la Posture</strong>
-                <span>Renforce la sangle profonde en protégeant le dos.</span>
-              </button>
-              <button class="choice-btn" type="button" data-goal="joints" style="--choice-accent:#d4af37;">
-                <small>ZÉRO FROTTEMENT · MOBILITÉ</small>
-                <strong>Santé Articulaire &amp; Longévité</strong>
-                <span>Mouvements fluides pour bouger sans raideur.</span>
-              </button>
-              <button class="choice-btn active" type="button" data-goal="hypertrophy" style="--choice-accent:#c77dff;">
-                <small>MUSCLE DENSE · TENSION CONTRÔLÉE</small>
-                <strong>Hypertrophie Proprioceptive</strong>
-                <span>Construire du muscle solide grâce à un geste précis.</span>
-              </button>
-            </div>
-
-            <div class="pole-detail" style="margin-top:2px;">
-              <div class="pole-role" id="goalEffect">Anchor adapte le tempo, l'intensité et le choix d'exercices à ce cap précis.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- TÉLÉPHONE B : NIVEAU -->
-        <div class="phone-frame app-chassis featured spot-card">
-          <div class="phone-screen">
-            <div class="notch"></div>
-            <div class="screen-kicker">Calibrage · Votre Expérience</div>
-            <div class="screen-title">Votre Niveau</div>
-
-            <div class="choice-list">
-              <button class="choice-btn active" type="button" data-level="beginner" style="--choice-accent:#60a5fa;">
-                <small>GUIDAGE RENFORCÉ · BASES SÛRES</small>
-                <strong>Initiation &amp; Reprise</strong>
-                <span>Débutant ou reprise après une pause : consignes très simples et zéro jargon.</span>
-              </button>
-              <button class="choice-btn" type="button" data-level="intermediate" style="--choice-accent:#d4af37;">
-                <small>ENCHAÎNEMENTS RYTHMÉS · PROGRESSION</small>
-                <strong>Pratiquant Régulier</strong>
-                <span>Séances fluides avec montée en charge progressive et variété équilibrée.</span>
-              </button>
-              <button class="choice-btn" type="button" data-level="advanced" style="--choice-accent:#c77dff;">
-                <small>RÉPERTOIRE COMPLET · HAUTE INTENSITÉ</small>
-                <strong>Maîtrise Technique &amp; Force</strong>
-                <span>Habitué aux charges lourdes : déverrouille toutes les variantes avancées.</span>
-              </button>
-            </div>
-
-            <div class="mob-note" id="levelEffectBox" style="margin-top:auto;border-color:rgba(96, 165, 250, 0.45);">
-              <strong id="levelEffectTitle" style="color:#60a5fa;">Initiation &amp; Reprise activé</strong>
-              <span id="levelEffectDesc">Les gestes techniques risqués sont écartés, les repères vocaux sont simplifiés et le ressenti reste 100 % intuitif.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="transfer-card spot-card" id="transferCard">
-        <div class="transfer-head">
-          <span class="section-kicker" style="margin-bottom:4px;">En option · Calibrage Athlétique</span>
-          <h3>Transfert sportif &amp; Mouvements clés</h3>
-          <p>Vous pratiquez un sport ou rêvez de débloquer un mouvement clé&nbsp;? Sélectionnez jusqu'à 2 disciplines et 2 objectifs pour voir comment Anchor adapte votre programme.</p>
-        </div>
-
-        <div class="transfer-grid">
-          <div class="transfer-col">
-            <div class="transfer-col-head">
-              <span>Disciplines &amp; Inspirations</span>
-              <span class="transfer-count" id="sportCount">1/2</span>
-            </div>
-            <div class="transfer-chips">
-              <button class="transfer-chip" type="button" data-transfer-sport="Posture &amp; Anti-raideur" aria-pressed="false">Posture &amp; Anti-raideur</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Pilates / De Gasquet" aria-pressed="false">Pilates / De Gasquet</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Running / Trail" aria-pressed="false">Running / Trail</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Football / Rugby" aria-pressed="false">Football / Rugby</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Basket / Volley" aria-pressed="false">Basket / Volley</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Cyclisme / VTT" aria-pressed="false">Cyclisme / VTT</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Tennis / Padel / Golf" aria-pressed="false">Tennis / Padel / Golf</button>
-              <button class="transfer-chip is-active" type="button" data-transfer-sport="Escalade" aria-pressed="true">Escalade</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Pole Dance &amp; Danse" aria-pressed="false">Pole Dance &amp; Danse</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Sports de Combat" aria-pressed="false">Sports de Combat</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Natation" aria-pressed="false">Natation</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Ski / Board / Surf" aria-pressed="false">Ski / Board / Surf</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Équitation" aria-pressed="false">Équitation</button>
-            </div>
-          </div>
-
-          <div class="transfer-col transfer-col--gold">
-            <div class="transfer-col-head">
-              <span>Mouvements Clés</span>
-              <span class="transfer-count" id="skillCount">1/2</span>
-            </div>
-            <div class="transfer-chips">
-              <button class="transfer-chip is-active" type="button" data-transfer-skill="Première traction" aria-pressed="true">Première traction</button>
-              <button class="transfer-chip" type="button" data-transfer-skill="Squat sur une jambe" aria-pressed="false">Squat sur une jambe</button>
-              <button class="transfer-chip" type="button" data-transfer-skill="Dips maîtrisés" aria-pressed="false">Dips maîtrisés</button>
-              <button class="transfer-chip" type="button" data-transfer-skill="Pompes aux anneaux" aria-pressed="false">Pompes aux anneaux</button>
-              <button class="transfer-chip" type="button" data-transfer-skill="Équilibre mains" aria-pressed="false">Équilibre mains</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="transfer-impact" id="transferImpact" aria-live="polite">
-          <strong>Impact en séance :</strong> Escalade + Première traction — Anchor intègre du tirage progressif, du gainage anti-rotation et le travail scapulaire adapté à votre niveau.
         </div>
       </div>
     </section>
@@ -2428,34 +2472,39 @@
         <strong>Comment Anchor vous fait évoluer :</strong> dès que vos séances confirment un geste fluide (rythme respecté, ressenti maîtrisé et appuis solides), la Constellation débloque le palier suivant de la même famille — jamais trop tôt, jamais au hasard.
       </div>
 
-      <!-- SECTION APPUYÉ SUR LA SCIENCE DU MOUVEMENT -->
-      <div id="science" class="science-strip">
-        <div class="method-subhead" style="margin-top:0;">
+      <!-- SECTION APPUYÉ SUR LA SCIENCE DU MOUVEMENT (ACCORDÉON DISCRET) -->
+      <details id="science" class="science-accordion spot-card">
+        <summary class="science-summary">
           <div>
-            <span class="section-kicker">Base Scientifique</span>
-            <h3>Appuyé sur la recherche, pas sur l'intuition</h3>
+            <span class="science-summary-kicker">Base Scientifique</span>
+            <span class="science-summary-title">Appuyé sur la recherche, pas sur l'intuition</span>
           </div>
+          <span class="science-summary-pill">
+            <span class="science-pill-open">Voir les 3 références</span>
+            <span class="science-pill-close">Masquer</span>
+          </span>
+        </summary>
+        <div class="science-accordion-body">
           <p class="section-note">Les principes d'Anchor reposent sur des travaux reconnus en physiologie du mouvement, mobilité et protection articulaire.</p>
+          <div class="science-grid">
+            <article class="science-ref">
+              <span class="def-tag">01 · Proprioception</span>
+              <h4>The Proprioceptive Senses</h4>
+              <p><strong>Uwe Proske &amp; Simon C. Gandevia</strong> (<em>Physiological Reviews</em>, 2012) — Montre comment les capteurs musculaires et articulaires informent le cerveau en temps réel sur la position, la tension et l'effort de chaque geste.</p>
+            </article>
+            <article class="science-ref">
+              <span class="def-tag">02 · Mobilité &amp; Maîtrise</span>
+              <h4>Movement &amp; Supple Leopard</h4>
+              <p><strong>Gray Cook</strong> (<em>Movement</em>, 2010) &amp; <strong>Kelly Starrett</strong> (<em>Becoming a Supple Leopard</em>, 2013) — «&nbsp;D'abord bien bouger, ensuite bouger souvent&nbsp;»&nbsp;: délier et contrôler ses amplitudes avant d'ajouter de la charge.</p>
+            </article>
+            <article class="science-ref">
+              <span class="def-tag">03 · Hygiène du Dos &amp; Efficacité</span>
+              <h4>Low Back Disorders &amp; No Time to Lift</h4>
+              <p><strong>Pr Stuart McGill</strong> (2015) &amp; <strong>V. M. Iversen et al.</strong> (<em>Sports Medicine</em>, 2021) — Protéger la colonne par un gainage propre et condenser les séances en alternant des groupes musculaires complémentaires.</p>
+            </article>
+          </div>
         </div>
-
-        <div class="science-grid">
-          <article class="science-ref">
-            <span class="def-tag">01 · Proprioception</span>
-            <h4>The Proprioceptive Senses</h4>
-            <p><strong>Uwe Proske &amp; Simon C. Gandevia</strong> (<em>Physiological Reviews</em>, 2012) — Montre comment les capteurs musculaires et articulaires informent le cerveau en temps réel sur la position, la tension et l'effort de chaque geste.</p>
-          </article>
-          <article class="science-ref">
-            <span class="def-tag">02 · Mobilité &amp; Maîtrise</span>
-            <h4>Movement &amp; Supple Leopard</h4>
-            <p><strong>Gray Cook</strong> (<em>Movement</em>, 2010) &amp; <strong>Kelly Starrett</strong> (<em>Becoming a Supple Leopard</em>, 2013) — «&nbsp;D'abord bien bouger, ensuite bouger souvent&nbsp;»&nbsp;: délier et contrôler ses amplitudes avant d'ajouter de la charge.</p>
-          </article>
-          <article class="science-ref">
-            <span class="def-tag">03 · Hygiène du Dos &amp; Efficacité</span>
-            <h4>Low Back Disorders &amp; No Time to Lift</h4>
-            <p><strong>Pr Stuart McGill</strong> (2015) &amp; <strong>V. M. Iversen et al.</strong> (<em>Sports Medicine</em>, 2021) — Protéger la colonne par un gainage propre et condenser les séances en alternant des groupes musculaires complémentaires.</p>
-          </article>
-        </div>
-      </div>
+      </details>
     </section>
 
     <!-- SECTION DÉDIÉE COFFRE SOUVERAIN AES-256 -->
@@ -2798,7 +2847,7 @@
         });
       });
 
-      var selectedSports = ['Escalade'];
+      var selectedSports = ['Sports Collectifs'];
       var selectedSkills = ['Première traction'];
       var sportBtns = Array.prototype.slice.call(document.querySelectorAll('[data-transfer-sport]'));
       var skillBtns = Array.prototype.slice.call(document.querySelectorAll('[data-transfer-skill]'));
@@ -2807,19 +2856,12 @@
       var transferImpactEl = document.getElementById('transferImpact');
 
       var sportFocus = {
-        'Posture & Anti-raideur': 'décompression du dos et ouverture des hanches',
-        'Pilates / De Gasquet': 'auto-grandissement, respiration et centre profond',
-        'Running / Trail': 'stabilité sur un pied, bassin et chaîne postérieure',
-        'Football / Rugby': 'appuis explosifs, freinage et protection des ischios',
-        'Basket / Volley': 'réceptions de sauts, chevilles et détente verticale',
-        'Cyclisme / VTT': 'ouverture des hanches, dos et endurance posturale',
-        'Tennis / Padel / Golf': 'anti-rotation, épaule solide et appuis croisés',
-        'Escalade': 'force de traction, verrouillage des omoplates et antagonistes',
-        'Pole Dance & Danse': 'force en grande amplitude, tirage et fluidité',
-        'Sports de Combat': 'ancrage au sol, transfert de hanche et protection des épaules',
-        'Natation': 'mobilité des épaules, gainage long et glisse dorsale',
-        'Ski / Board / Surf': 'freinage des genoux, équilibre et chevilles',
-        'Équitation': 'indépendance du bassin, adducteurs et axe vertical'
+        'Posture & Pilates': 'décompression du dos, auto-grandissement et centre profond',
+        'Course, Vélo & Natation': 'stabilité sur un pied, ouverture des hanches et endurance posturale',
+        'Sports Collectifs': 'appuis explosifs, freinage, réceptions et protection des ischios',
+        'Raquettes & Golf': 'anti-rotation du tronc, épaule solide et appuis croisés',
+        'Escalade, Pole & Danse': 'force de traction, grande amplitude et verrouillage des omoplates',
+        'Sports de Combat': 'ancrage au sol, transfert de hanche et protection des épaules'
       };
       var skillFocus = {
         'Première traction': 'progression des tirages et verrouillage scapulaire',
