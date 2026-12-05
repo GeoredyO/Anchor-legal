@@ -35,12 +35,12 @@
 
     <!-- 4 Intentions réelles -->
     <g transform="translate(24, 162)">
-      <rect width="257" height="58" rx="13" fill="#09090C" stroke="#60A5FA" stroke-opacity="0.45"/>
-      <text x="14" y="21" fill="#60A5FA" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">AFFÛTAGE · DÉPENSE ACTIVE</text>
+      <rect width="257" height="58" rx="13" fill="#09090C" stroke="#C77DFF" stroke-opacity="0.4"/>
+      <text x="14" y="21" fill="#C77DFF" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">AFFÛTAGE · DÉPENSE ACTIVE</text>
       <text x="14" y="39" fill="#F3F1F8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Affiner sa Silhouette</text>
 
       <rect y="66" width="257" height="58" rx="13" fill="#09090C" stroke="#E2E8F0" stroke-opacity="0.38"/>
-      <text x="14" y="87" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">DÉCOMPRESSION · DOS PROTÉGÉ</text>
+      <text x="14" y="87" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">DÉCOMPRESSION · DOS PRÉSERVÉ</text>
       <text x="14" y="105" fill="#F3F1F8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Préserver le Dos &amp; la Posture</text>
 
       <rect y="132" width="257" height="58" rx="13" fill="#09090C" stroke="#D4AF37" stroke-opacity="0.48"/>
@@ -49,7 +49,7 @@
 
       <rect y="198" width="257" height="62" rx="13" fill="#130E1F" stroke="#C77DFF" stroke-width="1.6"/>
       <text x="14" y="219" fill="#C77DFF" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">MUSCLE DENSE · MAÎTRISE DU GESTE</text>
-      <text x="14" y="238" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Hypertrophie Proprioceptive ✓</text>
+      <text x="14" y="238" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Hypertrophie Proprioceptive · Actif</text>
     </g>
 
     <text x="152" y="446" text-anchor="middle" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Chaque objectif ajuste mouvements, rythme et récupération</text>
@@ -66,8 +66,8 @@
 
     <!-- 3 Niveaux réels -->
     <g transform="translate(24, 94)">
-      <rect width="257" height="84" rx="15" fill="#130E1F" stroke="#60A5FA" stroke-width="1.6"/>
-      <text x="14" y="22" fill="#60A5FA" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">GUIDAGE RENFORCÉ · BASES SÛRES</text>
+      <rect width="257" height="84" rx="15" fill="#130E1F" stroke="#10B981" stroke-width="1.6"/>
+      <text x="14" y="22" fill="#10B981" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">GUIDAGE RENFORCÉ · BASES SÛRES</text>
       <text x="14" y="43" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Initiation &amp; Reprise</text>
       <text x="14" y="61" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="10">Débutant ou reprise en douceur : consignes</text>
       <text x="14" y="74" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="10">simples et gestes sûrs dès le 1ᵉʳ jour.</text>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ANCHOR — Proprioception 3D, Motricité &amp; Conformité</title>
+  <title>ANCHOR — Application mobile de proprioception &amp; renforcement (iOS &amp; Android)</title>
   <style>
     @font-face {
       font-family: "SpaceGrotesk";
@@ -25,26 +25,55 @@
       --cobalt: #60a5fa;
       --gold: #d4af37;
       --gold-soft: #ebd28c;
-      --border: rgba(255, 255, 255, 0.08);
+      --jade: #10b981;
+      --border: rgba(157, 78, 221, 0.16);
       --border-strong: rgba(199, 125, 255, 0.42);
       --text: #f3f1f8;
       --muted: #a6a0b8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.7;
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
+      box-shadow: 0 0 8px rgba(96, 165, 250, 0.65);
+      pointer-events: none;
     }
 
     .wrap {
-      max-width: 1360px;
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 32px 36px 96px;
+      padding: 24px 32px 96px;
+    }
+    .ambient-halo {
+      position: fixed;
+      left: 50%;
+      top: 18vh;
+      width: min(820px, 95vw);
+      height: min(820px, 95vw);
+      margin-left: calc(min(820px, 95vw) / -2);
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(76, 29, 149, 0.07) 0%, rgba(76, 29, 149, 0.028) 38%, rgba(76, 29, 149, 0.008) 68%, rgba(76, 29, 149, 0) 100%);
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
     /* ================= WORDMARK G4 (APEX SYNAPTIQUE) ================= */
@@ -64,55 +93,80 @@
 
     /* ================= TOPBAR ================= */
     .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 12px 18px;
+      gap: 14px;
+      padding: 10px 16px;
       border-radius: 18px;
-      background: rgba(12, 9, 20, 0.92);
+      background: rgba(12, 9, 20, 0.9);
       border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      margin-bottom: 26px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 28px;
       flex-wrap: wrap;
     }
     .brand-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
       text-decoration: none;
-    }
-    .brand-lockup img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1px solid rgba(157, 78, 221, 0.45);
+      min-height: 44px;
+      padding: 0 4px;
     }
     .nav-links {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+      align-items: center;
     }
     .nav-links a {
+      display: inline-flex;
+      align-items: center;
       color: var(--muted);
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 600;
-      padding: 8px 12px;
+      min-height: 44px;
+      padding: 0 12px;
       border-radius: 999px;
       border: 1px solid transparent;
-      transition: all 0.2s ease;
+      white-space: nowrap;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a[aria-current="location"] {
       color: var(--text);
-      border-color: var(--border);
-      background: var(--surface-2);
+      border-color: rgba(199, 125, 255, 0.42);
+      background: rgba(76, 29, 149, 0.34);
+    }
+    .btn-beta-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #5b21b6 0%, #8b3fd9 100%);
+      color: #ffffff;
+      border: 1px solid #c77dff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(91, 33, 182, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-beta-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(139, 63, 217, 0.48);
     }
 
     /* ================= HERO + VENN ================= */
     .hero {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       gap: 40px;
       align-items: center;
       background: radial-gradient(circle at 14% 18%, rgba(76, 29, 149, 0.34), transparent 54%),
@@ -126,15 +180,7 @@
     .hero-brand-row {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .hero-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      border: 1px solid rgba(157, 78, 221, 0.48);
+      margin-bottom: 18px;
     }
     .hero-badge {
       display: inline-flex;
@@ -180,6 +226,12 @@
       gap: 12px;
       flex-wrap: wrap;
     }
+    .hero-platform-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -195,10 +247,10 @@
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
-      background: linear-gradient(135deg, #240b4c 0%, #4c1d95 42%, #9d4edd 100%);
+      background: linear-gradient(135deg, #5b21b6 0%, #8b3fd9 100%);
       color: #ffffff;
-      border: 1px solid rgba(199, 125, 255, 0.5);
-      box-shadow: 0 8px 24px rgba(76, 29, 149, 0.42);
+      border: 1px solid #c77dff;
+      box-shadow: 0 8px 24px rgba(91, 33, 182, 0.4);
     }
     .btn-ghost {
       background: rgba(255, 255, 255, 0.03);
@@ -209,9 +261,9 @@
 
     .venn-panel {
       background: #07050d;
-      border: 1px solid rgba(157, 78, 221, 0.34);
+      border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 16px 14px 14px;
+      padding: 18px 14px 16px;
       text-align: center;
     }
     .venn-caption {
@@ -220,14 +272,83 @@
       color: var(--muted);
     }
 
-    /* ================= SECTION HEADERS ================= */
+    /* ================= SECTION HEADERS & MANTRA ================= */
     .section-head {
-      margin: 92px 0 32px;
+      margin: clamp(72px, 10vh, 112px) 0 32px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 18px;
       flex-wrap: wrap;
+    }
+    .mantra-band {
+      position: relative;
+      isolation: isolate;
+      overflow: visible;
+      padding-block: clamp(56px, 8vh, 96px);
+      text-align: center;
+    }
+    .halo-wrap {
+      position: relative;
+      isolation: isolate;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .halo-wrap > .phone-frame {
+      flex: 1;
+    }
+    .halo-aura {
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      border-radius: 50%;
+    }
+    @keyframes vagalBreath {
+      0%, 100% { transform: scale(0.96); opacity: 0.85; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+    @keyframes vagalBreathCentered {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.85; }
+      50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+    }
+    .halo-aura--venn {
+      inset: -72px;
+      background: radial-gradient(circle, rgba(76, 29, 149, 0.14) 0%, rgba(76, 29, 149, 0.05) 38%, rgba(76, 29, 149, 0.01) 68%, rgba(76, 29, 149, 0) 100%);
+      animation: vagalBreath 10s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    .halo-aura--rig {
+      inset: -64px;
+      background: radial-gradient(circle, rgba(76, 29, 149, 0.14) 0%, rgba(76, 29, 149, 0.05) 38%, rgba(76, 29, 149, 0.01) 68%, rgba(76, 29, 149, 0) 100%);
+      animation: vagalBreath 10s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    .halo-aura--mantra {
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(760px, 96vw);
+      height: 280px;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.03) 38%, rgba(212, 175, 55, 0.008) 68%, rgba(212, 175, 55, 0) 100%);
+      animation: vagalBreathCentered 10s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    .mantra-band blockquote {
+      font-family: "SpaceGrotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--gold);
+      max-width: 880px;
+      margin: 0 auto 12px;
+    }
+    .mantra-band p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 640px;
+      margin: 0 auto;
     }
     .section-kicker {
       color: var(--accent-soft);
@@ -273,12 +394,12 @@
     /* ================= GAIN DE TEMPS (JAUGE DENSITÉ) ================= */
     .density-card {
       background: linear-gradient(135deg, rgba(36, 11, 76, 0.55) 0%, rgba(12, 9, 20, 0.96) 65%);
-      border: 1px solid rgba(157, 78, 221, 0.3);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
       display: grid;
-      gap: 12px;
+      gap: 14px;
     }
     .density-row {
       display: grid;
@@ -306,11 +427,15 @@
       border-radius: 999px;
     }
     .density-fill-anchor {
-      width: 52%;
+      width: 100%;
       height: 100%;
       background: linear-gradient(90deg, #240b4c 0%, #4c1d95 34%, #9d4edd 78%, #d4af37 100%);
       border-radius: 999px;
       box-shadow: 0 0 14px rgba(157, 78, 221, 0.45);
+      transition: width 950ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .density-card.is-contracted .density-fill-anchor {
+      width: 52%;
     }
 
     /* ================= INTERACTIVE PHONES (2 + 3) ================= */
@@ -328,7 +453,7 @@
     }
     .mobility-split {
       display: grid;
-      grid-template-columns: minmax(340px, 430px) 1fr;
+      grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
       gap: 52px;
       align-items: center;
     }
@@ -418,47 +543,49 @@
       margin-top: 2px;
     }
     .phone-frame {
+      position: relative;
       background: #0c0914;
-      border: 1.5px solid rgba(157, 78, 221, 0.3);
+      border: 1px solid rgba(157, 78, 221, 0.22);
       border-radius: 34px;
       padding: 10px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 32px rgba(76, 29, 149, 0.14);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.92), 0 8px 22px rgba(0, 0, 0, 0.72), 0 0 42px rgba(76, 29, 149, 0.16);
       display: flex;
       flex-direction: column;
+      min-width: 0;
+    }
+    .phone-frame.app-chassis::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 26px;
+      right: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(199, 125, 255, 0.52), transparent);
+      pointer-events: none;
     }
     .phone-frame.featured {
-      border-color: rgba(199, 125, 255, 0.58);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 36px rgba(157, 78, 221, 0.16);
+      border-color: rgba(199, 125, 255, 0.42);
+      box-shadow: 0 30px 68px rgba(0, 0, 0, 0.94), 0 10px 26px rgba(0, 0, 0, 0.75), 0 0 46px rgba(157, 78, 221, 0.18);
     }
     .phone-frame.mobility {
-      border-color: rgba(157, 78, 221, 0.34);
+      border-color: rgba(157, 78, 221, 0.22);
     }
     .phone-screen {
       background: linear-gradient(180deg, #090611 0%, #000000 100%);
       border-radius: 26px;
-      padding: 14px 14px 16px;
+      padding: 16px 14px 16px;
       flex: 1;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .notch {
-      width: 78px;
-      height: 14px;
+      width: 44px;
+      height: 4px;
       border-radius: 999px;
-      background: #171126;
-      margin: 0 auto 2px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 10px;
-    }
-    .notch::after {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
+      background: rgba(199, 125, 255, 0.36);
+      margin: 4px auto 12px;
+      padding: 0;
     }
     .screen-kicker {
       font-size: 0.66rem;
@@ -500,7 +627,8 @@
     .pole-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      justify-content: center;
+      gap: 6px;
     }
     .pole-chip {
       border: 1px solid rgba(157, 78, 221, 0.36);
@@ -521,9 +649,18 @@
     /* Screen 2 Player */
     .rig-stage {
       background: #0c0914;
-      border: 1px solid rgba(157, 78, 221, 0.36);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 10px;
+      padding: 12px 10px 10px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .rig-stage.is-rising {
+      border-color: rgba(96, 165, 250, 0.55);
+      box-shadow: inset 0 0 22px rgba(59, 130, 246, 0.14);
+    }
+    .rig-stage svg {
+      height: 174px;
+      display: block;
     }
     .rig-header {
       display: flex;
@@ -539,6 +676,10 @@
       align-items: center;
       gap: 5px;
     }
+    .tempo-readout,
+    #currentLoad {
+      font-variant-numeric: tabular-nums;
+    }
     .tempo-readout {
       font-family: Consolas, monospace;
       color: var(--gold-soft);
@@ -553,7 +694,7 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      border: 1px solid rgba(157, 78, 221, 0.38);
+      border: 1px solid var(--border);
       background: var(--surface);
       border-radius: 14px;
       padding: 10px 11px;
@@ -564,7 +705,8 @@
       background: rgba(212, 175, 55, 0.12);
       color: var(--gold-soft);
       border-radius: 999px;
-      padding: 5px 10px;
+      min-height: 36px;
+      padding: 5px 12px;
       font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
@@ -576,14 +718,24 @@
     }
     .rpe-btn {
       background: var(--surface);
-      border: 1px solid rgba(157, 78, 221, 0.34);
+      border: 1px solid var(--border);
       color: var(--text);
       border-radius: 11px;
+      min-height: 44px;
       padding: 10px 8px;
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.16s ease;
+    }
+    .rpe-btn--jade {
+      border-color: rgba(16, 185, 129, 0.32);
+      color: var(--jade);
+    }
+    .rpe-btn--jade.active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--jade);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
     }
     .rpe-btn:hover { border-color: var(--accent-soft); }
     .rpe-btn.active {
@@ -596,23 +748,31 @@
     .mob-stage {
       position: relative;
       background: radial-gradient(circle at 50% 52%, rgba(76, 29, 149, 0.32), rgba(36, 11, 76, 0.24) 55%, #0c0914 100%);
-      border: 1px solid rgba(157, 78, 221, 0.3);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 10px;
       text-align: center;
     }
     .mob-zones {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 4px;
+      overflow: visible;
+      padding-bottom: 2px;
     }
     .mob-zone-btn {
-      border: 1px solid rgba(157, 78, 221, 0.36);
+      flex: 1 1 0;
+      min-width: 0;
+      white-space: nowrap;
+      text-align: center;
+      border: 1px solid var(--border);
       background: #140e22;
       color: var(--muted);
       border-radius: 999px;
-      padding: 5px 9px;
-      font-size: 0.7rem;
+      min-height: 36px;
+      padding: 0 6px;
+      font-size: 0.67rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -622,7 +782,7 @@
       background: rgba(76, 29, 149, 0.42);
     }
     .mob-note {
-      border: 1px solid rgba(157, 78, 221, 0.32);
+      border: 1px solid var(--border);
       background: rgba(36, 11, 76, 0.38);
       border-radius: 12px;
       padding: 9px 11px;
@@ -638,7 +798,7 @@
       padding: 7px 10px;
       border-radius: 999px;
       background: #140e22;
-      border: 1px solid rgba(157, 78, 221, 0.26);
+      border: 1px solid var(--border);
       font-size: 0.7rem;
       color: #827999;
     }
@@ -647,10 +807,10 @@
     /* ================= SECTION COFFRE SOUVERAIN AES-256 ================= */
     .vault-banner {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
       gap: 36px;
       background: linear-gradient(135deg, rgba(36, 11, 76, 0.72) 0%, rgba(76, 29, 149, 0.26) 50%, #0c0914 100%);
-      border: 1px solid rgba(157, 78, 221, 0.36);
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 36px 38px;
       align-items: center;
@@ -659,8 +819,8 @@
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.42);
-      color: var(--gold-soft);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--jade);
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -742,49 +902,276 @@
       50% { opacity: 0.45; transform: scale(0.82); }
     }
 
-    /* ================= BÉNÉFICES & MÉTHODE ÉDITORIALE ================= */
-    .benefits-grid {
+    /* ================= RAIL CINÉTIQUE 01 -> 06 ================= */
+    .pillars-shell {
+      margin-top: 28px;
+      background: #0c0914;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+    .pillars-rail-wrap {
+      position: relative;
+      margin-bottom: 18px;
+    }
+    .pillars-rail {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px 56px;
-      margin-top: 38px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
     }
-    .benefit-item {
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    .pillar-tab {
+      min-height: 48px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #140e22;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .benefit-item h3 {
-      font-size: 1.1rem;
+    .pillar-tab:hover { border-color: rgba(199, 125, 255, 0.45); color: var(--text); }
+    .pillar-tab strong {
+      font-family: "SpaceGrotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+    }
+    .pillar-tab span {
+      font-size: 0.68rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .pillar-tab[aria-selected="true"] {
+      border-color: var(--accent-soft);
+      background: rgba(76, 29, 149, 0.44);
+      color: var(--text);
+    }
+    .pillar-progress-track {
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.16);
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .pillar-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+    .pillar-progress-bar.is-running {
+      animation: pillarFill 5000ms linear forwards;
+    }
+    .pillar-progress-bar.is-paused {
+      animation-play-state: paused;
+    }
+    @keyframes pillarFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .pillar-stage {
+      position: relative;
+      background: #08060d;
+      border: 1px solid rgba(157, 78, 221, 0.18);
+      border-radius: 16px;
+      padding: 24px 24px 20px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow: hidden;
+    }
+    .pillar-watermark {
+      position: absolute;
+      top: 8px;
+      right: 20px;
+      font-family: "SpaceGrotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 4.2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #ffffff;
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+    }
+    .pillar-content {
+      position: relative;
+      z-index: 1;
+      transition: opacity 320ms ease, transform 320ms ease;
+    }
+    .pillar-content.is-leaving {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+    .pillar-content h3 {
+      font-size: 1.16rem;
       margin-bottom: 8px;
       color: var(--text);
     }
-    .benefit-item p {
-      color: var(--muted);
-      font-size: 0.96rem;
-      line-height: 1.72;
-    }
-
-    .dims-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 36px;
-      margin-bottom: 54px;
-    }
-    .dim-col {
-      padding-left: 20px;
-      border-left: 1px solid rgba(157, 78, 221, 0.32);
-    }
-    .dim-col h3 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-    }
-    .dim-col p {
+    .pillar-content p {
       color: var(--muted);
       font-size: 0.95rem;
       line-height: 1.7;
+      max-width: 78ch;
+    }
+    .pillar-controls {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .pillar-nav {
+      display: flex;
+      gap: 8px;
+    }
+    .pillar-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #140e22;
+      color: var(--text);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .pillar-arrow:hover {
+      border-color: var(--accent-soft);
+      background: rgba(76, 29, 149, 0.36);
+    }
+    .pillar-status-btn {
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #140e22;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .pillar-status-btn:hover {
+      border-color: var(--accent-soft);
+      color: var(--text);
+    }
+
+    /* ================= MODULE 1 : MÉTHODE 3D ================= */
+    .method3d-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: center;
+      background: #0c0914;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      margin-bottom: 54px;
+    }
+    .method3d-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .method3d-tab {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #140e22;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .method3d-tab:hover { border-color: rgba(199, 125, 255, 0.45); color: var(--text); }
+    .method3d-tab[aria-selected="true"] {
+      border-color: var(--accent-soft);
+      background: rgba(76, 29, 149, 0.42);
+      color: var(--text);
+    }
+    .method3d-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .method3d-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.68;
+      margin-bottom: 14px;
+    }
+    .method3d-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .method3d-examples li {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--lavender);
+      background: rgba(76, 29, 149, 0.26);
+      border: 1px solid rgba(157, 78, 221, 0.28);
+      border-radius: 999px;
+      padding: 5px 11px;
+    }
+    .method3d-stage {
+      background: #07050d;
+      border: 1px solid rgba(157, 78, 221, 0.16);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .method3d-caption {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--cobalt);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .plane-group {
+      opacity: 0.22;
+      transition: opacity 280ms ease;
+    }
+    .plane-group.is-active {
+      opacity: 1;
+    }
+    .plane-axis-kinetic {
+      stroke: #60a5fa;
+      stroke-dasharray: 6 5;
+      animation: axisFlow 1.8s linear infinite;
+    }
+    @keyframes axisFlow {
+      to { stroke-dashoffset: -22; }
     }
 
     .flow-strip {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       background: #08060d;
@@ -793,9 +1180,38 @@
       overflow: hidden;
       margin-bottom: 24px;
     }
+    .flow-strip::before {
+      content: "";
+      position: absolute;
+      top: 34px;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(96, 165, 250, 0.08), rgba(96, 165, 250, 0.65) 50%, rgba(96, 165, 250, 0.08));
+      pointer-events: none;
+      z-index: 0;
+    }
     .flow-step {
       padding: 30px 28px;
       position: relative;
+    }
+    .flow-step > :not(.flow-watermark) {
+      position: relative;
+      z-index: 1;
+    }
+    .flow-watermark {
+      position: absolute;
+      top: 10px;
+      right: 18px;
+      font-family: "SpaceGrotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #ffffff;
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
     }
     .flow-step + .flow-step {
       border-left: 1px solid rgba(255, 255, 255, 0.07);
@@ -845,71 +1261,207 @@
       margin-bottom: 6px;
     }
 
-    /* ================= ÉCHELLE DE PROPRIOCEPTION ================= */
-    .ladder-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
+    /* ================= MODULE 2 : ÉCHELLE DE PROPRIOCEPTION 1 -> 5 ================= */
+    .ladder-module {
+      background: #0c0914;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
     }
-    .ladder-card {
-      background: #08060d;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      padding: 26px;
-    }
-    .ladder-card h3 {
-      font-size: 1.04rem;
-      margin-bottom: 12px;
-    }
-    .ladder-steps {
-      list-style: none;
-      display: grid;
+    .ladder-switch {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
-      padding: 0;
-      margin: 0;
+      margin-bottom: 22px;
     }
-    .ladder-step {
-      display: grid;
-      grid-template-columns: 62px 1fr;
-      gap: 10px;
-      align-items: start;
-      padding: 12px 14px;
+    .ladder-family-btn {
+      min-height: 48px;
+      padding: 10px 16px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      background: #140e22;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .ladder-step.peak {
-      border-color: rgba(212, 175, 55, 0.38);
-      background: linear-gradient(135deg, rgba(36, 11, 76, 0.65) 0%, rgba(212, 175, 55, 0.06) 100%);
-    }
-    .ladder-badge {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-soft);
-      padding: 3px 7px;
-      border-radius: 999px;
-      border: 1px solid rgba(157, 78, 221, 0.36);
-      text-align: center;
-      white-space: nowrap;
-    }
-    .ladder-step.peak .ladder-badge {
-      color: var(--gold-soft);
-      border-color: rgba(212, 175, 55, 0.5);
-      background: rgba(212, 175, 55, 0.1);
-    }
-    .ladder-step strong {
-      display: block;
-      font-size: 0.93rem;
-      margin-bottom: 2px;
+    .ladder-family-btn:hover { border-color: rgba(199, 125, 255, 0.45); color: var(--text); }
+    .ladder-family-btn[aria-pressed="true"] {
+      border-color: var(--accent-soft);
+      background: rgba(76, 29, 149, 0.42);
       color: var(--text);
     }
-    .ladder-step span {
-      display: block;
-      font-size: 0.88rem;
+    .ladder-body {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .ladder-spine {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 18px;
+    }
+    .ladder-vline {
+      position: absolute;
+      left: 4px;
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+      border-radius: 999px;
+      background: rgba(157, 78, 221, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .ladder-vline-fill {
+      width: 100%;
+      height: 12%;
+      background: linear-gradient(0deg, #9d4edd 0%, #60a5fa 75%, #d4af37 100%);
+      transition: height 280ms ease;
+    }
+    .ladder-rung {
+      position: relative;
+      z-index: 1;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #100b1c;
       color: var(--muted);
-      line-height: 1.55;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .ladder-rung-num {
+      font-family: "SpaceGrotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ladder-rung-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ladder-rung:hover { border-color: rgba(199, 125, 255, 0.48); color: var(--text); }
+    .ladder-rung:hover .ladder-rung-name { color: var(--text); }
+    .ladder-rung[aria-selected="true"] {
+      border-color: var(--accent-soft);
+      background: rgba(76, 29, 149, 0.56);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(157, 78, 221, 0.28);
+    }
+    .ladder-rung[aria-selected="true"] .ladder-rung-name { color: #ffffff; }
+    .ladder-rung.is-peak[aria-selected="true"] {
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.24);
+    }
+    .ladder-rung.is-peak[aria-selected="true"] .ladder-rung-name { color: var(--gold-soft); }
+    .ladder-active-card {
+      background: #08060d;
+      border: 1px solid rgba(199, 125, 255, 0.28);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease;
+    }
+    .ladder-active-card.is-peak {
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+    .ladder-active-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ladder-active-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(76, 29, 149, 0.45);
+      color: var(--lavender);
+      border: 1px solid rgba(199, 125, 255, 0.35);
+    }
+    .ladder-active-card.is-peak .ladder-active-badge {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold);
+      border-color: rgba(212, 175, 55, 0.48);
+    }
+    .ladder-active-guide {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .ladder-active-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .ladder-active-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+    .ladder-meter {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      gap: 8px;
+    }
+    .ladder-meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .ladder-meter-head strong {
+      color: var(--lavender);
+      font-variant-numeric: tabular-nums;
+    }
+    .ladder-active-card.is-peak .ladder-meter-head strong {
+      color: var(--gold);
+    }
+    .ladder-meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    .ladder-meter-fill {
+      height: 100%;
+      width: 20%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4c1d95 0%, #9d4edd 60%, #60a5fa 100%);
+      transition: width 280ms ease;
+    }
+    .ladder-active-card.is-peak .ladder-meter-fill {
+      background: linear-gradient(90deg, #9d4edd 0%, #d4af37 100%);
     }
     .ladder-note {
       margin-top: 22px;
@@ -925,21 +1477,101 @@
       color: var(--text);
     }
 
+    .beta-reminder {
+      margin: clamp(48px, 7vh, 72px) 0 0;
+      padding: 22px 26px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #08060d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .beta-reminder p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .beta-reminder strong {
+      color: var(--text);
+      display: block;
+      font-size: 1.02rem;
+      margin-bottom: 2px;
+    }
+
+    /* ================= SPOTLIGHT, REVEAL & MOTION SAFETY ================= */
+    .spot-card {
+      background-image: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(157, 78, 221, 0.08), transparent 72%);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 420ms ease-out, transform 420ms ease-out;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
     @media (max-width: 960px) {
-      .wrap { padding: 22px 18px 64px; }
-      .hero { padding: 26px 22px; }
-      .section-head { margin: 56px 0 22px; }
-      .hero, .vault-banner, .mobility-split { grid-template-columns: 1fr; gap: 28px; }
-      .defs-grid, .benefits-grid, .dims-grid, .flow-strip, .science-grid, .ladder-grid, .phones-grid, .phones-grid--two, .legal-grid { grid-template-columns: 1fr; }
-      .flow-step + .flow-step { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+      .wrap { padding: 18px 14px 64px; }
+      .topbar { top: 8px; padding: 10px 12px; gap: 10px; }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-top: 4px;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a,
+      .btn,
+      .btn-beta-nav { min-height: 48px; }
+      .hero { padding: 26px 18px; gap: 26px; }
+      .section-head { margin: clamp(56px, 8vh, 76px) 0 22px; }
+      .hero, .vault-banner, .mobility-split { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .defs-grid, .method3d-shell, .flow-strip, .science-grid, .phones-grid, .phones-grid--two, .legal-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .flow-step + .flow-step { border-left: none; border-top: 1px solid var(--border); }
+      .vault-banner { padding: 26px 20px; }
+    }
+    @media (max-width: 768px) {
+      .flow-strip::before { display: none; }
+      .ladder-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    }
+    @media (max-width: 640px) {
+      .pillars-shell { padding: 16px; }
+      .pillars-rail { gap: 5px; }
+      .pillar-tab span { display: none; }
+      .pillar-stage { min-height: 295px; padding: 18px 16px 16px; }
+      .method3d-shell { padding: 18px; gap: 20px; }
+      .method3d-tabs { flex-direction: column; }
+      .method3d-tab { width: 100%; min-height: 48px; text-align: left; }
+      .ladder-module { padding: 16px; }
+      .ladder-rung { padding: 10px 12px; }
+      .ladder-family-btn { flex: 1 1 100%; text-align: left; }
+    }
+    @media (max-width: 400px) {
+      .mob-zones { flex-wrap: wrap; justify-content: center; gap: 6px; }
+      .mob-zone-btn { flex: 0 1 auto; padding: 0 10px; min-height: 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .density-fill-anchor { width: 52% !important; transition: none !important; }
+      .pulse-dot, .plane-axis-kinetic, .halo-aura--venn, .halo-aura--rig, .halo-aura--mantra, .pillar-progress-bar { animation: none !important; }
+      .btn, .choice-btn, .rpe-btn, .rig-stage, .reading-progress, .plane-group, .ladder-vline-fill, .ladder-meter-fill, .ladder-rung, .method3d-tab, .pillar-content, .pillar-tab, .pillar-arrow { transition: none !important; }
     }
   </style>
 </head>
 <body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="ambient-halo" id="ambientHalo" aria-hidden="true"></div>
   <div class="wrap">
-    <nav class="topbar">
+    <nav class="topbar" aria-label="Navigation principale">
       <a class="brand-lockup" href="#">
-        <img src="./anchor_icon_c1.png" alt="Logo Anchor" />
         <!-- AnchorWordmark Génération 4 Compact (15px, gap 4.5px, #9D4EDD uniforme) -->
         <span class="anchor-wordmark anchor-wordmark--topbar" aria-label="ANCHOR">
           <svg viewBox="0 0 22 24" preserveAspectRatio="none" aria-hidden="true">
@@ -951,19 +1583,19 @@
         </span>
       </a>
       <div class="nav-links">
-        <a href="#ecrans">Calibrage</a>
-        <a href="#efficacite">Gain de temps</a>
         <a href="#seance-live">En séance</a>
+        <a href="#calibrage">Calibrage</a>
+        <a href="#efficacite">Gain de temps</a>
         <a href="#proprioception">Méthode 3D</a>
         <a href="#mobilite-live">Sas Mobilité</a>
-        <a href="#coffre">Coffre AES-256</a>
+        <a href="#coffre">Coffre</a>
       </div>
+      <a class="btn-beta-nav" href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR">Rejoindre la bêta</a>
     </nav>
 
     <header class="hero">
       <div>
         <div class="hero-brand-row">
-          <img class="hero-icon" src="./anchor_icon_c1.png" alt="Icône officielle Anchor" />
           <!-- AnchorWordmark Génération 4 Hero (30px, gap 9.6px, #9D4EDD uniforme + point #FFFFFF + chevron #D4AF37) -->
           <span class="anchor-wordmark anchor-wordmark--hero" aria-label="ANCHOR">
             <svg viewBox="0 0 22 24" preserveAspectRatio="none" aria-hidden="true">
@@ -975,145 +1607,61 @@
           </span>
         </div>
 
-        <div class="hero-badge"><span class="pulse-dot"></span> Entraînement Guidé &amp; Sur Mesure</div>
-        <h1>Réveillez votre 6ᵉ sens&nbsp;: <span>la proprioception</span>.</h1>
-        <p class="hero-lead">Tout le monde a le droit de se sentir libre de ses mouvements. Permettez à votre cerveau de se reconnecter à chacun de vos gestes.</p>
+        <div class="hero-badge"><span class="pulse-dot"></span> Application mobile iOS &amp; Android · À télécharger en bêta</div>
+        <h1>Réveillez votre 6ᵉ sens&nbsp;:<br /><span>la proprioception.</span></h1>
+        <p class="hero-lead">Guidé à la voix, adapté à votre corps et à vos zones sensibles — pour construire une force durable et fluide, à votre rythme, sans charge mentale.</p>
         <p class="hero-sub">Là où les exercices classiques restent figés sur un seul axe, Anchor explore les trois dimensions de votre corps pour construire force, mobilité et maîtrise dans l'espace.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#ecrans">Tester les écrans</a>
-          <a class="btn btn-ghost" href="#coffre">Sécurité &amp; Données locales</a>
+          <a class="btn btn-primary" href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR">Rejoindre la bêta</a>
+          <a class="btn btn-ghost" href="#seance-live">Tester les écrans</a>
         </div>
+        <p class="hero-platform-note">Application mobile à télécharger sur iOS &amp; Android (accès bêta sur invitation) · 100 % fonctionnelle hors-ligne.</p>
       </div>
 
       <!-- Vrai Diagramme de Venn Proprioception (Step 00) -->
-      <div class="venn-panel">
-        <svg viewBox="0 0 320 245" width="100%" role="img" aria-label="Diagramme de Venn : Ressenti, Contrôle et Liberté convergent vers la Proprioception">
-          <circle cx="160" cy="82" r="62" fill="#9D4EDD" fill-opacity="0.14" stroke="#C77DFF" stroke-opacity="0.72" stroke-width="1.6">
-            <animate attributeName="fill-opacity" values="0.10;0.20;0.10" dur="4.2s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="116" cy="156" r="62" fill="#3B82F6" fill-opacity="0.11" stroke="#60A5FA" stroke-opacity="0.68" stroke-width="1.6">
-            <animate attributeName="fill-opacity" values="0.08;0.17;0.08" dur="4.2s" begin="0.9s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="204" cy="156" r="62" fill="#D4AF37" fill-opacity="0.10" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="1.6">
-            <animate attributeName="fill-opacity" values="0.07;0.16;0.07" dur="4.2s" begin="1.8s" repeatCount="indefinite"/>
-          </circle>
+      <div class="halo-wrap">
+        <div class="halo-aura halo-aura--venn" aria-hidden="true"></div>
+        <div class="venn-panel spot-card">
+          <svg viewBox="0 0 340 250" width="100%" role="img" aria-label="Diagramme de Venn : Ressenti, Contrôle et Liberté convergent vers la Proprioception">
+            <circle cx="170" cy="84" r="65" fill="#9D4EDD" fill-opacity="0.14" stroke="#C77DFF" stroke-opacity="0.72" stroke-width="1.6">
+              <animate attributeName="fill-opacity" values="0.10;0.20;0.10" dur="4.2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="114" cy="160" r="65" fill="#3B82F6" fill-opacity="0.11" stroke="#60A5FA" stroke-opacity="0.68" stroke-width="1.6">
+              <animate attributeName="fill-opacity" values="0.08;0.17;0.08" dur="4.2s" begin="0.9s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="226" cy="160" r="65" fill="#D4AF37" fill-opacity="0.10" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="1.6">
+              <animate attributeName="fill-opacity" values="0.07;0.16;0.07" dur="4.2s" begin="1.8s" repeatCount="indefinite"/>
+            </circle>
 
-          <text x="160" y="48" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.2">RESSENTI</text>
-          <text x="160" y="63" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Écouter ses muscles</text>
+            <text x="170" y="47" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.1">RESSENTI</text>
+            <text x="170" y="61" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9">Écouter ses muscles</text>
 
-          <text x="86" y="172" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">CONTRÔLE</text>
-          <text x="86" y="187" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Geste précis &amp; sûr</text>
+            <text x="106" y="177" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="0.9">CONTRÔLE</text>
+            <text x="106" y="191" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="7.8">Geste précis &amp; sûr</text>
 
-          <text x="234" y="172" text-anchor="middle" fill="#EBD28C" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">LIBERTÉ</text>
-          <text x="234" y="187" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Force &amp; mobilité fluide</text>
+            <text x="234" y="177" text-anchor="middle" fill="#EBD28C" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="0.9">LIBERTÉ</text>
+            <text x="234" y="191" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="7.8">Force &amp; mobilité fluide</text>
 
-          <rect x="88" y="114" width="144" height="28" rx="14" fill="#120826" stroke="#C77DFF" stroke-width="1.4"/>
-          <text x="160" y="132" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.4">PROPRIOCEPTION</text>
-        </svg>
-        <div class="venn-caption">La convergence qui guide chaque séance Anchor</div>
+            <rect x="98" y="116" width="144" height="28" rx="14" fill="#120826" stroke="#C77DFF" stroke-width="1.4"/>
+            <text x="170" y="134" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.4">PROPRIOCEPTION</text>
+          </svg>
+          <div class="venn-caption">La convergence qui guide chaque séance Anchor</div>
+        </div>
       </div>
     </header>
 
-    <section id="ecrans">
+    <section id="seance-live" class="reveal">
       <div class="section-head">
         <div>
-          <span class="section-kicker">Aperçu Vivant · Touchez pour tester</span>
-          <h2>Calibré sur vous, puis guidé en séance</h2>
+          <span class="section-kicker">Au Cœur de Votre Pratique · Touchez pour tester</span>
+          <h2>Constellation &amp; Lecteur biomécanique 2.5D</h2>
         </div>
-        <p class="section-note">Choisissez une intention, un niveau, explorez les 7 pôles et testez le lecteur 2.5D.</p>
+        <p class="section-note">Explorez les 7 pôles moteurs, testez le tempo 3·0·1·0 et simulez votre ressenti de série.</p>
       </div>
 
-      <div class="act-label">Acte 1 · Selon votre intention &amp; votre niveau</div>
-      <div class="phones-grid phones-grid--two">
-        <!-- TÉLÉPHONE A : INTENTION -->
-        <div class="phone-frame">
-          <div class="phone-screen">
-            <div class="notch"></div>
-            <div class="screen-kicker">Calibrage · Votre Objectif</div>
-            <div class="screen-title">Votre Intention</div>
-
-            <div class="ui-card" style="padding:10px 12px;text-align:center;">
-              <div id="goalBadge" style="font-size:0.68rem;font-weight:700;color:#c77dff;letter-spacing:0.08em;margin-bottom:4px;">MUSCLE DENSE · MAÎTRISE DU GESTE</div>
-              <svg viewBox="0 0 240 42" width="100%" height="36" aria-hidden="true">
-                <path id="goalWavePath" fill="none" stroke="#c77dff" stroke-width="2.4" stroke-linecap="round">
-                  <animate attributeName="d"
-                    values="M8 22 Q44 6 80 22 T152 22 T232 22; M8 22 Q44 38 80 22 T152 22 T232 22; M8 22 Q44 6 80 22 T152 22 T232 22"
-                    dur="3s" repeatCount="indefinite"/>
-                </path>
-              </svg>
-            </div>
-
-            <div class="choice-list">
-              <button class="choice-btn" type="button" data-goal="silhouette" style="--choice-accent:#60a5fa;">
-                <small>AFFÛTAGE · DÉPENSE ACTIVE</small>
-                <strong>Affiner sa Silhouette</strong>
-                <span>Rythme soutenu pour tonifier tout le corps.</span>
-              </button>
-              <button class="choice-btn" type="button" data-goal="spine" style="--choice-accent:#e2e8f0;">
-                <small>DÉCOMPRESSION · DOS PROTÉGÉ</small>
-                <strong>Préserver le Dos &amp; la Posture</strong>
-                <span>Renforce la sangle profonde en protégeant le dos.</span>
-              </button>
-              <button class="choice-btn" type="button" data-goal="joints" style="--choice-accent:#d4af37;">
-                <small>ZÉRO FROTTEMENT · MOBILITÉ</small>
-                <strong>Santé Articulaire &amp; Longévité</strong>
-                <span>Mouvements fluides pour bouger sans raideur.</span>
-              </button>
-              <button class="choice-btn active" type="button" data-goal="hypertrophy" style="--choice-accent:#c77dff;">
-                <small>MUSCLE DENSE · TENSION CONTRÔLÉE</small>
-                <strong>Hypertrophie Proprioceptive</strong>
-                <span>Construire du muscle solide grâce à un geste précis.</span>
-              </button>
-            </div>
-
-            <div class="pole-detail" style="margin-top:2px;">
-              <div class="pole-role" id="goalEffect">Anchor adapte le tempo, l'intensité et le choix d'exercices à ce cap précis.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- TÉLÉPHONE B : NIVEAU -->
-        <div class="phone-frame featured">
-          <div class="phone-screen">
-            <div class="notch"></div>
-            <div class="screen-kicker">Calibrage · Votre Expérience</div>
-            <div class="screen-title">Votre Niveau</div>
-
-            <div class="choice-list">
-              <button class="choice-btn active" type="button" data-level="beginner" style="--choice-accent:#60a5fa;">
-                <small>GUIDAGE RENFORCÉ · BASES SÛRES</small>
-                <strong>Initiation &amp; Reprise</strong>
-                <span>Débutant ou reprise après une pause : consignes très simples et zéro jargon.</span>
-              </button>
-              <button class="choice-btn" type="button" data-level="intermediate" style="--choice-accent:#d4af37;">
-                <small>ENCHAÎNEMENTS RYTHMÉS · PROGRESSION</small>
-                <strong>Pratiquant Régulier</strong>
-                <span>Séances fluides avec montée en charge progressive et variété équilibrée.</span>
-              </button>
-              <button class="choice-btn" type="button" data-level="advanced" style="--choice-accent:#c77dff;">
-                <small>RÉPERTOIRE COMPLET · HAUTE INTENSITÉ</small>
-                <strong>Maîtrise Technique &amp; Force</strong>
-                <span>Habitué aux charges lourdes : déverrouille toutes les variantes avancées.</span>
-              </button>
-            </div>
-
-            <div class="mob-note" id="levelEffectBox" style="margin-top:auto;border-color:rgba(96, 165, 250, 0.45);">
-              <strong id="levelEffectTitle" style="color:#93c5fd;">Initiation &amp; Reprise activé</strong>
-              <span id="levelEffectDesc">Les gestes techniques risqués sont écartés, les repères vocaux sont simplifiés et le ressenti reste 100 % intuitif.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="density-card" style="max-width:980px;margin:0 auto;border-color:rgba(157,78,221,0.38);">
-        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-soft);">En option · Transfert sportif &amp; Mouvements clés</div>
-        <p style="color:var(--muted);font-size:0.9rem;margin:0;">Vous pratiquez un sport (ou vous vous en inspirez&nbsp;: course, raquette, escalade, natation, combat…) ou vous rêvez de débloquer un mouvement clé (première traction, squat sur une jambe, dips…)&nbsp;? Choisissez jusqu'à 2 sports ou 2 mouvements clés&nbsp;: Anchor intègre automatiquement les étapes progressives dans vos séances.</p>
-      </div>
-
-      <div class="act-label">Acte 2 · Au cœur de votre pratique</div>
-      <div class="phones-grid">
+      <div class="phones-grid phones-grid--two" style="margin-bottom:0;">
         <!-- ÉCRAN 1 : CONSTELLATION & MOTRICITÉ -->
-        <div class="phone-frame">
+        <div class="phone-frame app-chassis spot-card">
           <div class="phone-screen">
             <div class="notch"></div>
             <div class="screen-kicker">Motricité · 7 Pôles · Répertoire évolutif</div>
@@ -1186,32 +1734,39 @@
             </div>
 
             <div class="dock-mini">
-              <span class="on">Motricité</span><span>Cockpit</span><span>Coffre</span>
+              <span class="on">Motricité</span><span>Tableau</span><span>Athletic Hub</span>
             </div>
           </div>
         </div>
 
         <!-- ÉCRAN 2 : LECTEUR BIOMÉCANIQUE 2.5D & TEMPO -->
-        <div class="phone-frame featured">
+        <div class="halo-wrap">
+          <div class="halo-aura halo-aura--rig" aria-hidden="true"></div>
+          <div class="phone-frame app-chassis featured spot-card">
           <div class="phone-screen">
             <div class="notch"></div>
             <div class="screen-kicker">Arène · Série 2 / 3 · Tempo 3·0·1·0</div>
             <div class="screen-title">Goblet Squat (Rig 2.5D)</div>
 
-            <div class="rig-stage">
+            <div class="rig-stage" id="rigStage">
               <div class="rig-header">
                 <span class="phase-pill"><span class="pulse-dot"></span> <span id="phaseName">DESCENTE LENTE</span></span>
                 <span class="tempo-readout" id="tempoClock">3.0 s</span>
               </div>
-              <svg viewBox="0 0 230 135" width="100%" height="128" aria-label="Animation biomécanique Squat">
-                <line x1="18" y1="122" x2="212" y2="122" stroke="#9d4edd" stroke-opacity="0.38" stroke-width="1.5"/>
+              <svg viewBox="0 0 230 135" width="100%" height="174" aria-label="Animation biomécanique Squat">
+                <line x1="14" y1="122" x2="216" y2="122" stroke="#9d4edd" stroke-opacity="0.45" stroke-width="1.5"/>
+                <g stroke="#9d4edd" stroke-opacity="0.28" stroke-width="1">
+                  <line x1="65" y1="120" x2="65" y2="125"/>
+                  <line x1="115" y1="119" x2="115" y2="126"/>
+                  <line x1="165" y1="120" x2="165" y2="125"/>
+                </g>
                 <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-                  <path stroke="#f3f1f8" stroke-width="4.2">
+                  <path stroke="#f3f1f8" stroke-width="4.4">
                     <animate attributeName="d"
                       values="M112 34 L108 72 L130 96 L112 120; M98 58 L82 94 L128 94 L112 120; M112 34 L108 72 L130 96 L112 120"
                       dur="4s" repeatCount="indefinite"/>
                   </path>
-                  <path stroke="#c77dff" stroke-width="3.2">
+                  <path stroke="#c77dff" stroke-width="3.4">
                     <animate attributeName="d"
                       values="M110 44 L128 53 L133 45; M96 68 L118 75 L122 65; M110 44 L128 53 L133 45"
                       dur="4s" repeatCount="indefinite"/>
@@ -1220,7 +1775,7 @@
                     <animate attributeName="cx" values="114;102;114" dur="4s" repeatCount="indefinite"/>
                     <animate attributeName="cy" values="20;44;20" dur="4s" repeatCount="indefinite"/>
                   </circle>
-                  <circle r="4" fill="#60a5fa">
+                  <circle r="4.5" fill="#60a5fa">
                     <animate attributeName="cx" values="108;82;108" dur="4s" repeatCount="indefinite"/>
                     <animate attributeName="cy" values="72;94;72" dur="4s" repeatCount="indefinite"/>
                   </circle>
@@ -1234,25 +1789,274 @@
                 <strong id="currentLoad" style="font-size:0.95rem;">44 kg</strong>
                 <div id="loadReason" style="font-size:0.7rem;color:var(--accent-soft);">Palier haltères : 2 kg</div>
               </div>
-              <button class="apply-chip" id="applyLoadBtn" type="button">➔ Appliquer 46 kg</button>
+              <button class="apply-chip" id="applyLoadBtn" type="button">→ Appliquer 46 kg</button>
             </div>
 
             <div style="font-size:0.68rem;color:var(--accent-soft);font-weight:700;letter-spacing:0.08em;">RESSENTI DE LA SÉRIE (1-TAP)</div>
             <div class="rpe-grid">
-              <button class="rpe-btn" type="button" data-rpe="6">Facile</button>
+              <button class="rpe-btn rpe-btn--jade" type="button" data-rpe="6">Facile</button>
               <button class="rpe-btn active" type="button" data-rpe="8">Juste bien</button>
               <button class="rpe-btn" type="button" data-rpe="9">Très intense</button>
               <button class="rpe-btn" type="button" data-rpe="10">À l'échec</button>
             </div>
           </div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- ÉCRAN 3 : FLOW MOBILITÉ ACTIVE -->
-        <div class="phone-frame mobility">
+    <section id="mantra" class="mantra-band reveal" aria-label="Manifeste Anchor">
+      <div class="halo-aura halo-aura--mantra" aria-hidden="true"></div>
+      <blockquote>«&nbsp;Tout le monde a le droit de se sentir libre de ses mouvements.&nbsp;»</blockquote>
+      <p>Permettez à votre cerveau de se reconnecter à chacun de vos mouvements.</p>
+    </section>
+
+    <section id="calibrage" class="reveal">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <span class="section-kicker">Calibrage Initial · 2 Minutes</span>
+          <h2>Calibré sur votre intention et votre niveau</h2>
+        </div>
+        <p class="section-note">Choisissez une intention et votre point de départ pour voir comment Anchor adapte immédiatement vos séances.</p>
+      </div>
+
+      <div class="phones-grid phones-grid--two">
+        <!-- TÉLÉPHONE A : INTENTION -->
+        <div class="phone-frame app-chassis spot-card">
           <div class="phone-screen">
             <div class="notch"></div>
-            <div class="screen-kicker">Sas Mobilité · Jours off &amp; au besoin (3–15 min)</div>
-            <div class="screen-title" id="mobTitle">World's Greatest Stretch</div>
+            <div class="screen-kicker">Calibrage · Votre Intention</div>
+            <div class="screen-title">Votre Intention</div>
+
+            <div class="ui-card" style="padding:10px 12px;text-align:center;">
+              <div id="goalBadge" style="font-size:0.68rem;font-weight:700;color:#c77dff;letter-spacing:0.08em;margin-bottom:4px;">MUSCLE DENSE · MAÎTRISE DU GESTE</div>
+              <svg viewBox="0 0 240 42" width="100%" height="36" aria-hidden="true">
+                <path id="goalWavePath" fill="none" stroke="#c77dff" stroke-width="2.4" stroke-linecap="round">
+                  <animate attributeName="d"
+                    values="M8 22 Q44 6 80 22 T152 22 T232 22; M8 22 Q44 38 80 22 T152 22 T232 22; M8 22 Q44 6 80 22 T152 22 T232 22"
+                    dur="3s" repeatCount="indefinite"/>
+                </path>
+              </svg>
+            </div>
+
+            <div class="choice-list">
+              <button class="choice-btn" type="button" data-goal="silhouette" style="--choice-accent:#c77dff;">
+                <small>AFFÛTAGE · DÉPENSE ACTIVE</small>
+                <strong>Affiner sa Silhouette</strong>
+                <span>Rythme soutenu pour tonifier tout le corps.</span>
+              </button>
+              <button class="choice-btn" type="button" data-goal="spine" style="--choice-accent:#e2e8f0;">
+                <small>DÉCOMPRESSION · DOS PRÉSERVÉ</small>
+                <strong>Préserver le Dos &amp; la Posture</strong>
+                <span>Renforce la sangle profonde en protégeant le dos.</span>
+              </button>
+              <button class="choice-btn" type="button" data-goal="joints" style="--choice-accent:#d4af37;">
+                <small>ZÉRO FROTTEMENT · MOBILITÉ</small>
+                <strong>Santé Articulaire &amp; Longévité</strong>
+                <span>Mouvements fluides pour bouger sans raideur.</span>
+              </button>
+              <button class="choice-btn active" type="button" data-goal="hypertrophy" style="--choice-accent:#c77dff;">
+                <small>MUSCLE DENSE · TENSION CONTRÔLÉE</small>
+                <strong>Hypertrophie Proprioceptive</strong>
+                <span>Construire du muscle solide grâce à un geste précis.</span>
+              </button>
+            </div>
+
+            <div class="pole-detail" style="margin-top:2px;">
+              <div class="pole-role" id="goalEffect">Anchor adapte le tempo, l'intensité et le choix d'exercices à ce cap précis.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TÉLÉPHONE B : NIVEAU -->
+        <div class="phone-frame app-chassis featured spot-card">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="screen-kicker">Calibrage · Votre Expérience</div>
+            <div class="screen-title">Votre Niveau</div>
+
+            <div class="choice-list">
+              <button class="choice-btn active" type="button" data-level="beginner" style="--choice-accent:#10b981;">
+                <small>GUIDAGE RENFORCÉ · BASES SÛRES</small>
+                <strong>Initiation &amp; Reprise</strong>
+                <span>Débutant ou reprise après une pause : consignes très simples et zéro jargon.</span>
+              </button>
+              <button class="choice-btn" type="button" data-level="intermediate" style="--choice-accent:#d4af37;">
+                <small>ENCHAÎNEMENTS RYTHMÉS · PROGRESSION</small>
+                <strong>Pratiquant Régulier</strong>
+                <span>Séances fluides avec montée en charge progressive et variété équilibrée.</span>
+              </button>
+              <button class="choice-btn" type="button" data-level="advanced" style="--choice-accent:#c77dff;">
+                <small>RÉPERTOIRE COMPLET · HAUTE INTENSITÉ</small>
+                <strong>Maîtrise Technique &amp; Force</strong>
+                <span>Habitué aux charges lourdes : déverrouille toutes les variantes avancées.</span>
+              </button>
+            </div>
+
+            <div class="mob-note" id="levelEffectBox" style="margin-top:auto;border-color:rgba(16, 185, 129, 0.45);">
+              <strong id="levelEffectTitle" style="color:#10b981;">Initiation &amp; Reprise activé</strong>
+              <span id="levelEffectDesc">Les gestes techniques risqués sont écartés, les repères vocaux sont simplifiés et le ressenti reste 100 % intuitif.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="density-card spot-card" style="max-width:980px;margin:0 auto;border-color:var(--border);">
+        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-soft);">En option · Transfert sportif &amp; Mouvements clés</div>
+        <p style="color:var(--muted);font-size:0.9rem;margin:0;">Vous pratiquez un sport (ou vous vous en inspirez&nbsp;: course, raquette, escalade, natation, combat…) ou vous rêvez de débloquer un mouvement clé (première traction, squat sur une jambe, dips…)&nbsp;? Choisissez jusqu'à 2 sports ou 2 mouvements clés&nbsp;: Anchor intègre automatiquement les étapes progressives dans vos séances.</p>
+      </div>
+    </section>
+
+    <section id="efficacite" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Efficacité, Sécurité &amp; Simplicité</span>
+          <h2>Gagnez du temps, progressez à votre rythme</h2>
+        </div>
+        <p class="section-note">À volume de travail égal, jusqu'à 2× plus condensé — et vous choisissez librement votre durée (30, 45, 60 ou 75&nbsp;min).</p>
+      </div>
+
+      <div class="density-card spot-card" id="densityCard">
+        <div class="density-row">
+          <div class="density-label">
+            <span style="color:var(--muted);">FORMAT CLASSIQUE (longs temps d'attente entre les séries)</span>
+            <span style="color:var(--muted);">~60 à 90 min pour le même volume</span>
+          </div>
+          <div class="density-track"><div class="density-fill-classic"></div></div>
+        </div>
+        <div class="density-row">
+          <div class="density-label">
+            <span style="color:var(--lavender);">FORMAT ANCHOR (Full Body : tout le corps en synergie, chaque zone respire à son tour)</span>
+            <span style="color:var(--accent-soft);">Durée libre 30 à 75 min · jusqu'à 2× plus condensé</span>
+          </div>
+          <div class="density-track"><div class="density-fill-anchor"></div></div>
+        </div>
+      </div>
+
+      <div class="pillars-shell spot-card" id="pillarsShell">
+        <div class="pillars-rail-wrap">
+          <div class="pillars-rail" role="tablist" aria-label="Les 6 piliers Anchor">
+            <button class="pillar-tab" type="button" role="tab" aria-selected="true" data-pillar="0"><strong>01</strong><span>Synergie</span></button>
+            <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-pillar="1"><strong>02</strong><span>Zéro charge</span></button>
+            <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-pillar="2"><strong>03</strong><span>Simple</span></button>
+            <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-pillar="3"><strong>04</strong><span>Articulations</span></button>
+            <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-pillar="4"><strong>05</strong><span>Évolutif</span></button>
+            <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-pillar="5"><strong>06</strong><span>Mobilité</span></button>
+          </div>
+          <div class="pillar-progress-track" aria-hidden="true">
+            <div class="pillar-progress-bar" id="pillarProgressBar"></div>
+          </div>
+        </div>
+
+        <div class="pillar-stage" role="tabpanel">
+          <span class="pillar-watermark" id="pillarWatermark" aria-hidden="true">01</span>
+          <div class="pillar-content" id="pillarContent">
+            <span class="def-tag" id="pillarTag">01 · Full Body · Corps en synergie</span>
+            <h3 id="pillarTitle">Tout le corps, sans vous épuiser</h3>
+            <p id="pillarDesc">Anchor entraîne votre corps comme un tout en synergie (Full Body)&nbsp;: chaque muscle récupère tranquillement pendant qu'une autre zone travaille. Des séances condensées, respectueuses de votre souffle, sur la durée de votre choix (30 à 75&nbsp;min).</p>
+          </div>
+          <div class="pillar-controls">
+            <div class="pillar-nav">
+              <button class="pillar-arrow" id="pillarPrev" type="button" aria-label="Pilier précédent">&lsaquo;</button>
+              <button class="pillar-arrow" id="pillarNext" type="button" aria-label="Pilier suivant">&rsaquo;</button>
+            </div>
+            <button class="pillar-status-btn" id="pillarStatusBtn" type="button">Auto · 01 / 06</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proprioception" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Les 3 Dimensions de l'Espace</span>
+          <h2>Pourquoi Anchor entraîne votre corps en 3D</h2>
+        </div>
+        <p class="section-note">Les exercices classiques restent figés sur un seul axe. Votre vie quotidienne et votre sport se jouent dans les trois plans.</p>
+      </div>
+
+      <div class="method3d-shell spot-card">
+        <div>
+          <div class="method3d-tabs" role="tablist" aria-label="Les 3 plans de mouvement">
+            <button class="method3d-tab" type="button" role="tab" aria-selected="true" data-plane="sagittal">1 · Avant / Arrière</button>
+            <button class="method3d-tab" type="button" role="tab" aria-selected="false" data-plane="frontal">2 · Gauche / Droite</button>
+            <button class="method3d-tab" type="button" role="tab" aria-selected="false" data-plane="transverse">3 · Rotation</button>
+          </div>
+          <h3 class="method3d-title" id="planeTitle">Avancer, Fléchir, Pousser &amp; Tirer</h3>
+          <p class="method3d-desc" id="planeDesc">Se baisser, pousser devant soi, tirer vers soi et avancer dans l'axe naturel du corps.</p>
+          <ul class="method3d-examples" id="planeExamples">
+            <li>Goblet Squat</li>
+            <li>Soulevé Roumain</li>
+            <li>Tractions Anneaux</li>
+          </ul>
+        </div>
+        <div class="method3d-stage">
+          <svg id="planeSvg" viewBox="0 0 280 210" width="100%" role="img" aria-label="Schéma vectoriel des 3 plans anatomiques">
+            <circle cx="140" cy="105" r="76" fill="none" stroke="#9d4edd" stroke-opacity="0.16" stroke-dasharray="3 4"/>
+            <g class="plane-group is-active" data-plane-group="sagittal">
+              <polygon points="108,34 172,56 172,174 108,152" fill="#9d4edd" fill-opacity="0.18" stroke="#c77dff" stroke-width="1.5"/>
+              <line class="plane-axis-kinetic" x1="88" y1="86" x2="192" y2="124" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <g class="plane-group" data-plane-group="frontal">
+              <polygon points="68,54 212,54 212,156 68,156" fill="#9d4edd" fill-opacity="0.16" stroke="#c77dff" stroke-width="1.5"/>
+              <line class="plane-axis-kinetic" x1="54" y1="105" x2="226" y2="105" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <g class="plane-group" data-plane-group="transverse">
+              <ellipse cx="140" cy="105" rx="74" ry="26" fill="#9d4edd" fill-opacity="0.18" stroke="#c77dff" stroke-width="1.5"/>
+              <path class="plane-axis-kinetic" d="M84 96 A58 20 0 1 1 194 114" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <circle cx="140" cy="105" r="4" fill="#ffffff"/>
+          </svg>
+          <div class="method3d-caption" id="planeCaption">Plan sagittal · Axe avant / arrière</div>
+        </div>
+      </div>
+
+      <div class="method-subhead">
+        <div>
+          <span class="section-kicker">De la Perception à la Force Libre</span>
+          <h3>Proprioception, Mobilisation articulaire &amp; Mobilité</h3>
+        </div>
+        <p class="section-note">Comment ces trois étapes s'enchaînent concrètement dans votre progression.</p>
+      </div>
+
+      <div class="flow-strip">
+        <article class="flow-step">
+          <span class="flow-watermark" aria-hidden="true">01</span>
+          <span class="def-tag">Étape 1 · Percevoir</span>
+          <h3>La Proprioception</h3>
+          <p>La capacité de votre cerveau à percevoir en temps réel la position, le mouvement et la tension de chaque articulation dans les trois dimensions de l'espace — sans avoir besoin de la regarder. C'est elle qui orchestre la précision et la stabilité de vos gestes.</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-watermark" aria-hidden="true">02</span>
+          <span class="def-tag">Étape 2 · Éveiller sans fatigue</span>
+          <h3>La Mobilisation Articulaire</h3>
+          <p>Premier temps de la mobilité, la mobilisation articulaire met vos articulations en mouvement contrôlé pour éveiller leurs capteurs et ouvrir vos amplitudes sans fatigue nerveuse, avant que vos séances n'y construisent la force.</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-watermark" aria-hidden="true">03</span>
+          <span class="def-tag">Étape 3 · Ancrer la force</span>
+          <h3>La Mobilité</h3>
+          <p>La mobilité est l'amplitude dans laquelle vous possédez de la force et du contrôle. Lorsqu'une articulation manque de repères, le cerveau la verrouille par réflexe de protection : affiner votre proprioception rassure le système nerveux, lève ces freins et permet d'ancrer une mobilité durable sous tension maîtrisée.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="mobilite-live" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Jours Off &amp; Au Besoin · 5 à 15 min</span>
+          <h2>Un Sas Mobilité pour débloquer sans forcer</h2>
+        </div>
+        <p class="section-note">Touchez les 5 zones dans l'écran pour explorer la routine guidée.</p>
+      </div>
+
+      <div class="mobility-split">
+        <!-- ÉCRAN 3 : FLOW MOBILITÉ ACTIVE -->
+        <div class="phone-frame app-chassis mobility spot-card">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="screen-kicker">Sas Mobilité · Jours off &amp; au besoin (5–15 min)</div>
+            <div class="screen-title" id="mobTitle">Fente d'ouverture complète</div>
 
             <div class="mob-stage">
               <div style="font-size:0.68rem;font-weight:700;color:#93c5fd;margin-bottom:4px;" id="mobBreath">RESPIRATION 4 · 2 · 6 · AMPLE &amp; FLUIDE</div>
@@ -1303,208 +2107,83 @@
             </div>
 
             <div class="dock-mini">
-              <span>Motricité</span><span class="on">Mobilité</span><span>Coffre</span>
+              <span>Tableau</span><span class="on">Mobilité</span><span>Athletic Hub</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobility-copy">
+          <div>
+            <span class="def-tag">Espace dédié · Sans fatigue ajoutée</span>
+            <h3>Quand une articulation coince, ou simplement pour souffler</h3>
+            <p style="margin-top:8px;">Que ce soit un jour de repos, après plusieurs heures assis ou parce qu'une gêne apparaît sur une zone précise, vous lancez une routine courte de 5 à 15 minutes — guidée au rythme de la respiration.</p>
+          </div>
+
+          <ul class="mobility-points">
+            <li class="spot-card">
+              <strong>Pensé pour les jours de repos ou une gêne ponctuelle</strong>
+              Une routine guidée de 5 à 15 min dès qu'une zone paraît raide (hanches, dos, épaules, chevilles).
+            </li>
+            <li class="spot-card">
+              <strong>Mode Doux automatique</strong>
+              Adapté à votre niveau et à vos zones sensibles — aucun mouvement brusque, tout se joue au rythme de la respiration 4·2·6.
+            </li>
+            <li class="spot-card">
+              <strong>Zéro fatigue ajoutée sur votre cycle</strong>
+              La mobilisation articulaire réveille les capteurs et ouvre l'amplitude sans entamer votre récupération de force.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="progression-proprio" class="reveal">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Échelle de Proprioception · Du guidé au libre</span>
+          <h2>Progresser palier par palier (Niveaux 1 à 5)</h2>
+        </div>
+        <p class="section-note">Chaque exercice est noté de 1 (geste guidé et stable) à 5 (mouvement libre exigeant pour l'équilibre). Anchor vous place au bon palier, sans jamais sauter d'étape.</p>
+      </div>
+
+      <div class="ladder-module spot-card">
+        <div class="ladder-switch" role="group" aria-label="Famille d'exercice">
+          <button class="ladder-family-btn" type="button" data-family="pull" aria-pressed="true">Haut du corps (Tractions)</button>
+          <button class="ladder-family-btn" type="button" data-family="squat" aria-pressed="false">Bas du corps (Squat Bulgare)</button>
+        </div>
+
+        <div class="ladder-body">
+          <div class="ladder-spine" role="tablist" aria-orientation="vertical" aria-label="Échelle de proprioception du niveau 5 au niveau 1">
+            <div class="ladder-vline" aria-hidden="true"><div class="ladder-vline-fill" id="ladderLineFill"></div></div>
+            <button class="ladder-rung is-peak" type="button" role="tab" aria-selected="false" data-level="5"><span class="ladder-rung-num">NIV. 5</span><span class="ladder-rung-name">Tractions aux anneaux libres</span></button>
+            <button class="ladder-rung" type="button" role="tab" aria-selected="false" data-level="4"><span class="ladder-rung-num">NIV. 4</span><span class="ladder-rung-name">Tractions strictes sur barre fixe</span></button>
+            <button class="ladder-rung" type="button" role="tab" aria-selected="false" data-level="3"><span class="ladder-rung-num">NIV. 3</span><span class="ladder-rung-name">Tractions assistées à l'élastique</span></button>
+            <button class="ladder-rung" type="button" role="tab" aria-selected="false" data-level="2"><span class="ladder-rung-num">NIV. 2</span><span class="ladder-rung-name">Tirage vertical guidé</span></button>
+            <button class="ladder-rung" type="button" role="tab" aria-selected="true" data-level="1"><span class="ladder-rung-num">NIV. 1</span><span class="ladder-rung-name">Tirage poitrine appuyée</span></button>
+          </div>
+
+          <div class="ladder-active-card" id="ladderActiveCard" role="tabpanel">
+            <div>
+              <div class="ladder-active-meta">
+                <span class="ladder-active-badge" id="ladderBadge">NIV. 1 / 5</span>
+                <span class="ladder-active-guide" id="ladderGuide">Guidé · Buste stabilisé</span>
+              </div>
+              <h3 class="ladder-active-title" id="ladderTitle">Tirage poitrine appuyée</h3>
+              <p class="ladder-active-desc" id="ladderDesc">Appui thoracique complet pour sentir le travail du dos sans contrainte sur les lombaires.</p>
+            </div>
+            <div class="ladder-meter">
+              <div class="ladder-meter-head">
+                <span>Liberté &amp; Stabilité 3D</span>
+                <strong id="ladderMeterVal">20 % · Guidé</strong>
+              </div>
+              <div class="ladder-meter-track"><div class="ladder-meter-fill" id="ladderMeterFill"></div></div>
             </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <section id="efficacite">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Efficacité, Sécurité &amp; Simplicité</span>
-          <h2>Gagnez du temps, progressez à votre rythme</h2>
-        </div>
-        <p class="section-note">À volume de travail égal, jusqu'à 2× plus condensé — et vous choisissez librement votre durée (30, 45, 60 ou 75&nbsp;min).</p>
-      </div>
-
-      <div class="density-card">
-        <div class="density-row">
-          <div class="density-label">
-            <span style="color:var(--muted);">FORMAT CLASSIQUE (longs temps d'attente entre les séries)</span>
-            <span style="color:var(--muted);">~60 à 90 min pour le même volume</span>
-          </div>
-          <div class="density-track"><div class="density-fill-classic"></div></div>
-        </div>
-        <div class="density-row">
-          <div class="density-label">
-            <span style="color:var(--lavender);">FORMAT ANCHOR (Full Body : tout le corps en synergie, chaque zone respire à son tour)</span>
-            <span style="color:var(--accent-soft);">Durée libre 30 à 75 min · jusqu'à 2× plus condensé</span>
-          </div>
-          <div class="density-track"><div class="density-fill-anchor"></div></div>
-        </div>
-      </div>
-
-      <div class="benefits-grid">
-        <article class="benefit-item">
-          <span class="def-tag">01 · Full Body · Corps en synergie</span>
-          <h3>Tout le corps, sans vous épuiser</h3>
-          <p>Anchor entraîne votre corps comme un tout en synergie (Full Body)&nbsp;: chaque muscle récupère tranquillement pendant qu'une autre zone travaille. Des séances condensées, respectueuses de votre souffle, sur la durée de votre choix (30 à 75&nbsp;min).</p>
-        </article>
-        <article class="benefit-item">
-          <span class="def-tag">02 · Zéro charge mentale</span>
-          <h3>Vous ouvrez, vous êtes guidé</h3>
-          <p>Après 2 minutes de mise en place lors de votre première ouverture (repères, rythme, zones sensibles), vous n'avez plus rien à planifier — à chaque séance, tout s'adapte ensuite automatiquement à votre temps disponible, votre lieu (salle, machines ou maison) et votre forme du jour.</p>
-        </article>
-        <article class="benefit-item">
-          <span class="def-tag">03 · Simple dès le 1ᵉʳ jour</span>
-          <h3>Accessible sans jargon</h3>
-          <p>Voix claire par-dessus votre musique, animation lisible avant chaque série et ressenti en un tap&nbsp;: débutant ou confirmé, vous savez toujours quoi faire.</p>
-        </article>
-        <article class="benefit-item">
-          <span class="def-tag">04 · Adapté à vos zones sensibles</span>
-          <h3>Vos articulations passent avant tout</h3>
-          <p>Genou, épaule ou bas du dos fragile&nbsp;? Les mouvements trop contraignants sont écartés automatiquement, et vous pouvez remplacer n'importe quel exercice en un geste pendant la séance.</p>
-        </article>
-        <article class="benefit-item">
-          <span class="def-tag">05 · Progresser sans lassitude</span>
-          <h3>Assez stable pour progresser, assez varié pour aimer</h3>
-          <p>Vos séances évoluent par cycles avec des suggestions de poids basées sur votre ressenti réel — assez de continuité pour progresser, assez de variété pour ne jamais vivre le sport comme une corvée.</p>
-        </article>
-        <article class="benefit-item">
-          <span class="def-tag">06 · Un Flow Mobilité pour les jours de repos</span>
-          <h3>Délier vos articulations sans forcer</h3>
-          <p>Une routine guidée de 3 à 15&nbsp;min à lancer dès qu'une zone paraît raide&nbsp;; des variantes douces s'activent automatiquement selon votre niveau et vos sensibilités pour délier vos articulations sans forcer.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="proprioception">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Les 3 Dimensions de l'Espace</span>
-          <h2>Pourquoi Anchor entraîne votre corps en 3D</h2>
-        </div>
-        <p class="section-note">Les exercices classiques restent figés sur un seul axe. Votre vie quotidienne et votre sport se jouent dans les trois plans.</p>
-      </div>
-
-      <div class="dims-grid">
-        <article class="dim-col">
-          <span class="def-tag">1ʳᵉ Dimension · Avant / Arrière (plan sagittal)</span>
-          <h3>Avancer, Fléchir, Pousser &amp; Tirer</h3>
-          <p>Se baisser, pousser devant soi, tirer vers soi et avancer dans l'axe naturel du corps (ex.&nbsp;: <em>Goblet Squat, Soulevé Roumain, Tractions Anneaux, Pompes</em>).</p>
-        </article>
-        <article class="dim-col">
-          <span class="def-tag">2ᵉ Dimension · Gauche / Droite (plan frontal)</span>
-          <h3>Équilibre sur les Côtés &amp; sur un Pied</h3>
-          <p>Rester solide sur un appui, garder le bassin et le genou bien alignés dans les mouvements latéraux (ex.&nbsp;: <em>Fente Bulgare, Gainage Latéral, Marche Chargée</em>).</p>
-        </article>
-        <article class="dim-col">
-          <span class="def-tag">3ᵉ Dimension · Rotation / Anti-rotation (plan transverse)</span>
-          <h3>Tourner &amp; Rester Stable</h3>
-          <p>Tourner le buste avec aisance ou empêcher le dos de vriller quand une force vous tire sur le côté (ex.&nbsp;: <em>Pallof Press, Bird-Dog, Ouverture Thoracique</em>).</p>
-        </article>
-      </div>
-
-      <div class="method-subhead">
-        <div>
-          <span class="section-kicker">De la Perception à la Force Libre</span>
-          <h3>Proprioception, Mobilisation articulaire &amp; Mobilité</h3>
-        </div>
-        <p class="section-note">Comment ces trois étapes s'enchaînent concrètement dans votre progression.</p>
-      </div>
-
-      <div class="flow-strip">
-        <article class="flow-step">
-          <span class="def-tag">Étape 1 · Percevoir</span>
-          <h3>La Proprioception</h3>
-          <p>La capacité de votre cerveau à percevoir en temps réel la position, le mouvement et la tension de chaque articulation dans les trois dimensions de l'espace — sans avoir besoin de la regarder. C'est elle qui orchestre la précision et la stabilité de vos gestes.</p>
-        </article>
-        <article class="flow-step">
-          <span class="def-tag">Étape 2 · Éveiller sans fatigue</span>
-          <h3>La Mobilisation Articulaire</h3>
-          <p>Premier temps de la mobilité, la mobilisation articulaire met vos articulations en mouvement contrôlé pour éveiller leurs capteurs et ouvrir vos amplitudes sans fatigue nerveuse, avant que vos séances n'y construisent la force.</p>
-        </article>
-        <article class="flow-step">
-          <span class="def-tag">Étape 3 · Ancrer la force</span>
-          <h3>La Mobilité</h3>
-          <p>La mobilité est l'amplitude dans laquelle vous possédez de la force et du contrôle. Lorsqu'une articulation manque de repères, le cerveau la verrouille par réflexe de protection : affiner votre proprioception rassure le système nerveux, lève ces freins et permet d'ancrer une mobilité durable sous tension maîtrisée.</p>
-        </article>
-      </div>
-
-      <div id="progression-proprio">
-        <div class="method-subhead">
-          <div>
-            <span class="section-kicker">Échelle de Proprioception · Du guidé au libre</span>
-            <h3>Progresser palier par palier (Niveaux 1 à 5)</h3>
-          </div>
-          <p class="section-note">Chaque exercice est noté de 1 (geste guidé et stable) à 5 (mouvement libre exigeant pour l'équilibre). Anchor vous place au bon palier, sans jamais sauter d'étape.</p>
-        </div>
-
-        <div class="ladder-grid">
-          <article class="ladder-card">
-            <h3>Haut du corps · Vers les Tractions aux anneaux libres (Niv. 5/5)</h3>
-            <ol class="ladder-steps">
-              <li class="ladder-step">
-                <span class="ladder-badge">Niv. 2</span>
-                <div>
-                  <strong>Tirage vertical guidé (ou tirage poitrine appuyée)</strong>
-                  <span>Assis et stabilisé, pour apprendre à sentir et engager son dos sans porter tout son poids.</span>
-                </div>
-              </li>
-              <li class="ladder-step">
-                <span class="ladder-badge">Niv. 3</span>
-                <div>
-                  <strong>Tractions assistées à l'élastique</strong>
-                  <span>Premier mouvement suspendu, allégé pour apprivoiser la trajectoire et le gainage.</span>
-                </div>
-              </li>
-              <li class="ladder-step">
-                <span class="ladder-badge">Niv. 4</span>
-                <div>
-                  <strong>Tractions strictes sur barre fixe</strong>
-                  <span>Poids de corps complet, montée et descente maîtrisées sans élan.</span>
-                </div>
-              </li>
-              <li class="ladder-step peak">
-                <span class="ladder-badge">Niv. 5</span>
-                <div>
-                  <strong>Tractions aux anneaux libres</strong>
-                  <span>Les anneaux bougent dans toutes les directions : épaules, poignets et tronc stabilisent chaque centimètre.</span>
-                </div>
-              </li>
-            </ol>
-          </article>
-
-          <article class="ladder-card">
-            <h3>Bas du corps · Vers le Squat Bulgare (Niv. 5/5)</h3>
-            <ol class="ladder-steps">
-              <li class="ladder-step">
-                <span class="ladder-badge">Niv. 2</span>
-                <div>
-                  <strong>Presse à cuisses ou Squat guidé</strong>
-                  <span>Bâtir la force des jambes sur un appui rassurant et parfaitement stable.</span>
-                </div>
-              </li>
-              <li class="ladder-step">
-                <span class="ladder-badge">Niv. 4</span>
-                <div>
-                  <strong>Goblet Squat</strong>
-                  <span>Un poids tenu devant la poitrine sert de contrepoids naturel pour garder le buste droit et descendre proprement.</span>
-                </div>
-              </li>
-              <li class="ladder-step">
-                <span class="ladder-badge">Niv. 4+</span>
-                <div>
-                  <strong>Squat Bulgare au poids du corps</strong>
-                  <span>Pied arrière sur banc, sans charge, pour apprivoiser l'équilibre sur une jambe.</span>
-                </div>
-              </li>
-              <li class="ladder-step peak">
-                <span class="ladder-badge">Niv. 5</span>
-                <div>
-                  <strong>Squat Bulgare chargé</strong>
-                  <span>Force, profondeur et stabilité complète sur une jambe.</span>
-                </div>
-              </li>
-            </ol>
-          </article>
-        </div>
-
-        <div class="ladder-note">
-          <strong>Comment Anchor vous fait évoluer :</strong> dès que vos séances confirment un geste fluide (rythme respecté, ressenti maîtrisé et appuis solides), la Constellation débloque le palier suivant de la même famille — jamais trop tôt, jamais au hasard.
-        </div>
+      <div class="ladder-note">
+        <strong>Comment Anchor vous fait évoluer :</strong> dès que vos séances confirment un geste fluide (rythme respecté, ressenti maîtrisé et appuis solides), la Constellation débloque le palier suivant de la même famille — jamais trop tôt, jamais au hasard.
       </div>
 
       <!-- SECTION APPUYÉ SUR LA SCIENCE DU MOUVEMENT -->
@@ -1529,7 +2208,7 @@
             <p><strong>Gray Cook</strong> (<em>Movement</em>, 2010) &amp; <strong>Kelly Starrett</strong> (<em>Becoming a Supple Leopard</em>, 2013) — «&nbsp;D'abord bien bouger, ensuite bouger souvent&nbsp;»&nbsp;: délier et contrôler ses amplitudes avant d'ajouter de la charge.</p>
           </article>
           <article class="science-ref">
-            <span class="def-tag">03 · Dos Protégé &amp; Efficacité</span>
+            <span class="def-tag">03 · Hygiène du Dos &amp; Efficacité</span>
             <h4>Low Back Disorders &amp; No Time to Lift</h4>
             <p><strong>Pr Stuart McGill</strong> (2015) &amp; <strong>V. M. Iversen et al.</strong> (<em>Sports Medicine</em>, 2021) — Protéger la colonne par un gainage propre et condenser les séances en alternant des groupes musculaires complémentaires.</p>
           </article>
@@ -1538,7 +2217,7 @@
     </section>
 
     <!-- SECTION DÉDIÉE COFFRE SOUVERAIN AES-256 -->
-    <section id="coffre">
+    <section id="coffre" class="reveal">
       <div class="section-head">
         <div>
           <span class="section-kicker">Confidentialité Par Construction</span>
@@ -1546,11 +2225,11 @@
         </div>
       </div>
 
-      <div class="vault-banner">
+      <div class="vault-banner spot-card">
         <div>
           <span class="vault-pill">100 % Local · Hors-Ligne Total</span>
           <h3>Votre corps ne quitte jamais votre téléphone.</h3>
-          <p>Anchor chiffre toutes vos données d'entraînement, bilans, ressentis et progressions localement en AES-256 grâce au trousseau matériel de votre appareil. Aucune note vocale, aucune douleur et aucun historique corporel ne sont stockés sur un serveur distant.</p>
+          <p>Anchor chiffre toutes vos données d'entraînement, repères, ressentis et progressions localement en AES-256 grâce au trousseau matériel de votre appareil. Aucune note vocale, aucune douleur et aucun historique corporel ne sont stockés sur un serveur distant.</p>
         </div>
 
         <div class="vault-specs">
@@ -1570,7 +2249,15 @@
       </div>
     </section>
 
-    <section id="conformite">
+    <section id="conformite" class="reveal">
+      <div class="beta-reminder spot-card">
+        <div>
+          <strong>Télécharger l'application mobile Anchor (iOS &amp; Android)</strong>
+          <p>L'application est disponible en bêta privée sur invitation — testez-la sur vos séances et partagez vos retours.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR">Rejoindre la bêta</a>
+      </div>
+
       <div class="section-head">
         <div>
           <span class="section-kicker">Transparence &amp; Cadre Légal</span>
@@ -1663,31 +2350,31 @@
 
       var mobZones = {
         full: {
-          title: "World's Greatest Stretch",
+          title: "Fente d'ouverture complète",
           breath: 'RESPIRATION 4 · 2 · 6 · AMPLE & FLUIDE',
           detailTitle: 'Jours off & au besoin · Mode Doux auto',
           detailDesc: 'Déverrouille hanches, dos ou épaules en douceur (adapté si une gêne est signalée), sans fatigue sur votre cycle de force.'
         },
         hips: {
-          title: '90/90 Hip Switches & Deep Pry',
+          title: 'Rotations de hanches 90/90',
           breath: 'RESPIRATION 4 · 2 · 6 · ROTATION HANCHE DOUCE',
           detailTitle: 'Zone Hanches · Hanches libres & mobiles',
           detailDesc: 'Libère vos hanches en douceur avant vos séances de jambes ou après une longue journée assis.'
         },
         shoulders: {
-          title: 'Shoulder CARs & Thread the Needle',
+          title: 'Cercles d\'épaules & ouverture dorsale',
           breath: 'RESPIRATION 4 · 2 · 6 · ROTATION DOUCE',
           detailTitle: 'Zone Épaules · Épaules libres & déliées',
           detailDesc: 'Redonne de l\'aisance aux épaules pour lever les bras sans raideur ni tension dans le dos.'
         },
         spine: {
-          title: 'Cat-Cow & Child\'s Pose 360°',
+          title: 'Ondulations du dos & posture de l\'enfant',
           breath: 'RESPIRATION 4 · 2 · 8 · DÉTENTE PROFONDE',
           detailTitle: 'Zone Colonne · Dos fluide & délié',
           detailDesc: 'Détend chaque zone du dos tout en respirant calmement à plein poumon.'
         },
         ankles: {
-          title: 'Knee-to-Wall & Deep Squat Pry',
+          title: 'Mobilité des chevilles & squat profond',
           breath: 'RESPIRATION 4 · 2 · 6 · TALON ANCRÉ',
           detailTitle: 'Zone Chevilles · Chevilles souples & ancrées',
           detailDesc: 'Assouplit vos chevilles pour descendre plus bas et garder vos appuis bien stables.'
@@ -1724,12 +2411,12 @@
           suggestedKg = loadKg + 2;
           loadReasonEl.textContent = 'Marge élevée : +2 kg suggérés';
           applyBtn.style.display = 'inline-block';
-          applyBtn.textContent = '➔ Appliquer ' + suggestedKg + ' kg';
+          applyBtn.textContent = '→ Appliquer ' + suggestedKg + ' kg';
         } else if (rpe === '10') {
           suggestedKg = Math.max(0, loadKg - 4);
           loadReasonEl.textContent = 'Charge élevée à l\'échec : alléger';
           applyBtn.style.display = 'inline-block';
-          applyBtn.textContent = '➔ Appliquer ' + suggestedKg + ' kg';
+          applyBtn.textContent = '→ Appliquer ' + suggestedKg + ' kg';
         } else {
           suggestedKg = loadKg;
           loadReasonEl.textContent = 'Zone cible idéale : garder ' + loadKg + ' kg';
@@ -1754,6 +2441,8 @@
 
       updateSuggestion('8');
 
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var rigStage = document.getElementById('rigStage');
       var phaseEl = document.getElementById('phaseName');
       var clockEl = document.getElementById('tempoClock');
       var step = 0;
@@ -1763,20 +2452,29 @@
         ['DESCENTE LENTE', '1.0 s'],
         ['REMONTÉE', '1.0 s']
       ];
-      setInterval(function () {
-        step = (step + 1) % phases.length;
-        phaseEl.textContent = phases[step][0];
-        clockEl.textContent = phases[step][1];
-      }, 1000);
+      if (!reducedMotion) {
+        setInterval(function () {
+          step = (step + 1) % phases.length;
+          phaseEl.textContent = phases[step][0];
+          clockEl.textContent = phases[step][1];
+          if (rigStage) {
+            rigStage.classList.toggle('is-rising', phases[step][0] === 'REMONTÉE');
+          }
+        }, 1000);
+      } else {
+        document.querySelectorAll('animate, animateTransform').forEach(function (a) {
+          if (typeof a.endElement === 'function') { try { a.endElement(); } catch (e) {} }
+        });
+      }
 
       var goals = {
         silhouette: {
           badge: 'AFFÛTAGE · DÉPENSE ACTIVE · RYTHME SOUTENU',
-          color: '#60a5fa',
+          color: '#c77dff',
           effect: 'Séances dynamiques et fluides pour affiner la silhouette tout en gardant des gestes propres.'
         },
         spine: {
-          badge: 'DÉCOMPRESSION · DOS PROTÉGÉ · POSTURE CALME',
+          badge: 'DÉCOMPRESSION · DOS PRÉSERVÉ · POSTURE CALME',
           color: '#e2e8f0',
           effect: 'Priorité aux appuis stables, au gainage profond et au relâchement des tensions du quotidien.'
         },
@@ -1811,7 +2509,7 @@
 
       var levels = {
         beginner: {
-          color: '#60a5fa',
+          color: '#10b981',
           title: 'Initiation & Reprise activé',
           desc: 'Les gestes techniques risqués sont écartés, les repères vocaux sont simplifiés et le ressenti reste 100 % intuitif.'
         },
@@ -1843,6 +2541,434 @@
           levelDesc.textContent = lv.desc;
         });
       });
+
+      var progressEl = document.getElementById('readingProgress');
+      function updateReadingBar() {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        if (progressEl && max > 0) {
+          progressEl.style.width = Math.min(100, Math.max(0, (window.scrollY / max) * 100)).toFixed(1) + '%';
+        }
+      }
+      window.addEventListener('scroll', updateReadingBar, { passive: true });
+      updateReadingBar();
+
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+      if ('IntersectionObserver' in window) {
+        var spyObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var id = entry.target.getAttribute('id');
+            navLinks.forEach(function (a) {
+              if (a.getAttribute('href') === '#' + id) {
+                a.setAttribute('aria-current', 'location');
+              } else {
+                a.removeAttribute('aria-current');
+              }
+            });
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        navLinks.forEach(function (a) {
+          var target = document.querySelector(a.getAttribute('href'));
+          if (target) spyObserver.observe(target);
+        });
+
+        var revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            if (entry.target.id === 'efficacite') {
+              var dc = document.getElementById('densityCard');
+              if (dc) dc.classList.add('is-contracted');
+            }
+            revealObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          if (reducedMotion) {
+            el.classList.add('is-visible');
+          } else {
+            revealObserver.observe(el);
+          }
+        });
+        if (reducedMotion) {
+          var dcInit = document.getElementById('densityCard');
+          if (dcInit) dcInit.classList.add('is-contracted');
+        }
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+        var dcFallback = document.getElementById('densityCard');
+        if (dcFallback) dcFallback.classList.add('is-contracted');
+      }
+
+      var planeData = {
+        sagittal: {
+          title: 'Avancer, Fléchir, Pousser & Tirer',
+          desc: 'Se baisser, pousser devant soi, tirer vers soi et avancer dans l\'axe naturel du corps.',
+          examples: ['Goblet Squat', 'Soulevé Roumain', 'Tractions Anneaux'],
+          caption: 'Plan sagittal · Axe avant / arrière'
+        },
+        frontal: {
+          title: 'Équilibre sur les Côtés & sur un Pied',
+          desc: 'Rester solide sur un appui, garder le bassin et le genou bien alignés dans les mouvements latéraux.',
+          examples: ['Fente Bulgare', 'Gainage Latéral', 'Marche Chargée'],
+          caption: 'Plan frontal · Axe gauche / droite'
+        },
+        transverse: {
+          title: 'Tourner & Rester Stable',
+          desc: 'Tourner le buste avec aisance ou empêcher le dos de vriller quand une force vous tire sur le côté.',
+          examples: ['Pallof Press', 'Bird-Dog', 'Ouverture Thoracique'],
+          caption: 'Plan transverse · Rotation & anti-rotation'
+        }
+      };
+
+      var planeTabs = Array.prototype.slice.call(document.querySelectorAll('.method3d-tab'));
+      var planeGroups = Array.prototype.slice.call(document.querySelectorAll('[data-plane-group]'));
+      var planeTitle = document.getElementById('planeTitle');
+      var planeDesc = document.getElementById('planeDesc');
+      var planeExamples = document.getElementById('planeExamples');
+      var planeCaption = document.getElementById('planeCaption');
+
+      function setPlane(key) {
+        var d = planeData[key];
+        if (!d) return;
+        planeTabs.forEach(function (t) {
+          t.setAttribute('aria-selected', t.getAttribute('data-plane') === key ? 'true' : 'false');
+        });
+        planeGroups.forEach(function (g) {
+          g.classList.toggle('is-active', g.getAttribute('data-plane-group') === key);
+        });
+        if (planeTitle) planeTitle.textContent = d.title;
+        if (planeDesc) planeDesc.textContent = d.desc;
+        if (planeCaption) planeCaption.textContent = d.caption;
+        if (planeExamples) {
+          planeExamples.textContent = '';
+          d.examples.forEach(function (item) {
+            var li = document.createElement('li');
+            li.textContent = item;
+            planeExamples.appendChild(li);
+          });
+        }
+      }
+
+      planeTabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          setPlane(tab.getAttribute('data-plane'));
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          var next = e.key === 'ArrowRight' ? (idx + 1) % planeTabs.length : (idx - 1 + planeTabs.length) % planeTabs.length;
+          planeTabs[next].focus();
+          setPlane(planeTabs[next].getAttribute('data-plane'));
+        });
+      });
+
+      var ladderData = {
+        pull: [
+          { title: 'Tirage poitrine appuyée', guide: 'Guidé · Buste stabilisé', desc: 'Appui thoracique complet pour sentir le travail du dos sans contrainte sur les lombaires.' },
+          { title: 'Tirage vertical guidé', guide: 'Guidé · Trajectoire contrôlée', desc: 'Assis et calé, pour apprendre à engager les dorsaux et fixer les omoplates sans porter tout son poids.' },
+          { title: 'Tractions assistées à l\'élastique', guide: 'Semi-libre · Allégé', desc: 'Premier mouvement suspendu, allégé pour apprivoiser la trajectoire verticale et le gainage.' },
+          { title: 'Tractions strictes sur barre fixe', guide: 'Libre · Poids de corps', desc: 'Montée et descente maîtrisées sans élan, épaules engagées de bas en haut.' },
+          { title: 'Tractions aux anneaux libres', guide: 'Libre 3D · Instabilité totale', desc: 'Les anneaux bougent dans toutes les directions : épaules, poignets et tronc stabilisent chaque centimètre.' }
+        ],
+        squat: [
+          { title: 'Presse à cuisses', guide: 'Guidé · Dos calé', desc: 'Bâtir la force des jambes sur un appui rassurant et parfaitement stable.' },
+          { title: 'Squat guidé', guide: 'Guidé · Axe vertical', desc: 'Apprendre l\'alignement genoux-chevilles et la profondeur sur un rail sécurisé.' },
+          { title: 'Goblet Squat', guide: 'Libre · Contrepoids naturel', desc: 'Un poids tenu devant la poitrine aide à garder le buste droit et descendre proprement.' },
+          { title: 'Squat Bulgare au poids du corps', guide: 'Libre · Unilatéral', desc: 'Pied arrière sur banc, sans charge, pour apprivoiser l\'équilibre et l\'axe sur une jambe.' },
+          { title: 'Squat Bulgare chargé', guide: 'Libre 3D · Maîtrise complète', desc: 'Force, profondeur et stabilité complète sur un seul appui sous charge maîtrisée.' }
+        ]
+      };
+
+      var activeFamily = 'pull';
+      var activeLevel = 1;
+      var familyBtns = Array.prototype.slice.call(document.querySelectorAll('.ladder-family-btn'));
+      var rungBtns = Array.prototype.slice.call(document.querySelectorAll('.ladder-rung'));
+      var ladderLineFill = document.getElementById('ladderLineFill');
+      var ladderCard = document.getElementById('ladderActiveCard');
+      var ladderBadge = document.getElementById('ladderBadge');
+      var ladderGuide = document.getElementById('ladderGuide');
+      var ladderTitle = document.getElementById('ladderTitle');
+      var ladderDesc = document.getElementById('ladderDesc');
+      var ladderMeterFill = document.getElementById('ladderMeterFill');
+      var ladderMeterVal = document.getElementById('ladderMeterVal');
+      var ladderHeights = ['12%', '34%', '56%', '78%', '100%'];
+      var ladderMeterLabels = ['20 % · Guidé', '40 % · Guidé', '60 % · Semi-libre', '80 % · Libre', '100 % · Libre 3D'];
+
+      function renderLadder() {
+        var list = ladderData[activeFamily];
+        if (!list) return;
+        var item = list[activeLevel - 1];
+        if (!item) return;
+        familyBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-family') === activeFamily ? 'true' : 'false');
+        });
+        rungBtns.forEach(function (r) {
+          var lv = parseInt(r.getAttribute('data-level'), 10);
+          r.setAttribute('aria-selected', lv === activeLevel ? 'true' : 'false');
+          var nameEl = r.querySelector('.ladder-rung-name');
+          if (nameEl && list[lv - 1]) nameEl.textContent = list[lv - 1].title;
+        });
+        if (ladderLineFill) ladderLineFill.style.height = ladderHeights[activeLevel - 1];
+        if (ladderMeterFill) ladderMeterFill.style.width = (activeLevel * 20) + '%';
+        if (ladderMeterVal) ladderMeterVal.textContent = ladderMeterLabels[activeLevel - 1];
+        if (ladderCard) ladderCard.classList.toggle('is-peak', activeLevel === 5);
+        if (ladderBadge) ladderBadge.textContent = 'NIV. ' + activeLevel + ' / 5';
+        if (ladderGuide) ladderGuide.textContent = item.guide;
+        if (ladderTitle) ladderTitle.textContent = item.title;
+        if (ladderDesc) ladderDesc.textContent = item.desc;
+      }
+
+      familyBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFamily = btn.getAttribute('data-family');
+          renderLadder();
+        });
+      });
+
+      rungBtns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          activeLevel = parseInt(btn.getAttribute('data-level'), 10);
+          renderLadder();
+        });
+        btn.addEventListener('keydown', function (e) {
+          var goUp = e.key === 'ArrowUp' || e.key === 'ArrowRight';
+          var goDown = e.key === 'ArrowDown' || e.key === 'ArrowLeft';
+          if (!goUp && !goDown) return;
+          e.preventDefault();
+          var next = goUp ? (idx - 1 + rungBtns.length) % rungBtns.length : (idx + 1) % rungBtns.length;
+          activeLevel = parseInt(rungBtns[next].getAttribute('data-level'), 10);
+          rungBtns[next].focus();
+          renderLadder();
+        });
+      });
+
+      var pillarsData = [
+        {
+          num: '01',
+          tag: '01 · Full Body · Corps en synergie',
+          title: 'Tout le corps, sans vous épuiser',
+          desc: 'Anchor entraîne votre corps comme un tout en synergie (Full Body) : chaque muscle récupère tranquillement pendant qu\'une autre zone travaille. Des séances condensées, respectueuses de votre souffle, sur la durée de votre choix (30 à 75 min).'
+        },
+        {
+          num: '02',
+          tag: '02 · Zéro charge mentale',
+          title: 'Vous ouvrez, vous êtes guidé',
+          desc: 'Après 2 minutes de mise en place lors de votre première ouverture (repères, rythme, zones sensibles), vous n\'avez plus rien à planifier — à chaque séance, tout s\'adapte ensuite automatiquement à votre temps disponible, votre lieu (salle, machines ou maison) et votre forme du jour.'
+        },
+        {
+          num: '03',
+          tag: '03 · Simple dès le 1ᵉʳ jour',
+          title: 'Accessible sans jargon',
+          desc: 'Voix claire par-dessus votre musique, animation lisible avant chaque série et ressenti en un tap : débutant ou confirmé, vous savez toujours quoi faire.'
+        },
+        {
+          num: '04',
+          tag: '04 · Adapté à vos zones sensibles',
+          title: 'Vos articulations passent avant tout',
+          desc: 'Genou, épaule ou bas du dos fragile ? Les mouvements trop contraignants sont écartés automatiquement, et vous pouvez remplacer n\'importe quel exercice en un geste pendant la séance.'
+        },
+        {
+          num: '05',
+          tag: '05 · Progresser sans lassitude',
+          title: 'Assez stable pour progresser, assez varié pour aimer',
+          desc: 'Vos séances évoluent par cycles avec des suggestions de poids basées sur votre ressenti réel — assez de continuité pour progresser, assez de variété pour ne jamais vivre le sport comme une corvée.'
+        },
+        {
+          num: '06',
+          tag: '06 · Un Flow Mobilité pour les jours de repos',
+          title: 'Délier vos articulations sans forcer',
+          desc: 'Une routine guidée de 5 à 15 min à lancer dès qu\'une zone paraît raide ; des variantes douces s\'activent automatiquement selon votre niveau et vos sensibilités pour délier vos articulations sans forcer.'
+        }
+      ];
+
+      var pillarsShell = document.getElementById('pillarsShell');
+      var pillarTabs = Array.prototype.slice.call(document.querySelectorAll('.pillar-tab'));
+      var pillarProgressBar = document.getElementById('pillarProgressBar');
+      var pillarWatermark = document.getElementById('pillarWatermark');
+      var pillarContent = document.getElementById('pillarContent');
+      var pillarTag = document.getElementById('pillarTag');
+      var pillarTitle = document.getElementById('pillarTitle');
+      var pillarDesc = document.getElementById('pillarDesc');
+      var pillarPrev = document.getElementById('pillarPrev');
+      var pillarNext = document.getElementById('pillarNext');
+      var pillarStatusBtn = document.getElementById('pillarStatusBtn');
+      var pillarIdx = 0;
+      var pillarTimer = null;
+      var pillarSwapTimer = null;
+      var pillarInView = false;
+      var pillarHovered = false;
+      var pillarPaused = false;
+      var pillarCycleMs = 5000;
+
+      function updatePillarStatus() {
+        if (!pillarStatusBtn) return;
+        var num = pillarsData[pillarIdx].num;
+        var stateLabel = reducedMotion ? 'Manuel' : (pillarPaused || pillarHovered ? 'Pause' : 'Auto');
+        pillarStatusBtn.textContent = stateLabel + ' · ' + num + ' / 06';
+      }
+
+      function applyPillarDom(idx) {
+        var d = pillarsData[idx];
+        pillarTabs.forEach(function (t, i) {
+          t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        });
+        if (pillarWatermark) pillarWatermark.textContent = d.num;
+        if (pillarTag) pillarTag.textContent = d.tag;
+        if (pillarTitle) pillarTitle.textContent = d.title;
+        if (pillarDesc) pillarDesc.textContent = d.desc;
+        updatePillarStatus();
+      }
+
+      function setPillar(nextIdx, animate) {
+        pillarIdx = (nextIdx + pillarsData.length) % pillarsData.length;
+        clearTimeout(pillarSwapTimer);
+        if (!animate || reducedMotion || !pillarContent) {
+          if (pillarContent) pillarContent.classList.remove('is-leaving');
+          applyPillarDom(pillarIdx);
+          return;
+        }
+        pillarContent.classList.add('is-leaving');
+        pillarSwapTimer = setTimeout(function () {
+          applyPillarDom(pillarIdx);
+          pillarContent.classList.remove('is-leaving');
+        }, 150);
+      }
+
+      function stopPillarTimer() {
+        clearTimeout(pillarTimer);
+        pillarTimer = null;
+        if (pillarProgressBar) {
+          pillarProgressBar.classList.remove('is-running', 'is-paused');
+        }
+      }
+
+      function restartPillarCycle() {
+        stopPillarTimer();
+        updatePillarStatus();
+        if (reducedMotion || !pillarInView || pillarPaused || pillarHovered) return;
+        if (pillarProgressBar) {
+          void pillarProgressBar.offsetWidth;
+          pillarProgressBar.classList.add('is-running');
+        }
+        pillarTimer = setTimeout(function () {
+          setPillar(pillarIdx + 1, true);
+          restartPillarCycle();
+        }, pillarCycleMs);
+      }
+
+      function selectPillarManual(nextIdx) {
+        pillarPaused = true;
+        setPillar(nextIdx, true);
+        stopPillarTimer();
+        updatePillarStatus();
+      }
+
+      pillarTabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          selectPillarManual(idx);
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          var next = e.key === 'ArrowRight' ? (idx + 1) % pillarTabs.length : (idx - 1 + pillarTabs.length) % pillarTabs.length;
+          pillarTabs[next].focus();
+          selectPillarManual(next);
+        });
+      });
+
+      if (pillarPrev) {
+        pillarPrev.addEventListener('click', function () {
+          selectPillarManual(pillarIdx - 1);
+        });
+      }
+      if (pillarNext) {
+        pillarNext.addEventListener('click', function () {
+          selectPillarManual(pillarIdx + 1);
+        });
+      }
+      if (pillarStatusBtn) {
+        pillarStatusBtn.addEventListener('click', function () {
+          if (reducedMotion) return;
+          pillarPaused = !pillarPaused;
+          if (pillarPaused) {
+            stopPillarTimer();
+            updatePillarStatus();
+          } else {
+            restartPillarCycle();
+          }
+        });
+      }
+      if (pillarsShell) {
+        pillarsShell.addEventListener('mouseenter', function () {
+          pillarHovered = true;
+          stopPillarTimer();
+          updatePillarStatus();
+        });
+        pillarsShell.addEventListener('mouseleave', function () {
+          pillarHovered = false;
+          restartPillarCycle();
+        });
+        pillarsShell.addEventListener('focusin', function () {
+          pillarHovered = true;
+          stopPillarTimer();
+          updatePillarStatus();
+        });
+        pillarsShell.addEventListener('focusout', function (e) {
+          if (pillarsShell.contains(e.relatedTarget)) return;
+          pillarHovered = false;
+          restartPillarCycle();
+        });
+      }
+
+      var efficaciteSec = document.getElementById('efficacite');
+      if ('IntersectionObserver' in window && efficaciteSec && !reducedMotion) {
+        var pillarViewObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              pillarInView = true;
+              restartPillarCycle();
+            } else {
+              pillarInView = false;
+              stopPillarTimer();
+            }
+          });
+        }, { threshold: 0.25 });
+        pillarViewObserver.observe(efficaciteSec);
+      } else {
+        updatePillarStatus();
+      }
+
+      var ambientHalo = document.getElementById('ambientHalo');
+      if (ambientHalo && !reducedMotion) {
+        var haloRaf = false;
+        window.addEventListener('scroll', function () {
+          if (haloRaf) return;
+          haloRaf = true;
+          requestAnimationFrame(function () {
+            haloRaf = false;
+            var doc = document.documentElement;
+            var max = doc.scrollHeight - window.innerHeight;
+            var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            var x = Math.sin(ratio * Math.PI * 2) * 56;
+            var y = ratio * 140;
+            ambientHalo.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0)';
+          });
+        }, { passive: true });
+      }
+
+      if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.spot-card').forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+      }
     })();
   </script>
 </body>

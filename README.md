@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./anchor_banner.svg?v=5" alt="ANCHOR — Proprioception, Force &amp; Mobilité 3D" width="100%" />
+  <img src="./anchor_banner.svg?v=6" alt="ANCHOR — Proprioception, Force &amp; Mobilité 3D" width="100%" />
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 - **Simple dès le 1ᵉʳ jour :** guidage vocal par-dessus votre musique, animation claire avant chaque série et ressenti en un tap, sans jargon.
 - **Adapté à vos zones sensibles :** genou, épaule ou bas du dos fragile ? Les mouvements trop contraignants sont écartés automatiquement, et vous pouvez remplacer n'importe quel exercice en un geste pendant la séance.
 - **Progresser sans lassitude :** vos séances évoluent par cycles avec des suggestions de poids basées sur votre ressenti réel — assez de continuité pour progresser, assez de variété pour ne jamais vivre le sport comme une corvée.
-- **Un Flow Mobilité pour les jours de repos :** une routine guidée de 3 à 15 min à lancer dès qu'une zone paraît raide ; des variantes douces s'activent automatiquement selon votre niveau et vos sensibilités pour délier vos articulations sans forcer.
+- **Un Flow Mobilité pour les jours de repos :** une routine guidée de 5 à 15 min à lancer dès qu'une zone paraît raide ; des variantes douces s'activent automatiquement selon votre niveau et vos sensibilités pour délier vos articulations sans forcer.
 
 ---
 
@@ -75,7 +75,7 @@ Chaque exercice est noté de **1** *(geste guidé et stable)* à **5** *(mouveme
 Avant même votre première séance, Anchor s'ajuste à ce que vous recherchez et à votre point de départ :
 
 <p align="center">
-  <img src="./anchor_calibration_preview.svg?v=4" alt="Écrans Intention et Niveau : calibrage sur mesure dès l'accueil" width="100%" />
+  <img src="./anchor_calibration_preview.svg?v=5" alt="Écrans Intention et Niveau : calibrage sur mesure dès l'accueil" width="100%" />
 </p>
 
 - **Selon votre intention :** *Affiner sa Silhouette* · *Préserver le Dos & la Posture* · *Santé Articulaire & Longévité* · *Hypertrophie Proprioceptive*.
@@ -86,10 +86,10 @@ Avant même votre première séance, Anchor s'ajuste à ce que vous recherchez e
 
 ## Au cœur de votre pratique (3 écrans signatures)
 
-> Retrouvez la version interactive complète (cliquable en direct) sur [**https://georedyo.github.io/Anchor-legal/#ecrans**](https://georedyo.github.io/Anchor-legal/#ecrans).
+> Retrouvez la version interactive complète (cliquable en direct) sur [**https://georedyo.github.io/Anchor-legal/#seance-live**](https://georedyo.github.io/Anchor-legal/#seance-live).
 
 <p align="center">
-  <img src="./anchor_screens_preview.svg?v=6" alt="Constellation des 7 pôles moteurs, Lecteur biomécanique 2.5D et Flow Mobilité Active" width="100%" />
+  <img src="./anchor_screens_preview.svg?v=7" alt="Constellation des 7 pôles moteurs, Lecteur biomécanique 2.5D et Flow Mobilité Active" width="100%" />
 </p>
 
 ### 1. Constellation & Motricité (7 Pôles · Catalogue évolutif)
@@ -109,8 +109,8 @@ Anchor organise votre motricité autour de **7 pôles complémentaires** au sein
 ### 2. Lecteur biomécanique 2.5D & Tempo (`3·0·1·0`)
 Guidage vocal et rythmique en temps réel avec silhouette articulée calibrée sur vos segments, ajustement de charge par paliers (`2.0` / `2.5 kg`), ressenti de série en un tap (*Facile / Juste bien / Très intense / À l'échec*) et compatibilité audio avec votre musique.
 
-### 3. Sas Mobilité Active (jours off & au besoin · 3–15 min)
-Un mode dédié pour vos jours de repos, après une journée assis ou si une gêne particulière apparaît : halo respiratoire OLED (`4·2·6`), 8 mouvements guidés (*World's Greatest Stretch, 90/90 Hip Switches, Shoulder CARs, Thread the Needle, Cat-Cow, Child's Pose, Deep Squat Pry, Knee-to-Wall*) sur **5 zones** (*Complet, Hanches, Épaules, Colonne, Chevilles*), avec passage automatique en **mode Doux** si une fragilité est signalée — **sans fatigue ajoutée** sur votre cycle de force.
+### 3. Sas Mobilité Active (jours off & au besoin · 5–15 min)
+Un mode dédié pour vos jours de repos, après une journée assis ou si une gêne particulière apparaît : halo respiratoire OLED (`4·2·6`), 8 mouvements guidés (*Fente d'ouverture complète, Rotations de hanches 90/90, Cercles d'épaules, Ouverture dorsale, Ondulations du dos, Posture de l'enfant, Squat profond, Mobilité des chevilles*) sur **5 zones** (*Complet, Hanches, Épaules, Colonne, Chevilles*), avec passage automatique en **mode Doux** si une fragilité est signalée — **sans fatigue ajoutée** sur votre cycle de force.
 
 ---
 
