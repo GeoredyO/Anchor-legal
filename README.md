@@ -38,15 +38,6 @@ Là où les exercices classiques restent figés sur un seul axe, **Anchor** entr
 1. **Mobilisation articulaire *(éveiller sans fatigue)* :** premier temps de la mobilité, la mobilisation articulaire met vos articulations en mouvement contrôlé pour éveiller leurs capteurs et ouvrir vos amplitudes sans fatigue nerveuse, avant que vos séances n'y construisent la force.
 2. **Mobilité *(ancrer la force dans l'amplitude)* :** la mobilité est l'amplitude dans laquelle vous possédez de la force et du contrôle. Lorsqu'une articulation manque de repères, le cerveau la verrouille par réflexe de protection : affiner votre proprioception rassure le système nerveux, lève ces freins et permet d'ancrer une mobilité durable sous tension maîtrisée.
 
-1. **1ʳᵉ dimension — Avant / Arrière (plan sagittal) :** se baisser, pousser devant soi, tirer vers soi et avancer dans l'axe naturel du corps *(Goblet Squat, Soulevé Roumain, Tractions Anneaux, Pompes)*.
-2. **2ᵉ dimension — Gauche / Droite (plan frontal) :** rester solide sur un pied ou un appui, garder le bassin et le genou bien alignés *(Fente Bulgare, Gainage Latéral, Marche Chargée)*.
-3. **3ᵉ dimension — Rotation / Anti-rotation (plan transverse) :** tourner le buste avec aisance ou empêcher le dos de vriller quand une force vous tire sur le côté *(Pallof Press, Bird-Dog, Ouverture Thoracique)*.
-
-### De la mobilisation à la mobilité durable (comment tout s'enchaîne)
-
-1. **Mobilisation articulaire *(éveiller sans fatigue)* :** premier temps de la mobilité, la mobilisation articulaire met vos articulations en mouvement contrôlé pour éveiller leurs capteurs et ouvrir vos amplitudes sans fatigue nerveuse, avant que vos séances n'y construisent la force.
-2. **Mobilité *(ancrer la force dans l'amplitude)* :** la mobilité est l'amplitude dans laquelle vous possédez de la force et du contrôle. Lorsqu'une articulation manque de repères, le cerveau la verrouille par réflexe de protection : affiner votre proprioception rassure le système nerveux, lève ces freins et permet d'ancrer une mobilité durable sous tension maîtrisée.
-
 ---
 
 ## Trois écrans signatures de l'application
