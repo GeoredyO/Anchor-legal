@@ -3,85 +3,1142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anchor — Informations Légales</title>
+  <title>ANCHOR — Proprioception 3D, Motricité &amp; Conformité</title>
   <style>
+    @font-face {
+      font-family: "SpaceGrotesk";
+      src: url("./SpaceGrotesk-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #000000;
       --surface: #0c0914;
+      --surface-2: #140f21;
       --border: rgba(157, 78, 221, 0.28);
       --accent: #9d4edd;
+      --accent-soft: #c77dff;
       --gold: #d4af37;
+      --emerald: #10b981;
+      --cobalt: #60a5fa;
+      --danger: #ef4444;
       --text: #f3f1f8;
       --muted: #a6a0b8;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-      padding: 40px 20px;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
-    main {
-      max-width: 720px;
+
+    .wrap {
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 26px 20px 64px;
     }
-    .brand {
-      color: var(--accent);
+
+    /* ================= WORDMARK G4 (APEX SYNAPTIQUE) ================= */
+    .anchor-wordmark {
+      display: inline-flex;
+      align-items: center;
+      color: #9d4edd;
+      font-family: "SpaceGrotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-weight: 700;
-      letter-spacing: 0.28em;
-      font-size: 1.25rem;
+      line-height: 1;
+      user-select: none;
+    }
+    .anchor-wordmark--topbar { font-size: 15px; gap: 4.5px; }
+    .anchor-wordmark--topbar svg { width: 12.6px; height: 13.2px; display: block; }
+    .anchor-wordmark--hero { font-size: 30px; gap: 9.6px; }
+    .anchor-wordmark--hero svg { width: 25.2px; height: 26.4px; display: block; }
+
+    /* ================= TOPBAR ================= */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: rgba(12, 9, 20, 0.92);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-lockup img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(157, 78, 221, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      border-color: var(--border);
+      background: var(--surface-2);
+    }
+
+    /* ================= HERO + VENN ================= */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      background: radial-gradient(circle at 12% 18%, rgba(157, 78, 221, 0.16), transparent 52%),
+                  radial-gradient(circle at 88% 82%, rgba(212, 175, 55, 0.12), transparent 46%),
+                  var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 34px 32px;
+      margin-bottom: 34px;
+    }
+    .hero-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(157, 78, 221, 0.48);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(157, 78, 221, 0.42);
+      background: rgba(157, 78, 221, 0.12);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2s infinite ease-in-out;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.3vw, 2.55rem);
+      line-height: 1.16;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: var(--accent-soft); }
+    .hero-lead {
+      color: var(--text);
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 22px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%);
+      color: #ffffff;
+      border: 1px solid rgba(199, 125, 255, 0.55);
+      box-shadow: 0 8px 24px rgba(157, 78, 221, 0.32);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold); }
+
+    .venn-panel {
+      background: #07050d;
+      border: 1px solid rgba(157, 78, 221, 0.34);
+      border-radius: 22px;
+      padding: 16px 14px 14px;
+      text-align: center;
+    }
+    .venn-caption {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ================= SECTION HEADERS ================= */
+    .section-head {
+      margin: 44px 0 18px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .section-kicker {
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .section-head h2 { font-size: 1.48rem; font-weight: 800; }
+    .section-note { color: var(--muted); font-size: 0.9rem; }
+
+    /* ================= DEFINITIONS 3D ================= */
+    .defs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .def-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .def-card:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      transform: translateY(-2px);
+    }
+    .def-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-soft);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .def-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .def-card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ================= 3 INTERACTIVE PHONES ================= */
+    .phones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .phone-frame {
+      background: #0c0914;
+      border: 2px solid rgba(157, 78, 221, 0.44);
+      border-radius: 34px;
+      padding: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 32px rgba(157, 78, 221, 0.1);
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-frame.featured {
+      border-color: rgba(212, 175, 55, 0.62);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 36px rgba(212, 175, 55, 0.12);
+    }
+    .phone-frame.mobility {
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+    .phone-screen {
+      background: linear-gradient(180deg, #090611 0%, #000000 100%);
+      border-radius: 26px;
+      padding: 14px 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .notch {
+      width: 78px;
+      height: 14px;
+      border-radius: 999px;
+      background: #171126;
+      margin: 0 auto 2px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+    }
+    .notch::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .screen-kicker {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .screen-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-top: -5px;
+    }
+    .ui-card {
+      background: var(--surface);
+      border: 1px solid rgba(157, 78, 221, 0.3);
+      border-radius: 16px;
+      padding: 11px 12px;
+    }
+
+    /* Screen 1 Constellation & Motricité */
+    .pole-node { cursor: pointer; transition: transform 0.15s ease, filter 0.15s ease; }
+    .pole-node:hover { filter: brightness(1.3); }
+    .pole-detail {
+      background: var(--surface);
+      border: 1px solid rgba(157, 78, 221, 0.38);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 0.78rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pole-detail strong { color: #fde68a; font-size: 0.82rem; display: block; }
+    .pole-exos { color: var(--text); font-weight: 600; font-size: 0.76rem; }
+    .pole-role { color: var(--muted); font-size: 0.72rem; }
+    .pole-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .pole-chip {
+      border: 1px solid rgba(157, 78, 221, 0.36);
+      background: #140e22;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pole-chip.active {
+      border-color: var(--gold);
+      color: #fde68a;
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    /* Screen 2 Player */
+    .rig-stage {
+      background: #0c0914;
+      border: 1px solid rgba(157, 78, 221, 0.36);
+      border-radius: 16px;
+      padding: 10px;
+    }
+    .rig-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .phase-pill {
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tempo-readout {
+      font-family: Consolas, monospace;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 8px;
+      padding: 2px 7px;
+    }
+    .load-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 10px 11px;
+      font-size: 0.8rem;
+    }
+    .apply-chip {
+      border: 1px solid var(--gold);
+      background: rgba(212, 175, 55, 0.16);
+      color: #fde68a;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rpe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .rpe-btn {
+      background: var(--surface);
+      border: 1px solid rgba(157, 78, 221, 0.34);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .rpe-btn:hover { border-color: var(--accent-soft); }
+    .rpe-btn.active {
+      background: rgba(157, 78, 221, 0.25);
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 14px rgba(157, 78, 221, 0.28);
+    }
+
+    /* Screen 3 Flow Mobilité Active */
+    .mob-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 52%, rgba(16, 185, 129, 0.22), rgba(157, 78, 221, 0.1) 55%, #0c0914 100%);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+    }
+    .mob-zones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mob-zone-btn {
+      border: 1px solid rgba(157, 78, 221, 0.36);
+      background: #140e22;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mob-zone-btn.active {
+      border-color: var(--emerald);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.18);
+    }
+    .mob-note {
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      background: rgba(16, 185, 129, 0.08);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .mob-note strong { color: #6ee7b7; display: block; font-size: 0.76rem; margin-bottom: 2px; }
+
+    .dock-mini {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #140e22;
+      border: 1px solid rgba(157, 78, 221, 0.26);
+      font-size: 0.7rem;
+      color: #827999;
+    }
+    .dock-mini .on { color: var(--accent-soft); font-weight: 700; }
+
+    /* ================= SECTION COFFRE SOUVERAIN AES-256 ================= */
+    .vault-banner {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), rgba(12, 9, 20, 0.96) 58%);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      border-radius: 22px;
+      padding: 26px 26px;
+      align-items: center;
+    }
+    .vault-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       margin-bottom: 10px;
     }
-    h1 {
-      font-size: 1.75rem;
-      margin-bottom: 14px;
+    .vault-banner h3 {
+      font-size: 1.32rem;
+      margin-bottom: 8px;
     }
-    p {
+    .vault-banner p {
       color: var(--muted);
-      margin-bottom: 24px;
+      font-size: 0.92rem;
     }
-    .card {
+    .vault-specs {
+      display: grid;
+      gap: 10px;
+    }
+    .vault-spec-item {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+    }
+    .vault-spec-item strong {
+      color: #fde68a;
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 2px;
+    }
+    .vault-spec-item span { color: var(--muted); }
+
+    /* ================= LEGAL & FOOTER ================= */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .legal-card {
       display: block;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
+      border-radius: 16px;
+      padding: 20px;
       color: var(--text);
       text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .card strong {
+    .legal-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .legal-card strong {
       display: block;
       color: var(--gold);
-      font-size: 0.9rem;
-      letter-spacing: 0.06em;
-      margin-bottom: 4px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      text-transform: uppercase;
     }
+    .legal-card span { color: var(--muted); font-size: 0.9rem; }
+
     .footer {
-      margin-top: 32px;
-      font-size: 0.85rem;
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(157, 78, 221, 0.2);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
       color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    @media (max-width: 960px) {
+      .hero, .vault-banner { grid-template-columns: 1fr; }
+      .defs-grid, .phones-grid, .legal-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="brand">ANCHOR</div>
-    <h1>Centre d'information &amp; conformité</h1>
-    <p>Documentation réglementaire et engagements de confidentialité de l'application d'entraînement proprioceptif Anchor.</p>
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="brand-lockup" href="#">
+        <img src="./anchor_icon_c1.png" alt="Logo Anchor" />
+        <!-- AnchorWordmark Génération 4 Compact (15px, gap 4.5px, #9D4EDD uniforme) -->
+        <span class="anchor-wordmark anchor-wordmark--topbar" aria-label="ANCHOR">
+          <svg viewBox="0 0 22 24" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2.0 22.0 L9.875 4.5 M12.125 4.5 L20.0 22.0" fill="none" stroke="#9D4EDD" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="11.0" cy="1.5" r="1.5" fill="#FFFFFF"/>
+            <path d="M6.2 16.8 L11.0 13.0 L15.8 16.8" fill="none" stroke="#D4AF37" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>N</span><span>C</span><span>H</span><span>O</span><span>R</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a href="#proprioception">Proprioception 3D</a>
+        <a href="#ecrans">Écrans signatures</a>
+        <a href="#coffre">Coffre AES-256</a>
+        <a href="#conformite">Confidentialité &amp; CGU</a>
+      </div>
+    </nav>
 
-    <a class="card" href="./privacy.html">
-      <strong>CONFIDENTIALITÉ · RGPD</strong>
-      Politique de Confidentialité &amp; Architecture Locale Zero-Knowledge
-    </a>
+    <header class="hero">
+      <div>
+        <div class="hero-brand-row">
+          <img class="hero-icon" src="./anchor_icon_c1.png" alt="Icône officielle Anchor" />
+          <!-- AnchorWordmark Génération 4 Hero (30px, gap 9.6px, #9D4EDD uniforme + point #FFFFFF + chevron #D4AF37) -->
+          <span class="anchor-wordmark anchor-wordmark--hero" aria-label="ANCHOR">
+            <svg viewBox="0 0 22 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2.0 22.0 L9.875 4.5 M12.125 4.5 L20.0 22.0" fill="none" stroke="#9D4EDD" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="11.0" cy="1.5" r="1.5" fill="#FFFFFF"/>
+              <path d="M6.2 16.8 L11.0 13.0 L15.8 16.8" fill="none" stroke="#D4AF37" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>N</span><span>C</span><span>H</span><span>O</span><span>R</span>
+          </span>
+        </div>
 
-    <a class="card" href="./terms.html">
-      <strong>CADRE D'USAGE</strong>
-      Conditions Générales d'Utilisation (Bêta Privée)
-    </a>
+        <div class="hero-badge"><span class="pulse-dot"></span> Entraînement Guidé &amp; Sur Mesure</div>
+        <h1>Réveillez votre 6ᵉ sens&nbsp;: <span>la proprioception</span>.</h1>
+        <p class="hero-lead">Tout le monde a le droit de se sentir libre de ses mouvements. Permettez à votre cerveau de se reconnecter à chacun de vos gestes.</p>
+        <p class="hero-sub">Là où les exercices classiques restent figés sur un seul axe, Anchor explore les trois dimensions de votre corps pour construire force, mobilité et maîtrise dans l'espace.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#ecrans">Tester les 3 écrans</a>
+          <a class="btn btn-ghost" href="#coffre">Sécurité &amp; Données locales</a>
+        </div>
+      </div>
 
-    <p class="footer">Contact support : support.anchor@etik.com</p>
-  </main>
+      <!-- Vrai Diagramme de Venn Proprioception (Step 00) -->
+      <div class="venn-panel">
+        <svg viewBox="0 0 320 245" width="100%" role="img" aria-label="Diagramme de Venn : Ressenti, Contrôle et Liberté convergent vers la Proprioception">
+          <circle cx="160" cy="82" r="62" fill="#C77DFF" fill-opacity="0.11" stroke="#E0AAFF" stroke-opacity="0.78" stroke-width="1.6">
+            <animate attributeName="fill-opacity" values="0.08;0.18;0.08" dur="4.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="116" cy="156" r="62" fill="#3B82F6" fill-opacity="0.11" stroke="#93C5FD" stroke-opacity="0.78" stroke-width="1.6">
+            <animate attributeName="fill-opacity" values="0.08;0.18;0.08" dur="4.2s" begin="0.9s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="204" cy="156" r="62" fill="#D4AF37" fill-opacity="0.11" stroke="#FDE68A" stroke-opacity="0.78" stroke-width="1.6">
+            <animate attributeName="fill-opacity" values="0.08;0.18;0.08" dur="4.2s" begin="1.8s" repeatCount="indefinite"/>
+          </circle>
+
+          <text x="160" y="48" text-anchor="middle" fill="#E0AAFF" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.2">RESSENTI</text>
+          <text x="160" y="63" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Écouter ses muscles</text>
+
+          <text x="86" y="172" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">CONTRÔLE</text>
+          <text x="86" y="187" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Geste précis &amp; sûr</text>
+
+          <text x="234" y="172" text-anchor="middle" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">LIBERTÉ</text>
+          <text x="234" y="187" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Force &amp; mobilité fluide</text>
+
+          <rect x="88" y="114" width="144" height="28" rx="14" fill="#120826" stroke="#C77DFF" stroke-width="1.4"/>
+          <text x="160" y="132" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.4">PROPRIOCEPTION</text>
+        </svg>
+        <div class="venn-caption">La convergence qui guide chaque séance Anchor</div>
+      </div>
+    </header>
+
+    <section id="proprioception">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Science du Mouvement</span>
+          <h2>Proprioception, Mobilité &amp; Mobilisation articulaire</h2>
+        </div>
+        <p class="section-note">Les trois repères fondateurs intégrés au cœur de l'application.</p>
+      </div>
+
+      <div class="defs-grid">
+        <article class="def-card">
+          <span class="def-tag">01 · Le 6ᵉ Sens en 3D</span>
+          <h3>La Proprioception</h3>
+          <p>La capacité de votre cerveau à percevoir en temps réel la position, le mouvement et la tension de chaque articulation dans les trois dimensions de l'espace — sans avoir besoin de la regarder. C'est elle qui orchestre la précision et la stabilité de vos gestes.</p>
+        </article>
+        <article class="def-card">
+          <span class="def-tag">02 · Amplitude Active</span>
+          <h3>La Mobilité</h3>
+          <p>La mobilité est l'amplitude dans laquelle vous possédez de la force et du contrôle. Lorsqu'une articulation manque de repères, le cerveau la verrouille par réflexe de protection : affiner votre proprioception rassure le système nerveux, lève ces freins et permet d'ancrer une mobilité durable sous tension maîtrisée.</p>
+        </article>
+        <article class="def-card">
+          <span class="def-tag">03 · Éveil Sans Fatigue</span>
+          <h3>La Mobilisation Articulaire</h3>
+          <p>Premier temps de la mobilité, la mobilisation articulaire met vos articulations en mouvement contrôlé pour éveiller leurs capteurs et ouvrir vos amplitudes sans fatigue nerveuse, avant que vos séances n'y construisent la force.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ecrans">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Écrans Signatures · Touchez pour tester</span>
+          <h2>Motricité 7 pôles, Lecteur 2.5D &amp; Flow Mobilité</h2>
+        </div>
+        <p class="section-note">Explorez les pôles moteurs, testez le ressenti 1-tap et changez de zone de mobilité.</p>
+      </div>
+
+      <div class="phones-grid">
+        <!-- ÉCRAN 1 : CONSTELLATION & MOTRICITÉ -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="screen-kicker">Motricité · 7 Pôles · 91 Exercices</div>
+            <div class="screen-title">Constellation</div>
+
+            <div class="ui-card" style="text-align:center;">
+              <svg viewBox="0 0 210 176" width="100%" height="164" aria-label="Constellation des 7 pôles moteurs">
+                <g transform="translate(105, 88)">
+                  <circle r="68" fill="none" stroke="#9d4edd" stroke-opacity="0.2" stroke-dasharray="3 4">
+                    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="34s" repeatCount="indefinite"/>
+                  </circle>
+                  <g stroke="#9d4edd" stroke-opacity="0.45" stroke-width="1.3">
+                    <line x1="0" y1="0" x2="0" y2="-60"/>
+                    <line x1="0" y1="0" x2="54" y2="-30"/>
+                    <line x1="0" y1="0" x2="54" y2="30"/>
+                    <line x1="0" y1="0" x2="0" y2="60"/>
+                    <line x1="0" y1="0" x2="-54" y2="30"/>
+                    <line x1="0" y1="0" x2="-54" y2="-30"/>
+                  </g>
+                  <g class="pole-node" data-pole="foundation">
+                    <circle r="13" fill="#9d4edd" fill-opacity="0.38" stroke="#d4af37" stroke-width="1.8">
+                      <animate attributeName="r" values="11.5;14;11.5" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    <text y="3.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">15</text>
+                  </g>
+                  <g class="pole-node" data-pole="squat">
+                    <circle cx="0" cy="-60" r="10.5" fill="#10b981" fill-opacity="0.28" stroke="#10b981" stroke-width="1.5"/>
+                    <text x="0" y="-56.5" text-anchor="middle" fill="#6ee7b7" font-size="8" font-weight="700">22</text>
+                  </g>
+                  <g class="pole-node" data-pole="hinge">
+                    <circle cx="54" cy="-30" r="9.5" fill="#d4af37" fill-opacity="0.25" stroke="#d4af37" stroke-width="1.5"/>
+                    <text x="54" y="-26.5" text-anchor="middle" fill="#fde68a" font-size="8" font-weight="700">11</text>
+                  </g>
+                  <g class="pole-node" data-pole="pull">
+                    <circle cx="54" cy="30" r="9.5" fill="#3b82f6" fill-opacity="0.25" stroke="#60a5fa" stroke-width="1.5"/>
+                    <text x="54" y="33.5" text-anchor="middle" fill="#93c5fd" font-size="8" font-weight="700">13</text>
+                  </g>
+                  <g class="pole-node" data-pole="push">
+                    <circle cx="0" cy="60" r="10" fill="#9d4edd" fill-opacity="0.28" stroke="#c77dff" stroke-width="1.5"/>
+                    <text x="0" y="63.5" text-anchor="middle" fill="#e9d8fd" font-size="8" font-weight="700">18</text>
+                  </g>
+                  <g class="pole-node" data-pole="arms">
+                    <circle cx="-54" cy="30" r="9" fill="#d4af37" fill-opacity="0.24" stroke="#d4af37" stroke-width="1.5"/>
+                    <text x="-54" y="33.5" text-anchor="middle" fill="#fde68a" font-size="8" font-weight="700">7</text>
+                  </g>
+                  <g class="pole-node" data-pole="velocity">
+                    <circle cx="-54" cy="-30" r="9" fill="#10b981" fill-opacity="0.24" stroke="#10b981" stroke-width="1.5"/>
+                    <text x="-54" y="-26.5" text-anchor="middle" fill="#6ee7b7" font-size="8" font-weight="700">5</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="pole-pills">
+              <button class="pole-chip active" type="button" data-pole="foundation">Fondations</button>
+              <button class="pole-chip" type="button" data-pole="squat">Squat</button>
+              <button class="pole-chip" type="button" data-pole="hinge">Ch. Post.</button>
+              <button class="pole-chip" type="button" data-pole="pull">Tirages</button>
+              <button class="pole-chip" type="button" data-pole="push">Poussées</button>
+              <button class="pole-chip" type="button" data-pole="arms">Bras</button>
+              <button class="pole-chip" type="button" data-pole="velocity">Vélocité</button>
+            </div>
+
+            <div class="pole-detail">
+              <div>
+                <strong id="poleTitle">Fondations · 15 variantes</strong>
+                <div class="pole-exos" id="poleExos">Bird-Dog, Dead Bug, Pallof Press, Suitcase Carry</div>
+              </div>
+              <div class="pole-role" id="poleRole">Stabilité rachidienne, ancrage du pied et contrôle anti-rotation en 3D.</div>
+            </div>
+
+            <div class="dock-mini">
+              <span class="on">Motricité</span><span>Cockpit</span><span>Coffre</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉCRAN 2 : LECTEUR BIOMÉCANIQUE 2.5D & TEMPO -->
+        <div class="phone-frame featured">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="screen-kicker">Arène · Série 2 / 3 · Tempo 3·0·1·0</div>
+            <div class="screen-title">Goblet Squat (Rig 2.5D)</div>
+
+            <div class="rig-stage">
+              <div class="rig-header">
+                <span class="phase-pill"><span class="pulse-dot"></span> <span id="phaseName">EXCENTRIQUE</span></span>
+                <span class="tempo-readout" id="tempoClock">3.0 s</span>
+              </div>
+              <svg viewBox="0 0 230 135" width="100%" height="128" aria-label="Animation biomécanique Squat">
+                <line x1="18" y1="122" x2="212" y2="122" stroke="#9d4edd" stroke-opacity="0.38" stroke-width="1.5"/>
+                <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <path stroke="#f3f1f8" stroke-width="4.2">
+                    <animate attributeName="d"
+                      values="M112 34 L108 72 L130 96 L112 120; M98 58 L82 94 L128 94 L112 120; M112 34 L108 72 L130 96 L112 120"
+                      dur="4s" repeatCount="indefinite"/>
+                  </path>
+                  <path stroke="#d4af37" stroke-width="3.2">
+                    <animate attributeName="d"
+                      values="M110 44 L128 53 L133 45; M96 68 L118 75 L122 65; M110 44 L128 53 L133 45"
+                      dur="4s" repeatCount="indefinite"/>
+                  </path>
+                  <circle r="9" fill="#0c0914" stroke="#9d4edd" stroke-width="2.6">
+                    <animate attributeName="cx" values="114;102;114" dur="4s" repeatCount="indefinite"/>
+                    <animate attributeName="cy" values="20;44;20" dur="4s" repeatCount="indefinite"/>
+                  </circle>
+                  <circle r="4" fill="#10b981">
+                    <animate attributeName="cx" values="108;82;108" dur="4s" repeatCount="indefinite"/>
+                    <animate attributeName="cy" values="72;94;72" dur="4s" repeatCount="indefinite"/>
+                  </circle>
+                </g>
+              </svg>
+            </div>
+
+            <div class="load-bar">
+              <div>
+                <span style="color:var(--muted);font-size:0.74rem;">Charge série :</span>
+                <strong id="currentLoad" style="font-size:0.95rem;">44 kg</strong>
+                <div id="loadReason" style="font-size:0.7rem;color:#fde68a;">Palier haltères : 2 kg</div>
+              </div>
+              <button class="apply-chip" id="applyLoadBtn" type="button">➔ Appliquer 46 kg</button>
+            </div>
+
+            <div style="font-size:0.68rem;color:var(--gold);font-weight:700;letter-spacing:0.08em;">RESSENTI DE LA SÉRIE (1-TAP)</div>
+            <div class="rpe-grid">
+              <button class="rpe-btn" type="button" data-rpe="6">Facile</button>
+              <button class="rpe-btn active" type="button" data-rpe="8">Juste bien</button>
+              <button class="rpe-btn" type="button" data-rpe="9">Très intense</button>
+              <button class="rpe-btn" type="button" data-rpe="10">À l'échec</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉCRAN 3 : FLOW MOBILITÉ ACTIVE -->
+        <div class="phone-frame mobility">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="screen-kicker" style="color:#6ee7b7;">Flow Mobilité Active · 3–15 min</div>
+            <div class="screen-title" id="mobTitle">World's Greatest Stretch</div>
+
+            <div class="mob-stage">
+              <div style="font-size:0.68rem;font-weight:700;color:#6ee7b7;margin-bottom:4px;" id="mobBreath">RESPIRATION 4 · 2 · 6 · AMPLE &amp; FLUIDE</div>
+              <svg viewBox="0 0 220 140" width="100%" height="132" aria-label="Flow Mobilité Active">
+                <circle cx="110" cy="70" r="52" fill="#10b981" fill-opacity="0.14">
+                  <animate attributeName="r" values="36;56;36" dur="6s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="110" cy="70" r="46" fill="none" stroke="#10b981" stroke-opacity="0.4" stroke-dasharray="4 4">
+                  <animate attributeName="r" values="34;52;34" dur="6s" repeatCount="indefinite"/>
+                </circle>
+                <line x1="28" y1="120" x2="192" y2="120" stroke="#10b981" stroke-opacity="0.38" stroke-width="1.5"/>
+                <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <path d="M58 118 L98 84 L122 84 L108 118 M98 84 L156 118" stroke="#a6a0b8" stroke-width="3.6"/>
+                  <path stroke="#f3f1f8" stroke-width="3.8">
+                    <animate attributeName="d"
+                      values="M98 84 L120 66 L112 118; M98 84 L126 50 L130 14; M98 84 L120 66 L112 118"
+                      dur="6s" repeatCount="indefinite"/>
+                  </path>
+                  <circle cx="126" cy="46" r="8" fill="#0c0914" stroke="#6ee7b7" stroke-width="2.4">
+                    <animate attributeName="cy" values="58;40;58" dur="6s" repeatCount="indefinite"/>
+                  </circle>
+                </g>
+              </svg>
+            </div>
+
+            <div style="font-size:0.68rem;color:var(--gold);font-weight:700;letter-spacing:0.08em;">5 ZONES CIBLÉES · DOUX / STANDARD</div>
+            <div class="mob-zones">
+              <button class="mob-zone-btn active" type="button" data-mob="full">Complet</button>
+              <button class="mob-zone-btn" type="button" data-mob="hips">Hanches</button>
+              <button class="mob-zone-btn" type="button" data-mob="shoulders">Épaules</button>
+              <button class="mob-zone-btn" type="button" data-mob="spine">Colonne</button>
+              <button class="mob-zone-btn" type="button" data-mob="ankles">Chevilles</button>
+            </div>
+
+            <div class="mob-note">
+              <strong id="mobDetailTitle">Routine 5–15 min · 0 fatigue ajoutée</strong>
+              <span id="mobDetailDesc">Ouvre les hanches, le thorax et les épaules sans entamer votre récupération ni votre cycle de force.</span>
+            </div>
+
+            <div class="dock-mini">
+              <span>Motricité</span><span class="on" style="color:#6ee7b7;">Mobilité</span><span>Coffre</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DÉDIÉE COFFRE SOUVERAIN AES-256 -->
+    <section id="coffre">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Confidentialité Par Construction</span>
+          <h2>Coffre Souverain AES-256 &amp; Passeport <code>.anchor</code></h2>
+        </div>
+      </div>
+
+      <div class="vault-banner">
+        <div>
+          <span class="vault-pill">100 % Local · Hors-Ligne Total</span>
+          <h3>Votre corps ne quitte jamais votre téléphone.</h3>
+          <p>Anchor chiffre toutes vos données d'entraînement, bilans, ressentis et progressions localement en AES-256 grâce au trousseau matériel de votre appareil. Aucune note vocale, aucune douleur et aucun historique corporel ne sont stockés sur un serveur distant.</p>
+        </div>
+
+        <div class="vault-specs">
+          <div class="vault-spec-item">
+            <strong>Zéro dépendance réseau en salle</strong>
+            <span>Toutes les séances, consignes vocales et animations 2.5D fonctionnent même en mode Avion.</span>
+          </div>
+          <div class="vault-spec-item">
+            <strong>Passeport portable <code>.anchor</code></strong>
+            <span>Exportez et restaurez votre historique via un fichier chiffré protégé par votre propre phrase secrète.</span>
+          </div>
+          <div class="vault-spec-item">
+            <strong>Effacement total en 1 geste (RGPD Art. 17)</strong>
+            <span>Purgez le coffre local et supprimez votre accès en ligne à tout moment depuis les réglages.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conformite">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Transparence &amp; Cadre Légal</span>
+          <h2>Documentation réglementaire</h2>
+        </div>
+      </div>
+
+      <div class="legal-grid">
+        <a class="legal-card" href="./privacy.html">
+          <strong>Confidentialité · RGPD</strong>
+          <span>Politique de Confidentialité &amp; Architecture Locale AES-256.</span>
+        </a>
+        <a class="legal-card" href="./terms.html">
+          <strong>Cadre d'Usage</strong>
+          <span>Conditions Générales d'Utilisation &amp; Précautions sportives (Bêta Privée).</span>
+        </a>
+        <a class="legal-card" href="mailto:support.anchor@etik.com">
+          <strong>Support Bêta</strong>
+          <span>Contacter l'équipe : support.anchor@etik.com</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>ANCHOR · Proprioception, Force &amp; Mobilité 3D</span>
+      <span>Outil d'assistance sportive et de prévention motrice. Ne remplace pas un avis médical ou kinésithérapeutique.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var poles = {
+        foundation: {
+          title: 'Fondations · 15 variantes',
+          exos: 'Bird-Dog, Dead Bug, Pallof Press, Suitcase Carry, Glute Bridge',
+          role: 'Stabilité rachidienne, ancrage du pied et contrôle anti-rotation en 3D.'
+        },
+        squat: {
+          title: 'Squat & Cuisses · 22 variantes',
+          exos: 'Goblet Squat, Split Squat Bulgare, Hack Squat, Copenhagen Plank',
+          role: 'Force des membres inférieurs, alignement du genou et mobilité de hanche.'
+        },
+        hinge: {
+          title: 'Chaîne Postérieure · 11 variantes',
+          exos: 'Soulevé Roumain Haltères, Hip Thrust, Nordic Curl, Turkish Get-Up',
+          role: 'Maîtrise de la charnière de hanche, ischios et chaîne lombaire.'
+        },
+        pull: {
+          title: 'Tirages & Dos · 13 variantes',
+          exos: 'Ring Row, Tirage Vertical, Face Pull, Rowing Unilatéral',
+          role: 'Contrôle scapulaire, posture dorsale et équilibre des épaules.'
+        },
+        push: {
+          title: 'Poussées & Thorax · 18 variantes',
+          exos: 'Pompes Strictes, Développé Haltères, Dips, Élévations Latérales',
+          role: 'Poussée horizontale et verticale avec stabilité de l\'omoplate.'
+        },
+        arms: {
+          title: 'Bras & Maîtrise · 7 variantes',
+          exos: 'Curl Incliné, Curl Bayésien, Pushdown Poulie, Curl-to-OHP',
+          role: 'Renforcement ciblé des coudes et contrôle fin des amplitudes complètes.'
+        },
+        velocity: {
+          title: 'Vélocité Neurale · 5 variantes',
+          exos: 'Pogo Jumps, Box Jumps, Squat Sauté, Pompes Pliométriques',
+          role: 'Raideur tendineuse, réactivité au sol et coordination rapide.'
+        }
+      };
+
+      var poleTitle = document.getElementById('poleTitle');
+      var poleExos = document.getElementById('poleExos');
+      var poleRole = document.getElementById('poleRole');
+
+      function selectPole(key) {
+        var data = poles[key];
+        if (!data) return;
+        poleTitle.textContent = data.title;
+        poleExos.textContent = data.exos;
+        poleRole.textContent = data.role;
+        document.querySelectorAll('.pole-chip').forEach(function (c) {
+          c.classList.toggle('active', c.getAttribute('data-pole') === key);
+        });
+      }
+
+      document.querySelectorAll('[data-pole]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          selectPole(el.getAttribute('data-pole'));
+        });
+      });
+
+      var mobZones = {
+        full: {
+          title: "World's Greatest Stretch",
+          breath: 'RESPIRATION 4 · 2 · 6 · AMPLE & FLUIDE',
+          detailTitle: 'Routine 5–15 min · 0 fatigue ajoutée',
+          detailDesc: 'Ouvre les hanches, le thorax et les épaules sans entamer votre récupération ni votre cycle de force.'
+        },
+        hips: {
+          title: '90/90 Hip Switches & Deep Pry',
+          breath: 'RESPIRATION 4 · 2 · 6 · ROTATION HANCHE DOUCE',
+          detailTitle: 'Zone Hanches · Amplitudes internes/externes',
+          detailDesc: 'Libère la mobilité de bassin avant vos séances de Squat ou Chaîne Postérieure.'
+        },
+        shoulders: {
+          title: 'Shoulder CARs & Thread the Needle',
+          breath: 'RESPIRATION 4 · 2 · 6 · ROTATION CONTRÔLÉE',
+          detailTitle: 'Zone Épaules · Scapula & coiffe',
+          detailDesc: 'Explore tout le cercle articulaire de l\'épaule sans compensation thoracique.'
+        },
+        spine: {
+          title: 'Cat-Cow Segmentaire & Child\'s Pose 360°',
+          breath: 'RESPIRATION 4 · 2 · 8 · DÉTENTE PROFONDE',
+          detailTitle: 'Zone Colonne · Déverrouillage vertébral',
+          detailDesc: 'Mobilise chaque étage dorsal avec respiration diaphragmatique à 360°.'
+        },
+        ankles: {
+          title: 'Knee-to-Wall & Deep Squat Pry',
+          breath: 'RESPIRATION 4 · 2 · 6 · TALON ANCRÉ',
+          detailTitle: 'Zone Chevilles · Dorsiflexion mesurée',
+          detailDesc: 'Gagne en souplesse de cheville pour des flexions plus profondes et stables.'
+        }
+      };
+
+      var mobTitle = document.getElementById('mobTitle');
+      var mobBreath = document.getElementById('mobBreath');
+      var mobDetailTitle = document.getElementById('mobDetailTitle');
+      var mobDetailDesc = document.getElementById('mobDetailDesc');
+
+      document.querySelectorAll('.mob-zone-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-mob');
+          var z = mobZones[key];
+          if (!z) return;
+          document.querySelectorAll('.mob-zone-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          mobTitle.textContent = z.title;
+          mobBreath.textContent = z.breath;
+          mobDetailTitle.textContent = z.detailTitle;
+          mobDetailDesc.textContent = z.detailDesc;
+        });
+      });
+
+      var loadKg = 44;
+      var suggestedKg = 46;
+      var currentLoadEl = document.getElementById('currentLoad');
+      var loadReasonEl = document.getElementById('loadReason');
+      var applyBtn = document.getElementById('applyLoadBtn');
+
+      function updateSuggestion(rpe) {
+        if (rpe === '6') {
+          suggestedKg = loadKg + 2;
+          loadReasonEl.textContent = 'Marge élevée : +2 kg suggérés';
+          applyBtn.style.display = 'inline-block';
+          applyBtn.textContent = '➔ Appliquer ' + suggestedKg + ' kg';
+        } else if (rpe === '10') {
+          suggestedKg = Math.max(0, loadKg - 4);
+          loadReasonEl.textContent = 'Charge élevée à l\'échec : alléger';
+          applyBtn.style.display = 'inline-block';
+          applyBtn.textContent = '➔ Appliquer ' + suggestedKg + ' kg';
+        } else {
+          suggestedKg = loadKg;
+          loadReasonEl.textContent = 'Zone cible idéale : garder ' + loadKg + ' kg';
+          applyBtn.style.display = 'none';
+        }
+      }
+
+      document.querySelectorAll('.rpe-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.rpe-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          updateSuggestion(btn.getAttribute('data-rpe'));
+        });
+      });
+
+      applyBtn.addEventListener('click', function () {
+        loadKg = suggestedKg;
+        currentLoadEl.textContent = loadKg + ' kg';
+        loadReasonEl.textContent = 'Charge série suivante mise à jour';
+        applyBtn.style.display = 'none';
+      });
+
+      updateSuggestion('8');
+
+      var phaseEl = document.getElementById('phaseName');
+      var clockEl = document.getElementById('tempoClock');
+      var step = 0;
+      var phases = [
+        ['EXCENTRIQUE', '3.0 s'],
+        ['EXCENTRIQUE', '2.0 s'],
+        ['EXCENTRIQUE', '1.0 s'],
+        ['CONCENTRIQUE', '1.0 s']
+      ];
+      setInterval(function () {
+        step = (step + 1) % phases.length;
+        phaseEl.textContent = phases[step][0];
+        clockEl.textContent = phases[step][1];
+      }, 1000);
+    })();
+  </script>
 </body>
 </html>
