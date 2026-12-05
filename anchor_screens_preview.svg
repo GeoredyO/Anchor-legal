@@ -176,17 +176,25 @@
     <!-- Ligne de sol & rig ouverture thoracique -->
     <line x1="56" y1="238" x2="222" y2="238" stroke="#10B981" stroke-opacity="0.35" stroke-width="1.4"/>
     <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <!-- Jambe avant fléchie + jambe arrière tendue -->
-      <path d="M84 236 L124 202 L148 202 L134 236 M124 202 L182 236" stroke="#A6A0B8" stroke-width="3.6"/>
-      <!-- Buste & bras qui ouvre vers le ciel -->
-      <path stroke="#F3F1F8" stroke-width="3.8">
+      <!-- Jambe arrière tendue + jambe avant fléchie à 90° (fente propre) -->
+      <path d="M83 236 L107 220 L131 204 L161 202 L161 236" stroke="#A6A0B8" stroke-width="3.6"/>
+      <!-- Buste incliné -->
+      <path d="M131 204 L161 186" stroke="#F3F1F8" stroke-width="4.2"/>
+      <!-- Bras d'appui posé au sol près du pied avant -->
+      <path d="M161 186 L151 236" stroke="#D4AF37" stroke-width="3"/>
+      <circle cx="151" cy="236" r="2.8" fill="#D4AF37"/>
+      <!-- Bras libre qui ouvre vers le ciel -->
+      <path stroke="#F3F1F8" stroke-width="3.4">
         <animate attributeName="d"
-          values="M124 202 L146 184 L138 236; M124 202 L152 168 L156 126; M124 202 L146 184 L138 236"
+          values="M161 186 L167 212 L165 226; M161 186 L163 160 L159 136; M161 186 L167 212 L165 226"
           dur="6s" repeatCount="indefinite"/>
       </path>
-      <circle cx="152" cy="162" r="8" fill="#0C0914" stroke="#6EE7B7" stroke-width="2.4">
-        <animate attributeName="cy" values="176;156;176" dur="6s" repeatCount="indefinite"/>
+      <circle r="3.2" fill="#6EE7B7">
+        <animate attributeName="cx" values="165;159;165" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="226;136;226" dur="6s" repeatCount="indefinite"/>
       </circle>
+      <!-- Tête -->
+      <circle cx="173" cy="176" r="7.5" fill="#0C0914" stroke="#6EE7B7" stroke-width="2.4"/>
     </g>
     <text x="139" y="114" text-anchor="middle" fill="#6EE7B7" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">RESPIRATION 4 · 2 · 6 · AMPLE &amp; FLUIDE</text>
 

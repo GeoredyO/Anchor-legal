@@ -72,7 +72,7 @@ Avant même votre première séance, Anchor s'ajuste à ce que vous recherchez e
 > Retrouvez la version interactive complète (cliquable en direct) sur [**https://georedyo.github.io/Anchor-legal/#ecrans**](https://georedyo.github.io/Anchor-legal/#ecrans).
 
 <p align="center">
-  <img src="./anchor_screens_preview.svg?v=2" alt="Constellation des 7 pôles moteurs, Lecteur biomécanique 2.5D et Flow Mobilité Active" width="100%" />
+  <img src="./anchor_screens_preview.svg?v=3" alt="Constellation des 7 pôles moteurs, Lecteur biomécanique 2.5D et Flow Mobilité Active" width="100%" />
 </p>
 
 ### 1. Constellation & Motricité (`7` Pôles · `91` Exercices)
@@ -94,6 +94,16 @@ Guidage vocal et rythmique en temps réel avec silhouette articulée calibrée s
 
 ### 3. Sas Mobilité Active (jours off & au besoin · 3–15 min)
 Un mode dédié pour vos jours de repos, après une journée assis ou si une gêne particulière apparaît : halo respiratoire OLED (`4·2·6`), 8 mouvements guidés (*World's Greatest Stretch, 90/90 Hip Switches, Shoulder CARs, Thread the Needle, Cat-Cow, Child's Pose, Deep Squat Pry, Knee-to-Wall*) sur **5 zones** (*Complet, Hanches, Épaules, Colonne, Chevilles*), avec passage automatique en **mode Doux** si une fragilité est signalée — **sans fatigue ajoutée** sur votre cycle de force.
+
+---
+
+## Appuyé sur la science du mouvement
+
+Les choix d'Anchor s'appuient sur des travaux scientifiques de référence :
+
+- **Proprioception & sens du mouvement :** Uwe Proske & Simon C. Gandevia — *The Proprioceptive Senses* (*Physiological Reviews*, 2012) : comment les capteurs musculaires et articulaires informent le cerveau en temps réel sur la position et la tension de chaque geste.
+- **Mobilité & qualité du mouvement :** Gray Cook — *Movement* (2010) & Kelly Starrett — *Becoming a Supple Leopard* (2013) : « D'abord bien bouger, ensuite bouger souvent » — libérer et contrôler ses amplitudes avant d'augmenter les charges.
+- **Protection du dos & séances condensées :** Pr Stuart McGill — *Low Back Disorders* (2015) & V. M. Iversen et al. — *No Time to Lift?* (*Sports Medicine*, 2021) : protéger la colonne par un gainage propre et condenser les séances par alternance de groupes musculaires complémentaires.
 
 ---
 

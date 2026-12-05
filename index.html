@@ -1152,15 +1152,25 @@
                 </circle>
                 <line x1="28" y1="120" x2="192" y2="120" stroke="#10b981" stroke-opacity="0.38" stroke-width="1.5"/>
                 <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-                  <path d="M58 118 L98 84 L122 84 L108 118 M98 84 L156 118" stroke="#a6a0b8" stroke-width="3.6"/>
-                  <path stroke="#f3f1f8" stroke-width="3.8">
+                  <!-- Jambe arrière tendue + jambe avant fléchie (fente propre à 2 jambes) -->
+                  <path d="M54 118 L78 102 L102 86 L132 84 L132 118" stroke="#a6a0b8" stroke-width="3.6"/>
+                  <!-- Buste incliné -->
+                  <path d="M102 86 L132 68" stroke="#f3f1f8" stroke-width="4.2"/>
+                  <!-- Bras d'appui posé au sol près du pied avant -->
+                  <path d="M132 68 L122 118" stroke="#d4af37" stroke-width="3.0"/>
+                  <circle cx="122" cy="118" r="2.8" fill="#d4af37"/>
+                  <!-- Bras libre qui descend puis ouvre le thorax vers le ciel -->
+                  <path stroke="#f3f1f8" stroke-width="3.4">
                     <animate attributeName="d"
-                      values="M98 84 L120 66 L112 118; M98 84 L126 50 L130 14; M98 84 L120 66 L112 118"
+                      values="M132 68 L138 94 L136 108; M132 68 L134 42 L130 18; M132 68 L138 94 L136 108"
                       dur="6s" repeatCount="indefinite"/>
                   </path>
-                  <circle cx="126" cy="46" r="8" fill="#0c0914" stroke="#6ee7b7" stroke-width="2.4">
-                    <animate attributeName="cy" values="58;40;58" dur="6s" repeatCount="indefinite"/>
+                  <circle r="3.2" fill="#6ee7b7">
+                    <animate attributeName="cx" values="136;130;136" dur="6s" repeatCount="indefinite"/>
+                    <animate attributeName="cy" values="108;18;108" dur="6s" repeatCount="indefinite"/>
                   </circle>
+                  <!-- Tête -->
+                  <circle cx="144" cy="58" r="7.5" fill="#0c0914" stroke="#6ee7b7" stroke-width="2.4"/>
                 </g>
               </svg>
             </div>
@@ -1184,6 +1194,35 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- SECTION APPUYÉ SUR LA SCIENCE DU MOUVEMENT -->
+    <section id="science">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Base Scientifique</span>
+          <h2>Appuyé sur la recherche, pas sur l'intuition</h2>
+        </div>
+        <p class="section-note">Les principes d'Anchor reposent sur des travaux reconnus en physiologie du mouvement, mobilité et protection articulaire.</p>
+      </div>
+
+      <div class="defs-grid">
+        <article class="def-card">
+          <span class="def-tag">01 · Proprioception</span>
+          <h3>The Proprioceptive Senses</h3>
+          <p><strong>Uwe Proske &amp; Simon C. Gandevia</strong> (<em>Physiological Reviews</em>, 2012) — Montre comment les capteurs musculaires et articulaires informent le cerveau en temps réel sur la position, la tension et l'effort de chaque geste.</p>
+        </article>
+        <article class="def-card">
+          <span class="def-tag" style="color:#6ee7b7;">02 · Mobilité &amp; Maîtrise</span>
+          <h3>Movement &amp; Supple Leopard</h3>
+          <p><strong>Gray Cook</strong> (<em>Movement</em>, 2010) &amp; <strong>Kelly Starrett</strong> (<em>Becoming a Supple Leopard</em>, 2013) — «&nbsp;D'abord bien bouger, ensuite bouger souvent&nbsp;»&nbsp;: délier et contrôler ses amplitudes avant d'ajouter de la charge.</p>
+        </article>
+        <article class="def-card">
+          <span class="def-tag" style="color:var(--gold);">03 · Dos Protégé &amp; Efficacité</span>
+          <h3>Low Back Disorders &amp; No Time to Lift</h3>
+          <p><strong>Pr Stuart McGill</strong> (2015) &amp; <strong>V. M. Iversen et al.</strong> (<em>Sports Medicine</em>, 2021) — Protéger la colonne par un gainage propre et condenser les séances en alternant des groupes musculaires complémentaires.</p>
+        </article>
       </div>
     </section>
 
