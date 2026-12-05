@@ -25,11 +25,11 @@
 À volume de travail égal, une séance **Anchor** est **jusqu'à 2× plus condensée** — et vous choisissez librement votre durée (**30, 45, 60 ou 75 min**), 2 à 3 fois par semaine.
 
 - **Full Body — tout le corps en synergie :** chaque muscle récupère tranquillement pendant qu'une autre zone travaille — des séances condensées, cohérentes et respectueuses de votre souffle.
-- **Zéro charge mentale :** vous ouvrez l'app, tout est déjà réglé selon votre durée choisie, votre matériel (maison ou salle) et votre forme du jour.
+- **Zéro charge mentale :** après 2 minutes de mise en place lors de votre première ouverture (repères, rythme, zones sensibles), vous n'avez plus rien à planifier — à chaque séance, tout s'adapte ensuite automatiquement à votre temps disponible, votre lieu (salle, machines ou maison) et votre forme du jour.
 - **Simple dès le 1ᵉʳ jour :** guidage vocal par-dessus votre musique, animation claire avant chaque série et ressenti en un tap, sans jargon.
-- **Adapté à vos fragilités :** genou, épaule ou bas du dos sensible ? Les mouvements à risque sont écartés automatiquement, et vous pouvez remplacer un exercice en un tap pendant la séance.
-- **Progresser sans lassitude :** vos séances évoluent par cycles avec des suggestions de charge basées sur votre ressenti réel — assez de continuité pour progresser, assez de variété pour ne pas vous ennuyer.
-- **Un Sas Mobilité pour les jours off ou en cas de gêne :** un mode dédié de 3 à 15 min à ouvrir les jours de repos ou dès qu'une zone paraît raide ; si vous avez une gêne particulière, les gestes passent automatiquement en **mode Doux** pour vous aider à vous débloquer sans forcer.
+- **Adapté à vos zones sensibles :** genou, épaule ou bas du dos fragile ? Les mouvements trop contraignants sont écartés automatiquement, et vous pouvez remplacer n'importe quel exercice en un geste pendant la séance.
+- **Progresser sans lassitude :** vos séances évoluent par cycles avec des suggestions de poids basées sur votre ressenti réel — assez de continuité pour progresser, assez de variété pour ne jamais vivre le sport comme une corvée.
+- **Un Flow Mobilité pour les jours de repos :** une routine guidée de 3 à 15 min à lancer dès qu'une zone paraît raide ; des variantes douces s'activent automatiquement selon votre niveau et vos sensibilités pour délier vos articulations sans forcer.
 
 ---
 
