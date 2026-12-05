@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <strong>« Tout le monde a le droit de se sentir libre de ses mouvements. »</strong><br />
-  <em>Permettez à votre cerveau de se reconnecter à chacun de vos mouvements.</em>
+  <!-- <strong>« Tout le monde a le droit de se sentir libre de ses mouvements. »</strong><br />-->
+  <strong><em>Permettez à votre cerveau de se reconnecter à chacun de vos mouvements.</em></strong>
 </p>
 
 <p align="center">
