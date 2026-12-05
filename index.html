@@ -267,6 +267,49 @@
     .def-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
     .def-card p { color: var(--muted); font-size: 0.9rem; }
 
+    /* ================= GAIN DE TEMPS (JAUGE DENSITÉ) ================= */
+    .density-card {
+      background: var(--surface);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .density-row {
+      display: grid;
+      gap: 6px;
+    }
+    .density-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .density-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    .density-fill-classic {
+      width: 100%;
+      height: 100%;
+      background: rgba(166, 160, 184, 0.35);
+      border-radius: 999px;
+    }
+    .density-fill-anchor {
+      width: 52%;
+      height: 100%;
+      background: linear-gradient(90deg, #9d4edd 0%, #d4af37 100%);
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(157, 78, 221, 0.55);
+    }
+
     /* ================= 3 INTERACTIVE PHONES ================= */
     .phones-grid {
       display: grid;
@@ -620,6 +663,7 @@
         </span>
       </a>
       <div class="nav-links">
+        <a href="#efficacite">Gain de temps</a>
         <a href="#proprioception">Proprioception 3D</a>
         <a href="#ecrans">Écrans signatures</a>
         <a href="#coffre">Coffre AES-256</a>
@@ -680,6 +724,64 @@
         <div class="venn-caption">La convergence qui guide chaque séance Anchor</div>
       </div>
     </header>
+
+    <section id="efficacite">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Efficacité, Sécurité &amp; Simplicité</span>
+          <h2>Gagnez du temps, progressez à votre rythme</h2>
+        </div>
+        <p class="section-note">À volume de travail égal, jusqu'à 2× plus condensé — et vous choisissez librement votre durée (30, 45, 60 ou 75&nbsp;min).</p>
+      </div>
+
+      <div class="density-card">
+        <div class="density-row">
+          <div class="density-label">
+            <span style="color:var(--muted);">FORMAT CLASSIQUE (longs temps d'attente entre les séries)</span>
+            <span style="color:var(--muted);">~60 à 90 min pour le même volume</span>
+          </div>
+          <div class="density-track"><div class="density-fill-classic"></div></div>
+        </div>
+        <div class="density-row">
+          <div class="density-label">
+            <span style="color:#fde68a;">FORMAT ANCHOR (pendant qu'un muscle récupère, le muscle opposé travaille)</span>
+            <span style="color:#6ee7b7;">Durée libre 30 à 75 min · jusqu'à 2× plus condensé</span>
+          </div>
+          <div class="density-track"><div class="density-fill-anchor"></div></div>
+        </div>
+      </div>
+
+      <div class="defs-grid" style="margin-bottom:16px;">
+        <article class="def-card">
+          <span class="def-tag" style="color:var(--gold);">01 · Jusqu'à 2× plus condensé</span>
+          <h3>Votre temps est précieux</h3>
+          <p>À volume de travail égal, vous passez deux fois moins de temps à attendre. Que vous ayez 30, 45, 60 ou 75&nbsp;min, chaque minute est utile.</p>
+        </article>
+        <article class="def-card">
+          <span class="def-tag" style="color:var(--accent-soft);">02 · Zéro charge mentale</span>
+          <h3>Vous ouvrez, vous êtes guidé</h3>
+          <p>Plus rien à planifier ni à compter&nbsp;: vos séances s'ajustent à votre durée choisie, à votre matériel (maison ou salle) et à votre forme du jour.</p>
+        </article>
+        <article class="def-card">
+          <span class="def-tag" style="color:var(--emerald);">03 · Simple dès le 1ᵉʳ jour</span>
+          <h3>Accessible sans jargon</h3>
+          <p>Voix claire par-dessus votre musique, animation lisible avant chaque série et ressenti en un tap&nbsp;: débutant ou confirmé, vous savez toujours quoi faire.</p>
+        </article>
+      </div>
+
+      <div class="defs-grid" style="grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));">
+        <article class="def-card" style="border-color:rgba(16,185,129,0.38);">
+          <span class="def-tag" style="color:#6ee7b7;">04 · Adapté à vos fragilités &amp; leviers</span>
+          <h3>Vos articulations passent avant tout</h3>
+          <p>Genou, épaule ou bas du dos sensible&nbsp;? Anchor écarte automatiquement les mouvements à risque pour vous — et pendant la séance, vous pouvez changer d'exercice en un tap.</p>
+        </article>
+        <article class="def-card" style="border-color:rgba(212,175,55,0.38);">
+          <span class="def-tag" style="color:var(--gold);">05 · Progression guidée sans lassitude</span>
+          <h3>Assez stable pour progresser, assez varié pour aimer</h3>
+          <p>Vos séances évoluent par cycles intelligents pour construire de vrais progrès sur la durée, sans jamais tomber dans la routine ni le hasard.</p>
+        </article>
+      </div>
+    </section>
 
     <section id="proprioception">
       <div class="section-head">

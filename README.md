@@ -20,6 +20,18 @@
 
 ---
 
+## Gain de temps, simplicité & adaptation réelle
+
+À volume de travail égal, une séance **Anchor** est **jusqu'à 2× plus condensée** — et vous choisissez librement votre durée (**30, 45, 60 ou 75 min**), 2 à 3 fois par semaine.
+
+- **Chaque minute compte :** pendant qu'un muscle récupère, le muscle opposé travaille — moins d'attente, même efficacité.
+- **Zéro charge mentale :** vous ouvrez l'app, tout est déjà réglé selon votre durée choisie, votre matériel (maison ou salle) et votre forme du jour.
+- **Simple dès le 1ᵉʳ jour :** guidage vocal par-dessus votre musique, animation claire avant chaque série et ressenti en un tap, sans jargon.
+- **Adapté à vos fragilités :** genou, épaule ou bas du dos sensible ? Les mouvements à risque sont écartés automatiquement, et vous pouvez remplacer un exercice en un tap pendant la séance.
+- **Progresser sans lassitude :** vos séances évoluent par cycles avec des suggestions de charge basées sur votre ressenti réel — assez de continuité pour progresser, assez de variété pour ne pas vous ennuyer.
+
+---
+
 ## La proprioception & les 3 dimensions de l'espace
 
 > **Proprioception**  
