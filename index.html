@@ -1695,6 +1695,55 @@
       transform: none;
     }
 
+    /* ================= ONGLETS MOBILE (<= 768px) ================= */
+    .mobile-tabs,
+    .mobile-next-bar {
+      display: none;
+    }
+    .mobile-tab-btn {
+      min-height: 48px;
+      padding: 0 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #140e22;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .mobile-tab-btn[aria-selected="true"] {
+      border-color: var(--accent-soft);
+      background: rgba(76, 29, 149, 0.5);
+      color: #ffffff;
+    }
+    .mobile-next-bar {
+      margin-top: 28px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mobile-next-btn {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #140e22;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mobile-next-btn--primary {
+      border-color: var(--accent-soft);
+      background: rgba(76, 29, 149, 0.42);
+      color: var(--lavender);
+      margin-left: auto;
+    }
+    .mobile-next-btn[hidden] { display: none; }
+
     @media (max-width: 960px) {
       .wrap { padding: 18px 14px 64px; }
       .topbar { top: 8px; padding: 10px 12px; gap: 10px; }
@@ -1766,55 +1815,6 @@
       .pulse-dot, .plane-axis-kinetic, .halo-aura--venn, .halo-aura--rig, .halo-aura--mantra, .pillar-progress-bar { animation: none !important; }
       .btn, .choice-btn, .rpe-btn, .rig-stage, .reading-progress, .plane-group, .ladder-vline-fill, .ladder-meter-fill, .ladder-rung, .method3d-tab, .pillar-content, .pillar-tab, .pillar-arrow, .transfer-chip, .mobile-tab-btn { transition: none !important; }
     }
-
-    /* ================= ONGLETS MOBILE (<= 768px) ================= */
-    .mobile-tabs,
-    .mobile-next-bar {
-      display: none;
-    }
-    .mobile-tab-btn {
-      min-height: 48px;
-      padding: 0 2px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #140e22;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 700;
-      white-space: nowrap;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
-    }
-    .mobile-tab-btn[aria-selected="true"] {
-      border-color: var(--accent-soft);
-      background: rgba(76, 29, 149, 0.5);
-      color: #ffffff;
-    }
-    .mobile-next-bar {
-      margin-top: 28px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .mobile-next-btn {
-      min-height: 48px;
-      padding: 0 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #140e22;
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .mobile-next-btn--primary {
-      border-color: var(--accent-soft);
-      background: rgba(76, 29, 149, 0.42);
-      color: var(--lavender);
-      margin-left: auto;
-    }
-    .mobile-next-btn[hidden] { display: none; }
 
     /* ================= MODALE BÊTA EMAIL ================= */
     .beta-modal {
