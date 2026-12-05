@@ -37,14 +37,14 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
+      line-height: 1.7;
       overflow-x: hidden;
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 26px 20px 64px;
+      padding: 32px 36px 96px;
     }
 
     /* ================= WORDMARK G4 (APEX SYNAPTIQUE) ================= */
@@ -113,15 +113,15 @@
     .hero {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
+      gap: 40px;
       align-items: center;
       background: radial-gradient(circle at 14% 18%, rgba(76, 29, 149, 0.34), transparent 54%),
                   radial-gradient(circle at 88% 82%, rgba(36, 11, 76, 0.46), transparent 50%),
                   linear-gradient(180deg, #0b0614 0%, #000000 100%);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 34px 32px;
-      margin-bottom: 34px;
+      padding: 44px 42px;
+      margin-bottom: 16px;
     }
     .hero-brand-row {
       display: flex;
@@ -222,11 +222,11 @@
 
     /* ================= SECTION HEADERS ================= */
     .section-head {
-      margin: 44px 0 18px;
+      margin: 92px 0 32px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 14px;
+      gap: 18px;
       flex-wrap: wrap;
     }
     .section-kicker {
@@ -238,8 +238,8 @@
       display: block;
       margin-bottom: 4px;
     }
-    .section-head h2 { font-size: 1.48rem; font-weight: 800; }
-    .section-note { color: var(--muted); font-size: 0.9rem; }
+    .section-head h2 { font-size: clamp(1.55rem, 2.2vw, 1.9rem); font-weight: 800; }
+    .section-note { color: var(--muted); font-size: 0.97rem; max-width: 640px; }
 
     /* ================= DEFINITIONS 3D ================= */
     .defs-grid {
@@ -322,8 +322,50 @@
     }
     .phones-grid--two {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      max-width: 780px;
-      margin: 0 auto 30px;
+      max-width: 980px;
+      gap: 36px;
+      margin: 0 auto 36px;
+    }
+    .mobility-split {
+      display: grid;
+      grid-template-columns: minmax(340px, 430px) 1fr;
+      gap: 52px;
+      align-items: center;
+    }
+    .mobility-copy {
+      display: grid;
+      gap: 20px;
+    }
+    .mobility-copy h3 {
+      font-size: 1.38rem;
+      line-height: 1.28;
+    }
+    .mobility-copy p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.72;
+    }
+    .mobility-points {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      padding: 0;
+      margin: 4px 0 0;
+    }
+    .mobility-points li {
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #08060d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .mobility-points strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 3px;
+      font-size: 0.95rem;
     }
     .act-label {
       display: inline-flex;
@@ -606,11 +648,11 @@
     .vault-banner {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 20px;
+      gap: 36px;
       background: linear-gradient(135deg, rgba(36, 11, 76, 0.72) 0%, rgba(76, 29, 149, 0.26) 50%, #0c0914 100%);
       border: 1px solid rgba(157, 78, 221, 0.36);
       border-radius: 22px;
-      padding: 26px 26px;
+      padding: 36px 38px;
       align-items: center;
     }
     .vault-pill {
@@ -631,7 +673,8 @@
     }
     .vault-banner p {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.96rem;
+      line-height: 1.7;
     }
     .vault-specs {
       display: grid;
@@ -703,41 +746,42 @@
     .benefits-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px 36px;
-      margin-top: 26px;
+      gap: 40px 56px;
+      margin-top: 38px;
     }
     .benefit-item {
-      padding-top: 16px;
+      padding-top: 20px;
       border-top: 1px solid rgba(255, 255, 255, 0.09);
     }
     .benefit-item h3 {
-      font-size: 1.06rem;
-      margin-bottom: 6px;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
       color: var(--text);
     }
     .benefit-item p {
       color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.62;
+      font-size: 0.96rem;
+      line-height: 1.72;
     }
 
     .dims-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      margin-bottom: 32px;
+      gap: 36px;
+      margin-bottom: 54px;
     }
     .dim-col {
-      padding-left: 16px;
+      padding-left: 20px;
       border-left: 1px solid rgba(157, 78, 221, 0.32);
     }
     .dim-col h3 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
     }
     .dim-col p {
       color: var(--muted);
-      font-size: 0.89rem;
+      font-size: 0.95rem;
+      line-height: 1.7;
     }
 
     .flow-strip {
@@ -747,27 +791,27 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 20px;
       overflow: hidden;
-      margin-bottom: 34px;
+      margin-bottom: 24px;
     }
     .flow-step {
-      padding: 22px 22px 24px;
+      padding: 30px 28px;
       position: relative;
     }
     .flow-step + .flow-step {
       border-left: 1px solid rgba(255, 255, 255, 0.07);
     }
     .flow-step h3 {
-      font-size: 1.03rem;
-      margin-bottom: 8px;
+      font-size: 1.08rem;
+      margin-bottom: 10px;
     }
     .flow-step p {
       color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.58;
+      font-size: 0.94rem;
+      line-height: 1.7;
     }
 
     .method-subhead {
-      margin: 34px 0 16px;
+      margin: 56px 0 24px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -775,43 +819,43 @@
       flex-wrap: wrap;
     }
     .method-subhead h3 {
-      font-size: 1.22rem;
+      font-size: 1.32rem;
       font-weight: 800;
     }
 
     .science-strip {
-      margin-top: 34px;
-      padding-top: 26px;
+      margin-top: 64px;
+      padding-top: 40px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
     .science-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      margin-top: 14px;
+      gap: 36px;
+      margin-top: 20px;
     }
     .science-ref {
-      font-size: 0.86rem;
+      font-size: 0.92rem;
       color: var(--muted);
-      line-height: 1.58;
+      line-height: 1.68;
     }
     .science-ref h4 {
-      font-size: 0.96rem;
+      font-size: 1.02rem;
       color: var(--text);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     /* ================= ÉCHELLE DE PROPRIOCEPTION ================= */
     .ladder-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 28px;
     }
     .ladder-card {
       background: #08060d;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 20px;
-      padding: 20px;
+      padding: 26px;
     }
     .ladder-card h3 {
       font-size: 1.04rem;
@@ -829,7 +873,7 @@
       grid-template-columns: 62px 1fr;
       gap: 10px;
       align-items: start;
-      padding: 9px 11px;
+      padding: 12px 14px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -857,23 +901,24 @@
     }
     .ladder-step strong {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.93rem;
       margin-bottom: 2px;
       color: var(--text);
     }
     .ladder-step span {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.55;
     }
     .ladder-note {
-      margin-top: 14px;
-      padding: 14px 16px;
+      margin-top: 22px;
+      padding: 18px 22px;
       border-radius: 14px;
       background: rgba(157, 78, 221, 0.08);
       border: 1px solid rgba(157, 78, 221, 0.3);
-      font-size: 0.86rem;
+      font-size: 0.93rem;
+      line-height: 1.65;
       color: var(--muted);
     }
     .ladder-note strong {
@@ -881,7 +926,10 @@
     }
 
     @media (max-width: 960px) {
-      .hero, .vault-banner { grid-template-columns: 1fr; }
+      .wrap { padding: 22px 18px 64px; }
+      .hero { padding: 26px 22px; }
+      .section-head { margin: 56px 0 22px; }
+      .hero, .vault-banner, .mobility-split { grid-template-columns: 1fr; gap: 28px; }
       .defs-grid, .benefits-grid, .dims-grid, .flow-strip, .science-grid, .ladder-grid, .phones-grid, .phones-grid--two, .legal-grid { grid-template-columns: 1fr; }
       .flow-step + .flow-step { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.07); }
     }
@@ -903,11 +951,12 @@
         </span>
       </a>
       <div class="nav-links">
-        <a href="#ecrans">Écrans signatures</a>
+        <a href="#ecrans">Calibrage</a>
         <a href="#efficacite">Gain de temps</a>
-        <a href="#proprioception">Méthode &amp; Science</a>
+        <a href="#seance-live">En séance</a>
+        <a href="#proprioception">Méthode 3D</a>
+        <a href="#mobilite-live">Sas Mobilité</a>
         <a href="#coffre">Coffre AES-256</a>
-        <a href="#conformite">Confidentialité &amp; CGU</a>
       </div>
     </nav>
 
@@ -1056,7 +1105,7 @@
         </div>
       </div>
 
-      <div class="density-card" style="max-width:780px;margin:0 auto 28px;border-color:rgba(157,78,221,0.38);">
+      <div class="density-card" style="max-width:980px;margin:0 auto;border-color:rgba(157,78,221,0.38);">
         <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-soft);">En option · Transfert sportif &amp; Mouvements clés</div>
         <p style="color:var(--muted);font-size:0.9rem;margin:0;">Vous pratiquez un sport (ou vous vous en inspirez&nbsp;: course, raquette, escalade, natation, combat…) ou vous rêvez de débloquer un mouvement clé (première traction, squat sur une jambe, dips…)&nbsp;? Choisissez jusqu'à 2 sports ou 2 mouvements clés&nbsp;: Anchor intègre automatiquement les étapes progressives dans vos séances.</p>
       </div>
