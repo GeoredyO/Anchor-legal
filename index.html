@@ -1477,6 +1477,115 @@
       color: var(--text);
     }
 
+    /* ================= TRANSFERT SPORTIF & MOUVEMENTS CLÉS ================= */
+    .transfer-card {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #0c0914;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .transfer-head {
+      margin-bottom: 4px;
+    }
+    .transfer-head h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .transfer-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .transfer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin: 18px 0;
+    }
+    .transfer-col {
+      background: #08060d;
+      border: 1px solid rgba(157, 78, 221, 0.22);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .transfer-col--gold {
+      border-color: rgba(212, 175, 55, 0.28);
+    }
+    .transfer-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .transfer-count {
+      font-family: "SpaceGrotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(76, 29, 149, 0.36);
+      color: var(--accent-soft);
+      border: 1px solid rgba(199, 125, 255, 0.32);
+    }
+    .transfer-col--gold .transfer-count {
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold);
+      border-color: rgba(212, 175, 55, 0.38);
+    }
+    .transfer-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .transfer-chip {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #140e22;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .transfer-chip:hover {
+      border-color: rgba(199, 125, 255, 0.45);
+      color: var(--text);
+    }
+    .transfer-chip.is-active {
+      border-color: var(--accent-soft);
+      background: rgba(76, 29, 149, 0.48);
+      color: var(--lavender);
+    }
+    .transfer-col--gold .transfer-chip:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+    .transfer-col--gold .transfer-chip.is-active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-soft);
+    }
+    .transfer-impact {
+      background: rgba(76, 29, 149, 0.14);
+      border: 1px solid rgba(199, 125, 255, 0.26);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .transfer-impact strong {
+      color: var(--text);
+    }
+
     .beta-reminder {
       margin: clamp(48px, 7vh, 72px) 0 0;
       padding: 22px 26px;
@@ -1538,7 +1647,7 @@
     }
     @media (max-width: 768px) {
       .flow-strip::before { display: none; }
-      .ladder-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .ladder-body, .transfer-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     }
     @media (max-width: 640px) {
       .pillars-shell { padding: 16px; }
@@ -1551,6 +1660,8 @@
       .ladder-module { padding: 16px; }
       .ladder-rung { padding: 10px 12px; }
       .ladder-family-btn { flex: 1 1 100%; text-align: left; }
+      .transfer-card { padding: 18px; }
+      .transfer-chip { min-height: 48px; }
     }
     @media (max-width: 400px) {
       .mob-zones { flex-wrap: wrap; justify-content: center; gap: 6px; }
@@ -1562,7 +1673,7 @@
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       .density-fill-anchor { width: 52% !important; transition: none !important; }
       .pulse-dot, .plane-axis-kinetic, .halo-aura--venn, .halo-aura--rig, .halo-aura--mantra, .pillar-progress-bar { animation: none !important; }
-      .btn, .choice-btn, .rpe-btn, .rig-stage, .reading-progress, .plane-group, .ladder-vline-fill, .ladder-meter-fill, .ladder-rung, .method3d-tab, .pillar-content, .pillar-tab, .pillar-arrow { transition: none !important; }
+      .btn, .choice-btn, .rpe-btn, .rig-stage, .reading-progress, .plane-group, .ladder-vline-fill, .ladder-meter-fill, .ladder-rung, .method3d-tab, .pillar-content, .pillar-tab, .pillar-arrow, .transfer-chip { transition: none !important; }
     }
 
     /* ================= MODALE BÊTA EMAIL ================= */
@@ -1926,7 +2037,7 @@
             </div>
 
             <div class="choice-list">
-              <button class="choice-btn" type="button" data-goal="silhouette" style="--choice-accent:#c77dff;">
+              <button class="choice-btn" type="button" data-goal="silhouette" style="--choice-accent:#60a5fa;">
                 <small>AFFÛTAGE · DÉPENSE ACTIVE</small>
                 <strong>Affiner sa Silhouette</strong>
                 <span>Rythme soutenu pour tonifier tout le corps.</span>
@@ -1962,7 +2073,7 @@
             <div class="screen-title">Votre Niveau</div>
 
             <div class="choice-list">
-              <button class="choice-btn active" type="button" data-level="beginner" style="--choice-accent:#10b981;">
+              <button class="choice-btn active" type="button" data-level="beginner" style="--choice-accent:#60a5fa;">
                 <small>GUIDAGE RENFORCÉ · BASES SÛRES</small>
                 <strong>Initiation &amp; Reprise</strong>
                 <span>Débutant ou reprise après une pause : consignes très simples et zéro jargon.</span>
@@ -1979,17 +2090,55 @@
               </button>
             </div>
 
-            <div class="mob-note" id="levelEffectBox" style="margin-top:auto;border-color:rgba(16, 185, 129, 0.45);">
-              <strong id="levelEffectTitle" style="color:#10b981;">Initiation &amp; Reprise activé</strong>
+            <div class="mob-note" id="levelEffectBox" style="margin-top:auto;border-color:rgba(96, 165, 250, 0.45);">
+              <strong id="levelEffectTitle" style="color:#60a5fa;">Initiation &amp; Reprise activé</strong>
               <span id="levelEffectDesc">Les gestes techniques risqués sont écartés, les repères vocaux sont simplifiés et le ressenti reste 100 % intuitif.</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="density-card spot-card" style="max-width:980px;margin:0 auto;border-color:var(--border);">
-        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-soft);">En option · Transfert sportif &amp; Mouvements clés</div>
-        <p style="color:var(--muted);font-size:0.9rem;margin:0;">Vous pratiquez un sport (ou vous vous en inspirez&nbsp;: course, raquette, escalade, natation, combat…) ou vous rêvez de débloquer un mouvement clé (première traction, squat sur une jambe, dips…)&nbsp;? Choisissez jusqu'à 2 sports ou 2 mouvements clés&nbsp;: Anchor intègre automatiquement les étapes progressives dans vos séances.</p>
+      <div class="transfer-card spot-card" id="transferCard">
+        <div class="transfer-head">
+          <span class="section-kicker" style="margin-bottom:4px;">En option · Calibrage Athlétique</span>
+          <h3>Transfert sportif &amp; Mouvements clés</h3>
+          <p>Vous pratiquez un sport ou rêvez de débloquer un mouvement clé&nbsp;? Sélectionnez jusqu'à 2 disciplines et 2 objectifs pour voir comment Anchor adapte votre programme.</p>
+        </div>
+
+        <div class="transfer-grid">
+          <div class="transfer-col">
+            <div class="transfer-col-head">
+              <span>Disciplines &amp; Inspirations</span>
+              <span class="transfer-count" id="sportCount">1/2</span>
+            </div>
+            <div class="transfer-chips">
+              <button class="transfer-chip" type="button" data-transfer-sport="Course" aria-pressed="false">Course</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Raquette" aria-pressed="false">Raquette</button>
+              <button class="transfer-chip is-active" type="button" data-transfer-sport="Escalade" aria-pressed="true">Escalade</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Natation" aria-pressed="false">Natation</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Combat" aria-pressed="false">Combat</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Cyclisme" aria-pressed="false">Cyclisme</button>
+            </div>
+          </div>
+
+          <div class="transfer-col transfer-col--gold">
+            <div class="transfer-col-head">
+              <span>Mouvements Clés</span>
+              <span class="transfer-count" id="skillCount">1/2</span>
+            </div>
+            <div class="transfer-chips">
+              <button class="transfer-chip is-active" type="button" data-transfer-skill="Première traction" aria-pressed="true">Première traction</button>
+              <button class="transfer-chip" type="button" data-transfer-skill="Squat sur une jambe" aria-pressed="false">Squat sur une jambe</button>
+              <button class="transfer-chip" type="button" data-transfer-skill="Dips maîtrisés" aria-pressed="false">Dips maîtrisés</button>
+              <button class="transfer-chip" type="button" data-transfer-skill="Pompes aux anneaux" aria-pressed="false">Pompes aux anneaux</button>
+              <button class="transfer-chip" type="button" data-transfer-skill="Équilibre mains" aria-pressed="false">Équilibre mains</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="transfer-impact" id="transferImpact" aria-live="polite">
+          <strong>Impact en séance :</strong> Escalade + Première traction — Anchor intègre du tirage progressif, du gainage anti-rotation et le travail scapulaire adapté à votre niveau.
+        </div>
       </div>
     </section>
 
@@ -2570,7 +2719,7 @@
       var goals = {
         silhouette: {
           badge: 'AFFÛTAGE · DÉPENSE ACTIVE · RYTHME SOUTENU',
-          color: '#c77dff',
+          color: '#60a5fa',
           effect: 'Séances dynamiques et fluides pour affiner la silhouette tout en gardant des gestes propres.'
         },
         spine: {
@@ -2609,7 +2758,7 @@
 
       var levels = {
         beginner: {
-          color: '#10b981',
+          color: '#60a5fa',
           title: 'Initiation & Reprise activé',
           desc: 'Les gestes techniques risqués sont écartés, les repères vocaux sont simplifiés et le ressenti reste 100 % intuitif.'
         },
@@ -2639,6 +2788,82 @@
           levelTitle.style.color = lv.color;
           levelBox.style.borderColor = lv.color;
           levelDesc.textContent = lv.desc;
+        });
+      });
+
+      var selectedSports = ['Escalade'];
+      var selectedSkills = ['Première traction'];
+      var sportBtns = Array.prototype.slice.call(document.querySelectorAll('[data-transfer-sport]'));
+      var skillBtns = Array.prototype.slice.call(document.querySelectorAll('[data-transfer-skill]'));
+      var sportCountEl = document.getElementById('sportCount');
+      var skillCountEl = document.getElementById('skillCount');
+      var transferImpactEl = document.getElementById('transferImpact');
+
+      var sportFocus = {
+        'Course': 'stabilité hanche-genou-cheville et propulsion unilatérale',
+        'Raquette': 'changements d\'appui rapides, rotation thoracique et épaule solide',
+        'Escalade': 'force de traction, fixation des omoplates et gainage anti-rotation',
+        'Natation': 'ouverture d\'épaule, extension dorsale et gainage long',
+        'Combat': 'ancrage au sol, transfert de rotation et explosivité maîtrisée',
+        'Cyclisme': 'équilibre bassin-lombaires et ouverture des fléchisseurs de hanches'
+      };
+      var skillFocus = {
+        'Première traction': 'progression des tirages et verrouillage scapulaire',
+        'Squat sur une jambe': 'équilibre unilatéral et contrôle de cheville',
+        'Dips maîtrisés': 'descente contrôlée et stabilité des épaules',
+        'Pompes aux anneaux': 'gainage en instabilité 3D',
+        'Équilibre mains': 'alignement poignets-épaules et contrôle du centre'
+      };
+
+      function renderTransfer() {
+        sportBtns.forEach(function (b) {
+          var on = selectedSports.indexOf(b.getAttribute('data-transfer-sport')) !== -1;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        skillBtns.forEach(function (b) {
+          var on = selectedSkills.indexOf(b.getAttribute('data-transfer-skill')) !== -1;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        if (sportCountEl) sportCountEl.textContent = selectedSports.length + '/2';
+        if (skillCountEl) skillCountEl.textContent = selectedSkills.length + '/2';
+        if (!transferImpactEl) return;
+        transferImpactEl.textContent = '';
+        var strong = document.createElement('strong');
+        strong.textContent = 'Impact en séance : ';
+        transferImpactEl.appendChild(strong);
+        var parts = selectedSports.concat(selectedSkills);
+        if (parts.length === 0) {
+          transferImpactEl.appendChild(document.createTextNode('aucune option active — vos séances restent 100 % centrées sur votre intention et votre niveau.'));
+          return;
+        }
+        var hints = [];
+        selectedSports.forEach(function (s) { if (sportFocus[s]) hints.push(sportFocus[s]); });
+        selectedSkills.forEach(function (k) { if (skillFocus[k]) hints.push(skillFocus[k]); });
+        transferImpactEl.appendChild(document.createTextNode(parts.join(' + ') + ' — Anchor intègre automatiquement : ' + hints.join(' · ') + '.'));
+      }
+
+      function toggleLimited(list, value) {
+        var idx = list.indexOf(value);
+        if (idx !== -1) {
+          list.splice(idx, 1);
+        } else {
+          if (list.length >= 2) list.shift();
+          list.push(value);
+        }
+      }
+
+      sportBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          toggleLimited(selectedSports, btn.getAttribute('data-transfer-sport'));
+          renderTransfer();
+        });
+      });
+      skillBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          toggleLimited(selectedSkills, btn.getAttribute('data-transfer-skill'));
+          renderTransfer();
         });
       });
 
