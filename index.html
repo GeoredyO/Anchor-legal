@@ -1697,6 +1697,22 @@
     @media (max-width: 768px) {
       .flow-strip::before { display: none; }
       .ladder-body, .transfer-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .nav-links { display: none; }
+      .mobile-tabs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        order: 3;
+        width: 100%;
+        padding-top: 6px;
+      }
+      body.mobile-tabs-ready [data-mtab] { display: none !important; }
+      body.mobile-tabs-ready [data-mtab].is-mtab-active { display: block !important; }
+      body.mobile-tabs-ready header.hero[data-mtab].is-mtab-active { display: grid !important; }
+      body.mobile-tabs-ready footer.footer[data-mtab].is-mtab-active { display: flex !important; }
+      body.mobile-tabs-ready [data-mtab].is-mtab-active.reveal { opacity: 1; transform: none; }
+      body.mobile-tabs-ready [data-mtab].is-mtab-active > .section-head { margin-top: 20px; }
+      body.mobile-tabs-ready .mobile-next-bar { display: flex; }
     }
     @media (max-width: 640px) {
       .pillars-shell { padding: 16px; }
@@ -1717,6 +1733,7 @@
     @media (max-width: 400px) {
       .mob-zones { flex-wrap: wrap; justify-content: center; gap: 6px; }
       .mob-zone-btn { flex: 0 1 auto; padding: 0 10px; min-height: 40px; }
+      .mobile-tab-btn { font-size: 0.67rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1724,8 +1741,57 @@
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       .density-fill-anchor { width: 52% !important; transition: none !important; }
       .pulse-dot, .plane-axis-kinetic, .halo-aura--venn, .halo-aura--rig, .halo-aura--mantra, .pillar-progress-bar { animation: none !important; }
-      .btn, .choice-btn, .rpe-btn, .rig-stage, .reading-progress, .plane-group, .ladder-vline-fill, .ladder-meter-fill, .ladder-rung, .method3d-tab, .pillar-content, .pillar-tab, .pillar-arrow, .transfer-chip { transition: none !important; }
+      .btn, .choice-btn, .rpe-btn, .rig-stage, .reading-progress, .plane-group, .ladder-vline-fill, .ladder-meter-fill, .ladder-rung, .method3d-tab, .pillar-content, .pillar-tab, .pillar-arrow, .transfer-chip, .mobile-tab-btn { transition: none !important; }
     }
+
+    /* ================= ONGLETS MOBILE (<= 768px) ================= */
+    .mobile-tabs,
+    .mobile-next-bar {
+      display: none;
+    }
+    .mobile-tab-btn {
+      min-height: 48px;
+      padding: 0 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #140e22;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .mobile-tab-btn[aria-selected="true"] {
+      border-color: var(--accent-soft);
+      background: rgba(76, 29, 149, 0.5);
+      color: #ffffff;
+    }
+    .mobile-next-bar {
+      margin-top: 28px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mobile-next-btn {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #140e22;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mobile-next-btn--primary {
+      border-color: var(--accent-soft);
+      background: rgba(76, 29, 149, 0.42);
+      color: var(--lavender);
+      margin-left: auto;
+    }
+    .mobile-next-btn[hidden] { display: none; }
 
     /* ================= MODALE BÊTA EMAIL ================= */
     .beta-modal {
@@ -1838,10 +1904,17 @@
         <a href="#mobilite-live">Sas Mobilité</a>
         <a href="#coffre">Coffre</a>
       </div>
+      <div class="mobile-tabs" role="tablist" aria-label="Navigation mobile par onglets">
+        <button class="mobile-tab-btn" type="button" role="tab" aria-selected="true" data-mtab-btn="accueil">Accueil</button>
+        <button class="mobile-tab-btn" type="button" role="tab" aria-selected="false" data-mtab-btn="calibrage">Calibrage</button>
+        <button class="mobile-tab-btn" type="button" role="tab" aria-selected="false" data-mtab-btn="seance">Séance</button>
+        <button class="mobile-tab-btn" type="button" role="tab" aria-selected="false" data-mtab-btn="methode">Méthode</button>
+        <button class="mobile-tab-btn" type="button" role="tab" aria-selected="false" data-mtab-btn="coffre">Coffre</button>
+      </div>
       <a class="btn-beta-nav" data-beta-cta href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20rejoindre%20la%20b%C3%AAta%20priv%C3%A9e%20ANCHOR.%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20iOS%20%2F%20Android">Rejoindre la bêta</a>
     </nav>
 
-    <header class="hero">
+    <header class="hero is-mtab-active" data-mtab="accueil">
       <div>
         <div class="hero-brand-row">
           <!-- AnchorWordmark Génération 4 Hero (30px, gap 9.6px, #9D4EDD uniforme + point #FFFFFF + chevron #D4AF37) -->
@@ -1898,7 +1971,7 @@
       </div>
     </header>
 
-    <section id="calibrage" class="reveal">
+    <section id="calibrage" class="reveal" data-mtab="calibrage">
       <div class="section-head">
         <div>
           <span class="section-kicker">Calibrage Initial · 2 Minutes</span>
@@ -2032,13 +2105,13 @@
       </div>
     </section>
 
-    <section id="mantra" class="mantra-band reveal" aria-label="Manifeste Anchor">
+    <section id="mantra" class="mantra-band reveal is-mtab-active" data-mtab="accueil" aria-label="Manifeste Anchor">
       <div class="halo-aura halo-aura--mantra" aria-hidden="true"></div>
       <blockquote>«&nbsp;Tout le monde a le droit de se sentir libre de ses mouvements.&nbsp;»</blockquote>
       <p>Permettez à votre cerveau de se reconnecter à chacun de vos mouvements.</p>
     </section>
 
-    <section id="seance-live" class="reveal">
+    <section id="seance-live" class="reveal" data-mtab="seance">
       <div class="section-head" style="margin-top:0;">
         <div>
           <span class="section-kicker">Au Cœur de Votre Pratique · Touchez pour tester</span>
@@ -2193,7 +2266,7 @@
       </div>
     </section>
 
-    <section id="efficacite" class="reveal">
+    <section id="efficacite" class="reveal" data-mtab="seance">
       <div class="section-head">
         <div>
           <span class="section-kicker">Efficacité, Sécurité &amp; Simplicité</span>
@@ -2252,7 +2325,7 @@
       </div>
     </section>
 
-    <section id="proprioception" class="reveal">
+    <section id="proprioception" class="reveal" data-mtab="methode">
       <div class="section-head">
         <div>
           <span class="section-kicker">Les 3 Dimensions de l'Espace</span>
@@ -2327,7 +2400,7 @@
       </div>
     </section>
 
-    <section id="mobilite-live" class="reveal">
+    <section id="mobilite-live" class="reveal" data-mtab="methode">
       <div class="section-head">
         <div>
           <span class="section-kicker">Jours Off &amp; Au Besoin · 5 à 15 min</span>
@@ -2423,7 +2496,7 @@
       </div>
     </section>
 
-    <section id="progression-proprio" class="reveal">
+    <section id="progression-proprio" class="reveal" data-mtab="methode">
       <div class="section-head">
         <div>
           <span class="section-kicker">Échelle de Proprioception · Du guidé au libre</span>
@@ -2508,7 +2581,7 @@
     </section>
 
     <!-- SECTION DÉDIÉE COFFRE SOUVERAIN AES-256 -->
-    <section id="coffre" class="reveal">
+    <section id="coffre" class="reveal" data-mtab="coffre">
       <div class="section-head">
         <div>
           <span class="section-kicker">Confidentialité Par Construction</span>
@@ -2540,7 +2613,7 @@
       </div>
     </section>
 
-    <section id="conformite" class="reveal">
+    <section id="conformite" class="reveal" data-mtab="coffre">
       <div class="beta-reminder spot-card">
         <div>
           <strong>Télécharger l'application mobile Anchor (iOS &amp; Android)</strong>
@@ -2572,7 +2645,12 @@
       </div>
     </section>
 
-    <footer class="footer">
+    <div class="mobile-next-bar" id="mobileNextBar">
+      <button class="mobile-next-btn" id="mobilePrevBtn" type="button" hidden>&lsaquo; Précédent</button>
+      <button class="mobile-next-btn mobile-next-btn--primary" id="mobileNextBtn" type="button">Calibrage &rsaquo;</button>
+    </div>
+
+    <footer class="footer" data-mtab="coffre">
       <span>ANCHOR · Proprioception, Force &amp; Mobilité 3D</span>
       <span>Outil d'assistance sportive et de prévention motrice. Ne remplace pas un avis médical ou kinésithérapeutique.</span>
     </footer>
@@ -3418,6 +3496,115 @@
         document.body.removeChild(ta);
         if (onDone) onDone();
       }
+
+      var mobileMq = window.matchMedia('(max-width: 768px)');
+      var mobileTabOrder = ['accueil', 'calibrage', 'seance', 'methode', 'coffre'];
+      var mobileTabLabels = {
+        accueil: 'Accueil',
+        calibrage: 'Calibrage',
+        seance: 'Séance',
+        methode: 'Méthode',
+        coffre: 'Coffre'
+      };
+      var currentMobileTab = 'accueil';
+      var mobileTabBtns = Array.prototype.slice.call(document.querySelectorAll('[data-mtab-btn]'));
+      var mobileTabSections = Array.prototype.slice.call(document.querySelectorAll('[data-mtab]'));
+      var mobilePrevBtn = document.getElementById('mobilePrevBtn');
+      var mobileNextBtn = document.getElementById('mobileNextBtn');
+
+      function setMobileTab(id, shouldScroll) {
+        if (mobileTabOrder.indexOf(id) === -1) return;
+        currentMobileTab = id;
+        mobileTabBtns.forEach(function (b) {
+          b.setAttribute('aria-selected', b.getAttribute('data-mtab-btn') === id ? 'true' : 'false');
+        });
+        mobileTabSections.forEach(function (el) {
+          var match = el.getAttribute('data-mtab') === id;
+          el.classList.toggle('is-mtab-active', match);
+          if (match) el.classList.add('is-visible');
+        });
+        if (id === 'seance') {
+          var dcMobile = document.getElementById('densityCard');
+          if (dcMobile) dcMobile.classList.add('is-contracted');
+        }
+        var idx = mobileTabOrder.indexOf(id);
+        if (mobilePrevBtn) {
+          if (idx > 0) {
+            mobilePrevBtn.hidden = false;
+            mobilePrevBtn.textContent = '\u2039 ' + mobileTabLabels[mobileTabOrder[idx - 1]];
+          } else {
+            mobilePrevBtn.hidden = true;
+          }
+        }
+        if (mobileNextBtn) {
+          if (idx < mobileTabOrder.length - 1) {
+            mobileNextBtn.hidden = false;
+            mobileNextBtn.textContent = mobileTabLabels[mobileTabOrder[idx + 1]] + ' \u203A';
+          } else {
+            mobileNextBtn.hidden = true;
+          }
+        }
+        if (shouldScroll) {
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+      }
+
+      function syncMobileMode() {
+        document.body.classList.toggle('mobile-tabs-ready', mobileMq.matches);
+        if (mobileMq.matches) {
+          setMobileTab(currentMobileTab, false);
+        }
+      }
+
+      mobileTabBtns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          setMobileTab(btn.getAttribute('data-mtab-btn'), true);
+        });
+        btn.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          var next = e.key === 'ArrowRight' ? (idx + 1) % mobileTabBtns.length : (idx - 1 + mobileTabBtns.length) % mobileTabBtns.length;
+          mobileTabBtns[next].focus();
+          setMobileTab(mobileTabBtns[next].getAttribute('data-mtab-btn'), true);
+        });
+      });
+
+      if (mobilePrevBtn) {
+        mobilePrevBtn.addEventListener('click', function () {
+          var idx = mobileTabOrder.indexOf(currentMobileTab);
+          if (idx > 0) setMobileTab(mobileTabOrder[idx - 1], true);
+        });
+      }
+      if (mobileNextBtn) {
+        mobileNextBtn.addEventListener('click', function () {
+          var idx = mobileTabOrder.indexOf(currentMobileTab);
+          if (idx < mobileTabOrder.length - 1) setMobileTab(mobileTabOrder[idx + 1], true);
+        });
+      }
+
+      var heroTestBtn = document.querySelector('a.btn-ghost[href="#calibrage"]');
+      if (heroTestBtn) {
+        heroTestBtn.addEventListener('click', function (e) {
+          if (!mobileMq.matches) return;
+          e.preventDefault();
+          setMobileTab('calibrage', true);
+        });
+      }
+      var brandLink = document.querySelector('.brand-lockup');
+      if (brandLink) {
+        brandLink.addEventListener('click', function (e) {
+          if (!mobileMq.matches) return;
+          e.preventDefault();
+          setMobileTab('accueil', true);
+        });
+      }
+
+      if (typeof mobileMq.addEventListener === 'function') {
+        mobileMq.addEventListener('change', syncMobileMode);
+      } else if (typeof mobileMq.addListener === 'function') {
+        mobileMq.addListener(syncMobileMode);
+      }
+      syncMobileMode();
     })();
   </script>
 </body>
