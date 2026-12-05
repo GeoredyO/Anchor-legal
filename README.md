@@ -24,7 +24,7 @@
 
 À volume de travail égal, une séance **Anchor** est **jusqu'à 2× plus condensée** — et vous choisissez librement votre durée (**30, 45, 60 ou 75 min**), 2 à 3 fois par semaine.
 
-- **Chaque minute compte :** pendant qu'un muscle récupère, le muscle opposé travaille — moins d'attente, même efficacité.
+- **Full Body — le corps comme une seule chaîne :** chaque muscle récupère tranquillement pendant qu'une autre zone travaille — des séances condensées, cohérentes et respectueuses de votre souffle.
 - **Zéro charge mentale :** vous ouvrez l'app, tout est déjà réglé selon votre durée choisie, votre matériel (maison ou salle) et votre forme du jour.
 - **Simple dès le 1ᵉʳ jour :** guidage vocal par-dessus votre musique, animation claire avant chaque série et ressenti en un tap, sans jargon.
 - **Adapté à vos fragilités :** genou, épaule ou bas du dos sensible ? Les mouvements à risque sont écartés automatiquement, et vous pouvez remplacer un exercice en un tap pendant la séance.
@@ -52,9 +52,22 @@ Là où les exercices classiques restent figés sur un seul axe, **Anchor** entr
 
 ---
 
-## Trois écrans signatures de l'application
+## Calibré sur votre intention et votre niveau
 
-> Retrouvez la version interactive (cliquable en direct) sur [**https://georedyo.github.io/Anchor-legal/#ecrans**](https://georedyo.github.io/Anchor-legal/#ecrans).
+Avant même votre première séance, Anchor s'ajuste à ce que vous recherchez et à votre point de départ :
+
+<p align="center">
+  <img src="./anchor_calibration_preview.svg" alt="Écrans Intention et Niveau : calibrage sur mesure dès l'accueil" width="100%" />
+</p>
+
+- **Selon votre intention :** *Affiner sa Silhouette* · *Préserver le Dos & la Posture* · *Santé Articulaire & Longévité* · *Hypertrophie Proprioceptive*.
+- **Selon votre niveau :** *Initiation & Reprise* (guidage renforcé, zéro jargon) · *Pratiquant Régulier* (enchaînements rythmés) · *Maîtrise Technique & Force* (répertoire complet des 91 exercices).
+
+---
+
+## Au cœur de votre pratique (3 écrans signatures)
+
+> Retrouvez la version interactive complète (cliquable en direct) sur [**https://georedyo.github.io/Anchor-legal/#ecrans**](https://georedyo.github.io/Anchor-legal/#ecrans).
 
 <p align="center">
   <img src="./anchor_screens_preview.svg?v=2" alt="Constellation des 7 pôles moteurs, Lecteur biomécanique 2.5D et Flow Mobilité Active" width="100%" />

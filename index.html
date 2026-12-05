@@ -310,12 +310,71 @@
       box-shadow: 0 0 14px rgba(157, 78, 221, 0.55);
     }
 
-    /* ================= 3 INTERACTIVE PHONES ================= */
+    /* ================= INTERACTIVE PHONES (2 + 3) ================= */
     .phones-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
       align-items: stretch;
+    }
+    .phones-grid--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 780px;
+      margin: 0 auto 30px;
+    }
+    .act-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin: 8px 0 14px;
+    }
+    .choice-list {
+      display: grid;
+      gap: 8px;
+    }
+    .choice-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid rgba(157, 78, 221, 0.34);
+      border-radius: 13px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .choice-btn:hover { border-color: var(--gold); }
+    .choice-btn.active {
+      background: rgba(157, 78, 221, 0.22);
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 14px rgba(157, 78, 221, 0.24);
+    }
+    .choice-btn--emerald.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--emerald);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.2);
+    }
+    .choice-btn small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .choice-btn strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+    .choice-btn span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
     .phone-frame {
       background: #0c0914;
@@ -643,7 +702,7 @@
 
     @media (max-width: 960px) {
       .hero, .vault-banner { grid-template-columns: 1fr; }
-      .defs-grid, .phones-grid, .legal-grid { grid-template-columns: 1fr; }
+      .defs-grid, .phones-grid, .phones-grid--two, .legal-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -691,7 +750,7 @@
         <p class="hero-lead">Tout le monde a le droit de se sentir libre de ses mouvements. Permettez à votre cerveau de se reconnecter à chacun de vos gestes.</p>
         <p class="hero-sub">Là où les exercices classiques restent figés sur un seul axe, Anchor explore les trois dimensions de votre corps pour construire force, mobilité et maîtrise dans l'espace.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#ecrans">Tester les 3 écrans</a>
+          <a class="btn btn-primary" href="#ecrans">Tester les écrans</a>
           <a class="btn btn-ghost" href="#coffre">Sécurité &amp; Données locales</a>
         </div>
       </div>
@@ -744,7 +803,7 @@
         </div>
         <div class="density-row">
           <div class="density-label">
-            <span style="color:#fde68a;">FORMAT ANCHOR (pendant qu'un muscle récupère, le muscle opposé travaille)</span>
+            <span style="color:#fde68a;">FORMAT ANCHOR (Full Body : tout le corps comme une seule chaîne, chaque zone respire à son tour)</span>
             <span style="color:#6ee7b7;">Durée libre 30 à 75 min · jusqu'à 2× plus condensé</span>
           </div>
           <div class="density-track"><div class="density-fill-anchor"></div></div>
@@ -753,9 +812,9 @@
 
       <div class="defs-grid" style="margin-bottom:16px;">
         <article class="def-card">
-          <span class="def-tag" style="color:var(--gold);">01 · Jusqu'à 2× plus condensé</span>
-          <h3>Votre temps est précieux</h3>
-          <p>À volume de travail égal, vous passez deux fois moins de temps à attendre. Que vous ayez 30, 45, 60 ou 75&nbsp;min, chaque minute est utile.</p>
+          <span class="def-tag" style="color:var(--gold);">01 · Full Body · Une seule chaîne</span>
+          <h3>Tout le corps, sans vous épuiser</h3>
+          <p>Anchor entraîne votre corps comme une seule chaîne cohérente (Full Body)&nbsp;: chaque muscle récupère tranquillement pendant qu'une autre zone travaille. Des séances condensées, respectueuses de votre souffle, sur la durée de votre choix (30 à 75&nbsp;min).</p>
         </article>
         <article class="def-card">
           <span class="def-tag" style="color:var(--accent-soft);">02 · Zéro charge mentale</span>
@@ -840,12 +899,95 @@
     <section id="ecrans">
       <div class="section-head">
         <div>
-          <span class="section-kicker">Écrans Signatures · Touchez pour tester</span>
-          <h2>Motricité 7 pôles, Lecteur 2.5D &amp; Flow Mobilité</h2>
+          <span class="section-kicker">Aperçu Vivant · Touchez pour tester</span>
+          <h2>Calibré sur vous, puis guidé en séance</h2>
         </div>
-        <p class="section-note">Explorez les pôles moteurs, testez le ressenti 1-tap et changez de zone de mobilité.</p>
+        <p class="section-note">Choisissez une intention, un niveau, explorez les 7 pôles et testez le lecteur 2.5D.</p>
       </div>
 
+      <div class="act-label">Acte 1 · Selon votre intention &amp; votre niveau</div>
+      <div class="phones-grid phones-grid--two">
+        <!-- TÉLÉPHONE A : INTENTION -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="screen-kicker">Calibrage · Votre Objectif</div>
+            <div class="screen-title">Votre Intention</div>
+
+            <div class="ui-card" style="padding:10px 12px;text-align:center;">
+              <div id="goalBadge" style="font-size:0.68rem;font-weight:700;color:#c77dff;letter-spacing:0.08em;margin-bottom:4px;">MUSCLE DENSE · MAÎTRISE DU GESTE</div>
+              <svg viewBox="0 0 240 42" width="100%" height="36" aria-hidden="true">
+                <path id="goalWavePath" fill="none" stroke="#c77dff" stroke-width="2.4" stroke-linecap="round">
+                  <animate attributeName="d"
+                    values="M8 22 Q44 6 80 22 T152 22 T232 22; M8 22 Q44 38 80 22 T152 22 T232 22; M8 22 Q44 6 80 22 T152 22 T232 22"
+                    dur="3s" repeatCount="indefinite"/>
+                </path>
+              </svg>
+            </div>
+
+            <div class="choice-list">
+              <button class="choice-btn" type="button" data-goal="silhouette">
+                <small style="color:#6ee7b7;">AFFÛTAGE · DÉPENSE ACTIVE</small>
+                <strong>Affiner sa Silhouette</strong>
+                <span>Rythme soutenu pour tonifier tout le corps.</span>
+              </button>
+              <button class="choice-btn" type="button" data-goal="spine">
+                <small style="color:#93c5fd;">DÉCOMPRESSION · DOS PROTÉGÉ</small>
+                <strong>Préserver le Dos &amp; la Posture</strong>
+                <span>Renforce la sangle profonde en protégeant le dos.</span>
+              </button>
+              <button class="choice-btn" type="button" data-goal="joints">
+                <small>ZÉRO FROTTEMENT · MOBILITÉ</small>
+                <strong>Santé Articulaire &amp; Longévité</strong>
+                <span>Mouvements fluides pour bouger sans raideur.</span>
+              </button>
+              <button class="choice-btn active" type="button" data-goal="hypertrophy">
+                <small style="color:#c77dff;">MUSCLE DENSE · TENSION CONTRÔLÉE</small>
+                <strong>Hypertrophie Proprioceptive</strong>
+                <span>Construire du muscle solide grâce à un geste précis.</span>
+              </button>
+            </div>
+
+            <div class="pole-detail" style="margin-top:2px;">
+              <div class="pole-role" id="goalEffect">Anchor adapte le tempo, l'intensité et le choix d'exercices à ce cap précis.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TÉLÉPHONE B : NIVEAU -->
+        <div class="phone-frame featured">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="screen-kicker">Calibrage · Votre Expérience</div>
+            <div class="screen-title">Votre Niveau</div>
+
+            <div class="choice-list">
+              <button class="choice-btn choice-btn--emerald active" type="button" data-level="beginner">
+                <small style="color:#6ee7b7;">GUIDAGE RENFORCÉ · BASES SÛRES</small>
+                <strong>Initiation &amp; Reprise</strong>
+                <span>Débutant ou reprise après une pause : consignes très simples et zéro jargon.</span>
+              </button>
+              <button class="choice-btn choice-btn--emerald" type="button" data-level="intermediate">
+                <small style="color:#c77dff;">ENCHAÎNEMENTS RYTHMÉS · PROGRESSION</small>
+                <strong>Pratiquant Régulier</strong>
+                <span>Séances fluides avec montée en charge progressive et variété équilibrée.</span>
+              </button>
+              <button class="choice-btn choice-btn--emerald" type="button" data-level="advanced">
+                <small>RÉPERTOIRE COMPLET · HAUTE INTENSITÉ</small>
+                <strong>Maîtrise Technique &amp; Force</strong>
+                <span>Habitué aux charges lourdes : déverrouille toutes les variantes avancées.</span>
+              </button>
+            </div>
+
+            <div class="mob-note" style="margin-top:auto;">
+              <strong id="levelEffectTitle">Initiation &amp; Reprise activé</strong>
+              <span id="levelEffectDesc">Les gestes techniques risqués sont écartés, les repères vocaux sont simplifiés et le ressenti reste 100 % intuitif.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="act-label">Acte 2 · Au cœur de votre pratique</div>
       <div class="phones-grid">
         <!-- ÉCRAN 1 : CONSTELLATION & MOTRICITÉ -->
         <div class="phone-frame">
@@ -1266,6 +1408,75 @@
         phaseEl.textContent = phases[step][0];
         clockEl.textContent = phases[step][1];
       }, 1000);
+
+      var goals = {
+        silhouette: {
+          badge: 'AFFÛTAGE · DÉPENSE ACTIVE · RYTHME SOUTENU',
+          color: '#10b981',
+          effect: 'Séances dynamiques et fluides pour affiner la silhouette tout en gardant des gestes propres.'
+        },
+        spine: {
+          badge: 'DÉCOMPRESSION · DOS PROTÉGÉ · POSTURE CALME',
+          color: '#60a5fa',
+          effect: 'Priorité aux appuis stables, au gainage profond et au relâchement des tensions du quotidien.'
+        },
+        joints: {
+          badge: 'ZÉRO FROTTEMENT · MOBILITÉ & LONGÉVITÉ',
+          color: '#d4af37',
+          effect: 'Travail doux et contrôlé sur toute l\'amplitude pour garder des articulations libres durablement.'
+        },
+        hypertrophy: {
+          badge: 'MUSCLE DENSE · CONTRÔLE SOUS TENSION',
+          color: '#c77dff',
+          effect: 'Tempo maîtrisé et progression de charge ciblée pour bâtir du muscle solide sans précipitation.'
+        }
+      };
+
+      var goalBadge = document.getElementById('goalBadge');
+      var goalWavePath = document.getElementById('goalWavePath');
+      var goalEffect = document.getElementById('goalEffect');
+      document.querySelectorAll('[data-goal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-goal');
+          var g = goals[key];
+          if (!g) return;
+          document.querySelectorAll('[data-goal]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          goalBadge.textContent = g.badge;
+          goalBadge.style.color = g.color;
+          goalWavePath.setAttribute('stroke', g.color);
+          goalEffect.textContent = g.effect;
+        });
+      });
+
+      var levels = {
+        beginner: {
+          title: 'Initiation & Reprise activé',
+          desc: 'Les gestes techniques risqués sont écartés, les repères vocaux sont simplifiés et le ressenti reste 100 % intuitif.'
+        },
+        intermediate: {
+          title: 'Pratiquant Régulier activé',
+          desc: 'Séances Full Body rythmées, suivi de charge par paliers et repères d\'intensité complets.'
+        },
+        advanced: {
+          title: 'Maîtrise Technique & Force activé',
+          desc: 'Tout le répertoire des 91 exercices est accessible, avec progression adaptée aux charges élevées.'
+        }
+      };
+
+      var levelTitle = document.getElementById('levelEffectTitle');
+      var levelDesc = document.getElementById('levelEffectDesc');
+      document.querySelectorAll('[data-level]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-level');
+          var lv = levels[key];
+          if (!lv) return;
+          document.querySelectorAll('[data-level]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          levelTitle.textContent = lv.title;
+          levelDesc.textContent = lv.desc;
+        });
+      });
     })();
   </script>
 </body>

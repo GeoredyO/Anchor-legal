@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 515" width="100%" role="img" aria-label="Calibrage Anchor : Votre Intention et Votre Niveau">
+  <defs>
+    <linearGradient id="bgCal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090611"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9D4EDD"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="980" height="515" rx="22" fill="#000000"/>
+  <rect x="1" y="1" width="978" height="513" rx="21" fill="none" stroke="#9D4EDD" stroke-opacity="0.24"/>
+
+  <!-- ================= TÉLÉPHONE A : VOTRE INTENTION ================= -->
+  <g transform="translate(150, 22)">
+    <rect x="0" y="0" width="305" height="472" rx="34" fill="#0C0914" stroke="#9D4EDD" stroke-opacity="0.52" stroke-width="2"/>
+    <rect x="10" y="10" width="285" height="452" rx="26" fill="url(#bgCal)"/>
+    <rect x="110" y="18" width="84" height="16" rx="8" fill="#151022"/>
+    <circle cx="177" cy="26" r="2.5" fill="#9D4EDD"/>
+
+    <text x="26" y="55" fill="#D4AF37" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4">CALIBRAGE · ÉTAPE INTENTION</text>
+    <text x="26" y="76" fill="#F3F1F8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Votre Intention</text>
+
+    <!-- Bandeau onde rythmique animée -->
+    <rect x="24" y="88" width="257" height="62" rx="14" fill="#0C0914" stroke="#9D4EDD" stroke-opacity="0.34"/>
+    <path fill="none" stroke="url(#waveGrad)" stroke-width="2.4" stroke-linecap="round">
+      <animate attributeName="d"
+        values="M38 122 Q74 102 110 122 T182 122 T254 122; M38 122 Q74 140 110 122 T182 122 T254 122; M38 122 Q74 102 110 122 T182 122 T254 122"
+        dur="3.2s" repeatCount="indefinite"/>
+    </path>
+    <text x="38" y="106" fill="#C77DFF" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">RYTHME &amp; EFFORT CALIBRÉS SELON VOTRE CAP</text>
+
+    <!-- 4 Intentions réelles -->
+    <g transform="translate(24, 162)">
+      <rect width="257" height="58" rx="13" fill="#0C0914" stroke="#10B981" stroke-opacity="0.4"/>
+      <text x="14" y="21" fill="#6EE7B7" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">AFFÛTAGE · DÉPENSE ACTIVE</text>
+      <text x="14" y="39" fill="#F3F1F8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Affiner sa Silhouette</text>
+
+      <rect y="66" width="257" height="58" rx="13" fill="#0C0914" stroke="#60A5FA" stroke-opacity="0.45"/>
+      <text x="14" y="87" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">DÉCOMPRESSION · DOS PROTÉGÉ</text>
+      <text x="14" y="105" fill="#F3F1F8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Préserver le Dos &amp; la Posture</text>
+
+      <rect y="132" width="257" height="58" rx="13" fill="#0C0914" stroke="#D4AF37" stroke-opacity="0.48"/>
+      <text x="14" y="153" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">ZÉRO FROTTEMENT · MOBILITÉ</text>
+      <text x="14" y="171" fill="#F3F1F8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Santé Articulaire &amp; Longévité</text>
+
+      <rect y="198" width="257" height="62" rx="13" fill="#9D4EDD" fill-opacity="0.22" stroke="#C77DFF" stroke-width="1.6"/>
+      <text x="14" y="219" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">MUSCLE DENSE · MAÎTRISE DU GESTE</text>
+      <text x="14" y="238" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Hypertrophie Proprioceptive ✓</text>
+    </g>
+
+    <text x="152" y="446" text-anchor="middle" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Chaque objectif ajuste mouvements, rythme et récupération</text>
+  </g>
+
+  <!-- ================= TÉLÉPHONE B : VOTRE NIVEAU ================= -->
+  <g transform="translate(525, 22)">
+    <rect x="0" y="0" width="305" height="472" rx="34" fill="#0C0914" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="10" y="10" width="285" height="452" rx="26" fill="url(#bgCal)"/>
+    <rect x="110" y="18" width="84" height="16" rx="8" fill="#151022"/>
+
+    <text x="26" y="55" fill="#D4AF37" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4">CALIBRAGE · ÉTAPE NIVEAU</text>
+    <text x="26" y="76" fill="#F3F1F8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Votre Niveau Réel</text>
+
+    <!-- 3 Niveaux réels -->
+    <g transform="translate(24, 94)">
+      <rect width="257" height="84" rx="15" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-width="1.5"/>
+      <text x="14" y="22" fill="#6EE7B7" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">GUIDAGE RENFORCÉ · BASES SÛRES</text>
+      <text x="14" y="43" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Initiation &amp; Reprise</text>
+      <text x="14" y="61" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="10">Débutant ou reprise en douceur : consignes</text>
+      <text x="14" y="74" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="10">simples et gestes sûrs dès le 1ᵉʳ jour.</text>
+
+      <rect y="94" width="257" height="84" rx="15" fill="#0C0914" stroke="#9D4EDD" stroke-opacity="0.52"/>
+      <text x="14" y="116" fill="#C77DFF" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">ENCHAÎNEMENTS RYTHMÉS · PROGRESSION</text>
+      <text x="14" y="137" fill="#F3F1F8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Pratiquant Régulier</text>
+      <text x="14" y="155" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="10">Séances fluides avec montée en charge</text>
+      <text x="14" y="168" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="10">progressive et variété maîtrisée.</text>
+
+      <rect y="188" width="257" height="84" rx="15" fill="#0C0914" stroke="#D4AF37" stroke-opacity="0.52"/>
+      <text x="14" y="210" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">RÉPERTOIRE COMPLET · HAUTE INTENSITÉ</text>
+      <text x="14" y="231" fill="#F3F1F8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Maîtrise Technique &amp; Force</text>
+      <text x="14" y="249" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="10">Habitué aux charges : débloque toutes</text>
+      <text x="14" y="262" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="10">les variantes techniques exigeantes.</text>
+    </g>
+
+    <!-- Bandeau réassurance évolution -->
+    <rect x="24" y="380" width="257" height="46" rx="12" fill="#0C0914" stroke="#10B981" stroke-opacity="0.4"/>
+    <text x="152" y="400" text-anchor="middle" fill="#6EE7B7" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">Le programme évolue avec vous</text>
+    <text x="152" y="416" text-anchor="middle" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Chacun avance à son vrai rythme, sans pression.</text>
+  </g>
+</svg>
