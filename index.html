@@ -1564,6 +1564,92 @@
       .pulse-dot, .plane-axis-kinetic, .halo-aura--venn, .halo-aura--rig, .halo-aura--mantra, .pillar-progress-bar { animation: none !important; }
       .btn, .choice-btn, .rpe-btn, .rig-stage, .reading-progress, .plane-group, .ladder-vline-fill, .ladder-meter-fill, .ladder-rung, .method3d-tab, .pillar-content, .pillar-tab, .pillar-arrow { transition: none !important; }
     }
+
+    /* ================= MODALE BÊTA EMAIL ================= */
+    .beta-modal {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: #0c0914;
+      color: var(--text);
+      border: 1px solid rgba(199, 125, 255, 0.38);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.92), 0 0 42px rgba(76, 29, 149, 0.24);
+    }
+    .beta-modal:not([open]) {
+      display: none;
+    }
+    .beta-modal::backdrop {
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+    }
+    .beta-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .beta-modal-head h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .beta-modal-close {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #140e22;
+      color: var(--muted);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .beta-modal-close:hover { border-color: var(--accent-soft); color: var(--text); }
+    .beta-modal-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .beta-modal-email {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--lavender);
+      background: #08060d;
+      border: 1px solid rgba(157, 78, 221, 0.24);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      margin-bottom: 16px;
+      user-select: all;
+    }
+    .beta-modal-actions {
+      display: grid;
+      gap: 10px;
+    }
+    .beta-modal-actions .btn {
+      width: 100%;
+      min-height: 48px;
+    }
+    .beta-copy-feedback {
+      min-height: 20px;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--jade);
+    }
   </style>
 </head>
 <body>
@@ -1590,7 +1676,7 @@
         <a href="#mobilite-live">Sas Mobilité</a>
         <a href="#coffre">Coffre</a>
       </div>
-      <a class="btn-beta-nav" href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR">Rejoindre la bêta</a>
+      <a class="btn-beta-nav" data-beta-cta href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20rejoindre%20la%20b%C3%AAta%20priv%C3%A9e%20ANCHOR.%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20iOS%20%2F%20Android">Rejoindre la bêta</a>
     </nav>
 
     <header class="hero">
@@ -1612,7 +1698,7 @@
         <p class="hero-lead">Guidé à la voix, adapté à votre corps et à vos zones sensibles — pour construire une force durable et fluide, à votre rythme, sans charge mentale.</p>
         <p class="hero-sub">Là où les exercices classiques restent figés sur un seul axe, Anchor explore les trois dimensions de votre corps pour construire force, mobilité et maîtrise dans l'espace.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR">Rejoindre la bêta</a>
+          <a class="btn btn-primary" data-beta-cta href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20rejoindre%20la%20b%C3%AAta%20priv%C3%A9e%20ANCHOR.%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20iOS%20%2F%20Android">Rejoindre la bêta</a>
           <a class="btn btn-ghost" href="#seance-live">Tester les écrans</a>
         </div>
         <p class="hero-platform-note">Application mobile à télécharger sur iOS &amp; Android (accès bêta sur invitation) · 100 % fonctionnelle hors-ligne.</p>
@@ -2255,7 +2341,7 @@
           <strong>Télécharger l'application mobile Anchor (iOS &amp; Android)</strong>
           <p>L'application est disponible en bêta privée sur invitation — testez-la sur vos séances et partagez vos retours.</p>
         </div>
-        <a class="btn btn-primary" href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR">Rejoindre la bêta</a>
+        <a class="btn btn-primary" data-beta-cta href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20rejoindre%20la%20b%C3%AAta%20priv%C3%A9e%20ANCHOR.%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20iOS%20%2F%20Android">Rejoindre la bêta</a>
       </div>
 
       <div class="section-head">
@@ -2969,7 +3055,88 @@
           });
         });
       }
+
+      var betaModal = document.getElementById('betaModal');
+      var betaClose = document.getElementById('betaModalClose');
+      var betaCopyBtn = document.getElementById('betaCopyBtn');
+      var betaCopyFeedback = document.getElementById('betaCopyFeedback');
+
+      function openBetaModal() {
+        if (!betaModal) return;
+        if (betaCopyFeedback) betaCopyFeedback.textContent = '';
+        if (typeof betaModal.showModal === 'function') {
+          if (!betaModal.open) betaModal.showModal();
+        } else {
+          betaModal.setAttribute('open', '');
+        }
+      }
+
+      function closeBetaModal() {
+        if (!betaModal) return;
+        if (typeof betaModal.close === 'function') {
+          if (betaModal.open) betaModal.close();
+        } else {
+          betaModal.removeAttribute('open');
+        }
+      }
+
+      document.querySelectorAll('[data-beta-cta]').forEach(function (cta) {
+        cta.addEventListener('click', function (e) {
+          e.preventDefault();
+          openBetaModal();
+        });
+      });
+
+      if (betaClose) betaClose.addEventListener('click', closeBetaModal);
+      if (betaModal) {
+        betaModal.addEventListener('click', function (e) {
+          if (e.target === betaModal) closeBetaModal();
+        });
+      }
+
+      if (betaCopyBtn) {
+        betaCopyBtn.addEventListener('click', function () {
+          var email = 'support.anchor@etik.com';
+          function showCopied() {
+            if (betaCopyFeedback) betaCopyFeedback.textContent = 'Adresse copiée !';
+          }
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(email).then(showCopied, function () {
+              fallbackCopy(email, showCopied);
+            });
+          } else {
+            fallbackCopy(email, showCopied);
+          }
+        });
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
+        if (onDone) onDone();
+      }
     })();
   </script>
+
+  <dialog class="beta-modal" id="betaModal" aria-labelledby="betaModalTitle">
+    <div class="beta-modal-head">
+      <h3 id="betaModalTitle">Rejoindre la bêta ANCHOR</h3>
+      <button class="beta-modal-close" id="betaModalClose" type="button" aria-label="Fermer">&times;</button>
+    </div>
+    <p class="beta-modal-desc">Envoyez votre demande à notre adresse support en précisant si vous êtes sur iOS ou Android :</p>
+    <code class="beta-modal-email">support.anchor@etik.com</code>
+    <div class="beta-modal-actions">
+      <a class="btn btn-primary" id="betaMailtoLink" href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20rejoindre%20la%20b%C3%AAta%20priv%C3%A9e%20ANCHOR.%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20iOS%20%2F%20Android">Ouvrir mon application mail</a>
+      <button class="btn btn-ghost" id="betaCopyBtn" type="button">Copier support.anchor@etik.com</button>
+    </div>
+    <div class="beta-copy-feedback" id="betaCopyFeedback" aria-live="polite"></div>
+  </dialog>
 </body>
 </html>
