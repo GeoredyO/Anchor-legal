@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anchor — Politique de Confidentialité</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0c0914;
+      --border: rgba(157, 78, 221, 0.25);
+      --accent: #9d4edd;
+      --gold: #d4af37;
+      --text: #f3f1f8;
+      --muted: #b2acc4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+    main { max-width: 760px; margin: 0 auto; }
+    .brand { color: var(--accent); font-weight: 700; letter-spacing: 0.26em; margin-bottom: 8px; }
+    h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    .meta { color: var(--gold); font-size: 0.85rem; margin-bottom: 28px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    h2 { font-size: 1.05rem; color: var(--accent); margin-bottom: 8px; }
+    p, li { color: var(--muted); font-size: 0.95rem; }
+    ul { padding-left: 20px; margin-top: 6px; }
+    a { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">ANCHOR</div>
+    <h1>Politique de Confidentialité</h1>
+    <p class="meta">Version Bêta 1.0 · Dernière mise à jour : 29 novembre 2026</p>
+
+    <section>
+      <h2>1. Principe Zero-Knowledge &amp; Stockage Local AES-256</h2>
+      <p>Anchor est conçu selon une architecture strictement locale (« Local-First »). Vos réglages d'entraînement, ressentis articulaires, bilans d'équilibre et historiques de séances sont chiffrés localement sur votre appareil via AES-256 à l'aide du trousseau matériel du système (Android KeyStore / Apple Keychain).</p>
+      <p>Aucune donnée biométrique, note vocale personnelle ou sensation de douleur n'est conservée dans notre base distante.</p>
+    </section>
+
+    <section>
+      <h2>2. Compte Optionnel &amp; Authentification</h2>
+      <p>La création de compte (e-mail ou fournisseur tiers) est strictement facultative et limitée à la gestion d'accès. Conformément au RGPD (Article 17) et aux exigences des plateformes mobiles, vous pouvez supprimer définitivement votre compte à tout moment depuis l'écran <em>Passeport &amp; Réglages</em> de l'application.</p>
+    </section>
+
+    <section>
+      <h2>3. Dictée Vocale &amp; Analyse Ponctuelle</h2>
+      <p>Lorsque vous déclenchez manuellement l'analyse d'une séance libre dictée, la transcription ponctuelle est envoyée à un traitement automatisé sans état et sans entraînement de modèle ni conservation après réponse.</p>
+    </section>
+
+    <section>
+      <h2>4. Stabilité &amp; Statistiques Techniques Anonymes</h2>
+      <ul>
+        <li>Les rapports d'anomalies techniques éventuels sont filtrés en amont afin d'exclure tout identifiant utilisateur, adresse IP, texte libre ou information corporelle.</li>
+        <li>Le partage de 5 compteurs techniques agrégés (démarrage ou fin de séance, fin d'accueil, repli vocal ou capteur) est désactivé par défaut et activable volontairement (opt-in) dans vos réglages.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Vos Droits &amp; Export Portable</h2>
+      <p>Vous disposez à tout moment d'un droit d'accès, de portabilité (export chiffré <code>.anchor</code> protégé par phrase secrète) et d'effacement complet sur votre appareil. Contact : <a href="mailto:support.anchor@etik.com">support.anchor@etik.com</a> · <a href="./index.html">Retour</a></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anchor — Informations Légales</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0c0914;
+      --border: rgba(157, 78, 221, 0.28);
+      --accent: #9d4edd;
+      --gold: #d4af37;
+      --text: #f3f1f8;
+      --muted: #a6a0b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      padding: 40px 20px;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .brand {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 14px;
+    }
+    p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .card strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .footer {
+      margin-top: 32px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">ANCHOR</div>
+    <h1>Centre d'information &amp; conformité</h1>
+    <p>Documentation réglementaire et engagements de confidentialité de l'application d'entraînement proprioceptif Anchor.</p>
+
+    <a class="card" href="./privacy.html">
+      <strong>CONFIDENTIALITÉ · RGPD</strong>
+      Politique de Confidentialité &amp; Architecture Locale Zero-Knowledge
+    </a>
+
+    <a class="card" href="./terms.html">
+      <strong>CADRE D'USAGE</strong>
+      Conditions Générales d'Utilisation (Bêta Privée)
+    </a>
+
+    <p class="footer">Contact support : support.anchor@etik.com</p>
+  </main>
+</body>
+</html>
