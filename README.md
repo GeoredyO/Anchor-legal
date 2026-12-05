@@ -29,6 +29,7 @@
 - **Simple dès le 1ᵉʳ jour :** guidage vocal par-dessus votre musique, animation claire avant chaque série et ressenti en un tap, sans jargon.
 - **Adapté à vos fragilités :** genou, épaule ou bas du dos sensible ? Les mouvements à risque sont écartés automatiquement, et vous pouvez remplacer un exercice en un tap pendant la séance.
 - **Progresser sans lassitude :** vos séances évoluent par cycles avec des suggestions de charge basées sur votre ressenti réel — assez de continuité pour progresser, assez de variété pour ne pas vous ennuyer.
+- **Un Sas Mobilité pour les jours off ou en cas de gêne :** une salle dédiée de 3 à 15 min à ouvrir les jours de repos ou dès qu'une zone paraît raide ; si vous avez une gêne particulière, les gestes passent automatiquement en **mode Doux** pour vous aider à vous débloquer sans forcer.
 
 ---
 
@@ -90,8 +91,8 @@ Anchor organise votre motricité autour de **7 pôles complémentaires** et adap
 ### 2. Lecteur biomécanique 2.5D & Tempo (`3·0·1·0`)
 Guidage vocal et rythmique en temps réel avec silhouette articulée calibrée sur vos segments, ajustement de charge par paliers (`2.0` / `2.5 kg`), ressenti de série en un tap (*Facile / Juste bien / Très intense / À l'échec*) et compatibilité audio avec votre musique.
 
-### 3. Flow Mobilité Active (`3–15 min` · `5` Zones)
-Halo respiratoire OLED (`4·2·6`), 8 mouvements dédiés (*World's Greatest Stretch, 90/90 Hip Switches, Shoulder CARs, Thread the Needle, Cat-Cow, Child's Pose, Deep Squat Pry, Knee-to-Wall*) sur **5 zones** (*Complet, Hanches, Épaules, Colonne, Chevilles*) en récupération active **sans fatigue ajoutée** sur votre cycle de force.
+### 3. Sas Mobilité Active (jours off & au besoin · 3–15 min)
+Un espace à part pour vos jours de repos, après une journée assis ou si une gêne particulière apparaît : halo respiratoire OLED (`4·2·6`), 8 mouvements guidés (*World's Greatest Stretch, 90/90 Hip Switches, Shoulder CARs, Thread the Needle, Cat-Cow, Child's Pose, Deep Squat Pry, Knee-to-Wall*) sur **5 zones** (*Complet, Hanches, Épaules, Colonne, Chevilles*), avec passage automatique en **mode Doux** si une fragilité est signalée — **sans fatigue ajoutée** sur votre cycle de force.
 
 ---
 
