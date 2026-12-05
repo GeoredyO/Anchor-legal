@@ -63,6 +63,7 @@ Avant même votre première séance, Anchor s'ajuste à ce que vous recherchez e
 
 - **Selon votre intention :** *Affiner sa Silhouette* · *Préserver le Dos & la Posture* · *Santé Articulaire & Longévité* · *Hypertrophie Proprioceptive*.
 - **Selon votre niveau :** *Initiation & Reprise* (guidage renforcé, zéro jargon) · *Pratiquant Régulier* (enchaînements rythmés) · *Maîtrise Technique & Force* (répertoire complet des 91 exercices).
+- **En option — Transfert sportif & Mouvements clés :** vous pratiquez un sport (ou vous vous en inspirez : course, raquette, escalade, natation, combat…) ou vous rêvez de débloquer un mouvement clé (première traction, squat sur une jambe, dips…) ? Choisissez jusqu'à 2 sports ou 2 mouvements clés : Anchor intègre automatiquement les étapes progressives dans vos séances.
 
 ---
 
