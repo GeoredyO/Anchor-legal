@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <title>ANCHOR — Application mobile de proprioception &amp; renforcement (iOS &amp; Android)</title>
   <style>
     @font-face {
@@ -14,6 +15,7 @@
     }
 
     :root {
+      color-scheme: dark;
       --bg: #000000;
       --surface: #0c0914;
       --surface-2: #140f21;
@@ -195,7 +197,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
     .pulse-dot {
       width: 7px;
@@ -208,18 +210,18 @@
     .hero h1 {
       font-size: clamp(1.8rem, 3.3vw, 2.55rem);
       line-height: 1.16;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
     .hero h1 span { color: var(--accent-soft); }
     .hero-lead {
       color: var(--text);
       font-size: 1.02rem;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
     }
     .hero-sub {
       color: var(--muted);
       font-size: 0.93rem;
-      margin-bottom: 22px;
+      margin-bottom: 26px;
     }
     .hero-actions {
       display: flex;
@@ -227,7 +229,7 @@
       flex-wrap: wrap;
     }
     .hero-platform-note {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.78rem;
       color: var(--muted);
       letter-spacing: 0.01em;
@@ -265,6 +267,27 @@
       border-radius: 22px;
       padding: 18px 14px 16px;
       text-align: center;
+    }
+    .venn-svg-box {
+      position: relative;
+      width: 100%;
+    }
+    .venn-center-pill {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #120826;
+      border: 1.4px solid #c77dff;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
     }
     .venn-caption {
       margin-top: 6px;
@@ -1687,7 +1710,7 @@
       .nav-links a,
       .btn,
       .btn-beta-nav { min-height: 48px; }
-      .hero { padding: 26px 18px; gap: 26px; }
+      .hero { padding: 30px 20px; gap: 32px; }
       .section-head { margin: clamp(56px, 8vh, 76px) 0 22px; }
       .hero, .vault-banner, .mobility-split { grid-template-columns: minmax(0, 1fr); gap: 26px; }
       .defs-grid, .method3d-shell, .flow-strip, .science-grid, .phones-grid, .phones-grid--two, .legal-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
@@ -1943,29 +1966,29 @@
       <div class="halo-wrap">
         <div class="halo-aura halo-aura--venn" aria-hidden="true"></div>
         <div class="venn-panel spot-card">
-          <svg viewBox="0 0 340 250" width="100%" role="img" aria-label="Diagramme de Venn : Ressenti, Contrôle et Liberté convergent vers la Proprioception">
-            <circle cx="170" cy="84" r="65" fill="#9D4EDD" fill-opacity="0.14" stroke="#C77DFF" stroke-opacity="0.72" stroke-width="1.6">
-              <animate attributeName="fill-opacity" values="0.10;0.20;0.10" dur="4.2s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="114" cy="160" r="65" fill="#3B82F6" fill-opacity="0.11" stroke="#60A5FA" stroke-opacity="0.68" stroke-width="1.6">
-              <animate attributeName="fill-opacity" values="0.08;0.17;0.08" dur="4.2s" begin="0.9s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="226" cy="160" r="65" fill="#D4AF37" fill-opacity="0.10" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="1.6">
-              <animate attributeName="fill-opacity" values="0.07;0.16;0.07" dur="4.2s" begin="1.8s" repeatCount="indefinite"/>
-            </circle>
+          <div class="venn-svg-box">
+            <svg viewBox="0 0 340 250" width="100%" role="img" aria-label="Diagramme de Venn : Ressenti, Contrôle et Liberté convergent vers la Proprioception">
+              <circle cx="170" cy="84" r="65" fill="#9D4EDD" fill-opacity="0.14" stroke="#C77DFF" stroke-opacity="0.72" stroke-width="1.6">
+                <animate attributeName="fill-opacity" values="0.10;0.20;0.10" dur="4.2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="114" cy="160" r="65" fill="#3B82F6" fill-opacity="0.11" stroke="#60A5FA" stroke-opacity="0.68" stroke-width="1.6">
+                <animate attributeName="fill-opacity" values="0.08;0.17;0.08" dur="4.2s" begin="0.9s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="226" cy="160" r="65" fill="#D4AF37" fill-opacity="0.10" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="1.6">
+                <animate attributeName="fill-opacity" values="0.07;0.16;0.07" dur="4.2s" begin="1.8s" repeatCount="indefinite"/>
+              </circle>
 
-            <text x="170" y="47" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.1">RESSENTI</text>
-            <text x="170" y="61" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9">Écouter ses muscles</text>
+              <text x="170" y="47" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.1">RESSENTI</text>
+              <text x="170" y="61" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9">Écouter ses muscles</text>
 
-            <text x="106" y="177" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="0.9">CONTRÔLE</text>
-            <text x="106" y="191" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="7.8">Geste précis &amp; sûr</text>
+              <text x="106" y="177" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="0.9">CONTRÔLE</text>
+              <text x="106" y="191" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="7.8">Geste précis &amp; sûr</text>
 
-            <text x="234" y="177" text-anchor="middle" fill="#EBD28C" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="0.9">LIBERTÉ</text>
-            <text x="234" y="191" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="7.8">Force &amp; mobilité fluide</text>
-
-            <rect x="98" y="116" width="144" height="28" rx="14" fill="#120826" stroke="#C77DFF" stroke-width="1.4"/>
-            <text x="170" y="134" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.4">PROPRIOCEPTION</text>
-          </svg>
+              <text x="234" y="177" text-anchor="middle" fill="#EBD28C" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="0.9">LIBERTÉ</text>
+              <text x="234" y="191" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="7.8">Force &amp; mobilité fluide</text>
+            </svg>
+            <div class="venn-center-pill" aria-hidden="true">PROPRIOCEPTION</div>
+          </div>
           <div class="venn-caption">La convergence qui guide chaque séance Anchor</div>
         </div>
       </div>
