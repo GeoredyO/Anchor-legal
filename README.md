@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./anchor_banner.svg?v=3" alt="ANCHOR — Proprioception, Force &amp; Mobilité 3D" width="100%" />
+  <img src="./anchor_banner.svg?v=5" alt="ANCHOR — Proprioception, Force &amp; Mobilité 3D" width="100%" />
 </p>
 
 <p align="center">
@@ -75,7 +75,7 @@ Chaque exercice est noté de **1** *(geste guidé et stable)* à **5** *(mouveme
 Avant même votre première séance, Anchor s'ajuste à ce que vous recherchez et à votre point de départ :
 
 <p align="center">
-  <img src="./anchor_calibration_preview.svg" alt="Écrans Intention et Niveau : calibrage sur mesure dès l'accueil" width="100%" />
+  <img src="./anchor_calibration_preview.svg?v=4" alt="Écrans Intention et Niveau : calibrage sur mesure dès l'accueil" width="100%" />
 </p>
 
 - **Selon votre intention :** *Affiner sa Silhouette* · *Préserver le Dos & la Posture* · *Santé Articulaire & Longévité* · *Hypertrophie Proprioceptive*.
@@ -89,7 +89,7 @@ Avant même votre première séance, Anchor s'ajuste à ce que vous recherchez e
 > Retrouvez la version interactive complète (cliquable en direct) sur [**https://georedyo.github.io/Anchor-legal/#ecrans**](https://georedyo.github.io/Anchor-legal/#ecrans).
 
 <p align="center">
-  <img src="./anchor_screens_preview.svg?v=4" alt="Constellation des 7 pôles moteurs, Lecteur biomécanique 2.5D et Flow Mobilité Active" width="100%" />
+  <img src="./anchor_screens_preview.svg?v=6" alt="Constellation des 7 pôles moteurs, Lecteur biomécanique 2.5D et Flow Mobilité Active" width="100%" />
 </p>
 
 ### 1. Constellation & Motricité (7 Pôles · Catalogue évolutif)

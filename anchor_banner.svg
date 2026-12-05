@@ -13,10 +13,10 @@
   <!-- Bloc Gauche : AnchorWordmark Génération 4 (« L'Apex Synaptique », Flat Design #9D4EDD uniforme) -->
   <g transform="translate(48, 42)">
     <rect x="0" y="0" width="240" height="24" rx="12" fill="#0C0914" stroke="#9D4EDD" stroke-opacity="0.45"/>
-    <circle cx="15" cy="12" r="3.5" fill="#10B981">
+    <circle cx="15" cy="12" r="3.5" fill="#60A5FA">
       <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/>
     </circle>
-    <text x="27" y="16" fill="#D4AF37" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4">ENTRAÎNEMENT GUIDÉ &amp; SUR MESURE</text>
+    <text x="27" y="16" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4">ENTRAÎNEMENT GUIDÉ &amp; SUR MESURE</text>
 
     <!-- Vrai AnchorWordmark G4 (échelle exacte 2x Hero : fs=50, svg=42x44, gap=16, #9D4EDD uniforme) -->
     <g transform="translate(0, 46)">
@@ -30,14 +30,14 @@
     <text x="2" y="147" fill="#A6A0B8" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">Tout le monde a le droit de se sentir libre de ses mouvements.</text>
 
     <g transform="translate(0, 166)">
-      <rect width="144" height="26" rx="13" fill="#0C0914" stroke="#9D4EDD" stroke-opacity="0.5"/>
+      <rect width="144" height="26" rx="13" fill="#0C0914" stroke="#9D4EDD" stroke-opacity="0.45"/>
       <text x="72" y="17" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">7 Pôles · Évolutif</text>
 
-      <rect x="154" width="142" height="26" rx="13" fill="#0C0914" stroke="#D4AF37" stroke-opacity="0.5"/>
-      <text x="225" y="17" text-anchor="middle" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Flows Mobilité 3–15 min</text>
+      <rect x="154" width="142" height="26" rx="13" fill="#0C0914" stroke="#C77DFF" stroke-opacity="0.45"/>
+      <text x="225" y="17" text-anchor="middle" fill="#C77DFF" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Flows Mobilité 3–15 min</text>
 
-      <rect x="306" width="136" height="26" rx="13" fill="#0C0914" stroke="#10B981" stroke-opacity="0.5"/>
-      <text x="374" y="17" text-anchor="middle" fill="#6EE7B7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Coffre AES-256 Local</text>
+      <rect x="306" width="136" height="26" rx="13" fill="#0C0914" stroke="#D4AF37" stroke-opacity="0.42"/>
+      <text x="374" y="17" text-anchor="middle" fill="#EBD28C" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Coffre AES-256 Local</text>
     </g>
   </g>
 
@@ -45,25 +45,25 @@
   <g transform="translate(650, 14)">
     <rect x="0" y="0" width="276" height="227" rx="18" fill="#0C0914" fill-opacity="0.9" stroke="#9D4EDD" stroke-opacity="0.28"/>
     <!-- Cercle Haut : RESSENTI -->
-    <circle cx="138" cy="76" r="56" fill="#C77DFF" fill-opacity="0.11" stroke="#E0AAFF" stroke-opacity="0.72" stroke-width="1.5">
-      <animate attributeName="fill-opacity" values="0.09;0.18;0.09" dur="4s" repeatCount="indefinite"/>
+    <circle cx="138" cy="76" r="56" fill="#9D4EDD" fill-opacity="0.14" stroke="#C77DFF" stroke-opacity="0.72" stroke-width="1.5">
+      <animate attributeName="fill-opacity" values="0.10;0.20;0.10" dur="4s" repeatCount="indefinite"/>
     </circle>
     <!-- Cercle Bas-Gauche : CONTRÔLE -->
-    <circle cx="100" cy="144" r="56" fill="#3B82F6" fill-opacity="0.11" stroke="#93C5FD" stroke-opacity="0.72" stroke-width="1.5">
-      <animate attributeName="fill-opacity" values="0.09;0.18;0.09" dur="4s" begin="0.8s" repeatCount="indefinite"/>
+    <circle cx="100" cy="144" r="56" fill="#3B82F6" fill-opacity="0.11" stroke="#60A5FA" stroke-opacity="0.68" stroke-width="1.5">
+      <animate attributeName="fill-opacity" values="0.08;0.17;0.08" dur="4s" begin="0.8s" repeatCount="indefinite"/>
     </circle>
     <!-- Cercle Bas-Droite : LIBERTÉ -->
-    <circle cx="176" cy="144" r="56" fill="#D4AF37" fill-opacity="0.11" stroke="#FDE68A" stroke-opacity="0.72" stroke-width="1.5">
-      <animate attributeName="fill-opacity" values="0.09;0.18;0.09" dur="4s" begin="1.6s" repeatCount="indefinite"/>
+    <circle cx="176" cy="144" r="56" fill="#D4AF37" fill-opacity="0.10" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="1.5">
+      <animate attributeName="fill-opacity" values="0.07;0.16;0.07" dur="4s" begin="1.6s" repeatCount="indefinite"/>
     </circle>
 
-    <text x="138" y="45" text-anchor="middle" fill="#E0AAFF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1">RESSENTI</text>
+    <text x="138" y="45" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1">RESSENTI</text>
     <text x="138" y="58" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="8.5">Écouter ses muscles</text>
 
     <text x="74" y="160" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8">CONTRÔLE</text>
     <text x="74" y="173" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="8.5">Geste précis &amp; sûr</text>
 
-    <text x="202" y="160" text-anchor="middle" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8">LIBERTÉ</text>
+    <text x="202" y="160" text-anchor="middle" fill="#EBD28C" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8">LIBERTÉ</text>
     <text x="202" y="173" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="8.5">Force &amp; mobilité</text>
 
     <!-- Pilule centrale PROPRIOCEPTION -->
