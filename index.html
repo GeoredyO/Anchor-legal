@@ -17,13 +17,13 @@
       --bg: #000000;
       --surface: #0c0914;
       --surface-2: #140f21;
-      --border: rgba(157, 78, 221, 0.28);
+      --abyss: #240b4c;
+      --shadow: #4c1d95;
       --accent: #9d4edd;
       --accent-soft: #c77dff;
-      --gold: #d4af37;
-      --emerald: #10b981;
-      --cobalt: #60a5fa;
-      --danger: #ef4444;
+      --lavender: #e9d8fd;
+      --border: rgba(157, 78, 221, 0.22);
+      --border-strong: rgba(199, 125, 255, 0.45);
       --text: #f3f1f8;
       --muted: #a6a0b8;
     }
@@ -112,9 +112,9 @@
       grid-template-columns: 1.15fr 0.85fr;
       gap: 28px;
       align-items: center;
-      background: radial-gradient(circle at 12% 18%, rgba(157, 78, 221, 0.16), transparent 52%),
-                  radial-gradient(circle at 88% 82%, rgba(212, 175, 55, 0.12), transparent 46%),
-                  var(--surface);
+      background: radial-gradient(circle at 14% 18%, rgba(76, 29, 149, 0.34), transparent 54%),
+                  radial-gradient(circle at 88% 82%, rgba(36, 11, 76, 0.46), transparent 50%),
+                  linear-gradient(180deg, #0b0614 0%, #000000 100%);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 34px 32px;
@@ -139,9 +139,9 @@
       gap: 8px;
       padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(157, 78, 221, 0.42);
-      background: rgba(157, 78, 221, 0.12);
-      color: var(--gold);
+      border: 1px solid rgba(157, 78, 221, 0.38);
+      background: rgba(36, 11, 76, 0.45);
+      color: var(--lavender);
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -152,8 +152,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
+      background: var(--accent-soft);
+      box-shadow: 0 0 10px var(--accent);
       animation: pulse 2s infinite ease-in-out;
     }
     .hero h1 {
@@ -192,17 +192,17 @@
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
-      background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%);
+      background: linear-gradient(135deg, #240b4c 0%, #4c1d95 42%, #9d4edd 100%);
       color: #ffffff;
-      border: 1px solid rgba(199, 125, 255, 0.55);
-      box-shadow: 0 8px 24px rgba(157, 78, 221, 0.32);
+      border: 1px solid rgba(199, 125, 255, 0.5);
+      box-shadow: 0 8px 24px rgba(76, 29, 149, 0.42);
     }
     .btn-ghost {
       background: rgba(255, 255, 255, 0.03);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-ghost:hover { border-color: var(--gold); }
+    .btn-ghost:hover { border-color: var(--accent-soft); }
 
     .venn-panel {
       background: #07050d;
@@ -227,7 +227,7 @@
       flex-wrap: wrap;
     }
     .section-kicker {
-      color: var(--gold);
+      color: var(--accent-soft);
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.16em;
@@ -252,7 +252,7 @@
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
     .def-card:hover {
-      border-color: rgba(212, 175, 55, 0.55);
+      border-color: var(--accent-soft);
       transform: translateY(-2px);
     }
     .def-tag {
@@ -269,8 +269,8 @@
 
     /* ================= GAIN DE TEMPS (JAUGE DENSITÉ) ================= */
     .density-card {
-      background: var(--surface);
-      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: linear-gradient(135deg, rgba(36, 11, 76, 0.55) 0%, rgba(12, 9, 20, 0.96) 65%);
+      border: 1px solid rgba(157, 78, 221, 0.3);
       border-radius: 18px;
       padding: 18px 20px;
       margin-bottom: 16px;
@@ -305,9 +305,9 @@
     .density-fill-anchor {
       width: 52%;
       height: 100%;
-      background: linear-gradient(90deg, #9d4edd 0%, #d4af37 100%);
+      background: linear-gradient(90deg, #240b4c 0%, #4c1d95 38%, #9d4edd 74%, #c77dff 100%);
       border-radius: 999px;
-      box-shadow: 0 0 14px rgba(157, 78, 221, 0.55);
+      box-shadow: 0 0 14px rgba(157, 78, 221, 0.45);
     }
 
     /* ================= INTERACTIVE PHONES (2 + 3) ================= */
@@ -346,23 +346,19 @@
       cursor: pointer;
       transition: all 0.16s ease;
     }
-    .choice-btn:hover { border-color: var(--gold); }
-    .choice-btn.active {
-      background: rgba(157, 78, 221, 0.22);
+    .choice-btn:hover { border-color: var(--accent-soft); }
+    .choice-btn.active,
+    .choice-btn--emerald.active {
+      background: linear-gradient(135deg, rgba(36, 11, 76, 0.85) 0%, rgba(76, 29, 149, 0.42) 100%);
       border-color: var(--accent-soft);
       box-shadow: 0 0 14px rgba(157, 78, 221, 0.24);
-    }
-    .choice-btn--emerald.active {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: var(--emerald);
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.2);
     }
     .choice-btn small {
       display: block;
       font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: var(--gold);
+      color: var(--accent-soft);
       margin-bottom: 2px;
     }
     .choice-btn strong {
@@ -378,19 +374,19 @@
     }
     .phone-frame {
       background: #0c0914;
-      border: 2px solid rgba(157, 78, 221, 0.44);
+      border: 1.5px solid rgba(157, 78, 221, 0.3);
       border-radius: 34px;
       padding: 10px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 32px rgba(157, 78, 221, 0.1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 32px rgba(76, 29, 149, 0.14);
       display: flex;
       flex-direction: column;
     }
     .phone-frame.featured {
-      border-color: rgba(212, 175, 55, 0.62);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 36px rgba(212, 175, 55, 0.12);
+      border-color: rgba(199, 125, 255, 0.58);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 36px rgba(157, 78, 221, 0.16);
     }
     .phone-frame.mobility {
-      border-color: rgba(16, 185, 129, 0.55);
+      border-color: rgba(157, 78, 221, 0.34);
     }
     .phone-screen {
       background: linear-gradient(180deg, #090611 0%, #000000 100%);
@@ -423,7 +419,7 @@
       font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.11em;
-      color: var(--gold);
+      color: var(--accent-soft);
       text-transform: uppercase;
     }
     .screen-title {
@@ -453,7 +449,7 @@
       justify-content: space-between;
       gap: 6px;
     }
-    .pole-detail strong { color: #fde68a; font-size: 0.82rem; display: block; }
+    .pole-detail strong { color: var(--lavender); font-size: 0.82rem; display: block; }
     .pole-exos { color: var(--text); font-weight: 600; font-size: 0.76rem; }
     .pole-role { color: var(--muted); font-size: 0.72rem; }
     .pole-pills {
@@ -472,9 +468,9 @@
       cursor: pointer;
     }
     .pole-chip.active {
-      border-color: var(--gold);
-      color: #fde68a;
-      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--accent-soft);
+      color: var(--lavender);
+      background: rgba(76, 29, 149, 0.42);
     }
 
     /* Screen 2 Player */
@@ -493,16 +489,16 @@
       margin-bottom: 4px;
     }
     .phase-pill {
-      color: var(--emerald);
+      color: var(--accent-soft);
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
     .tempo-readout {
       font-family: Consolas, monospace;
-      color: var(--gold);
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--lavender);
+      background: rgba(76, 29, 149, 0.38);
+      border: 1px solid rgba(157, 78, 221, 0.38);
       border-radius: 8px;
       padding: 2px 7px;
     }
@@ -512,16 +508,16 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      border: 1px solid rgba(212, 175, 55, 0.42);
+      border: 1px solid rgba(157, 78, 221, 0.38);
       background: var(--surface);
       border-radius: 14px;
       padding: 10px 11px;
       font-size: 0.8rem;
     }
     .apply-chip {
-      border: 1px solid var(--gold);
-      background: rgba(212, 175, 55, 0.16);
-      color: #fde68a;
+      border: 1px solid var(--accent-soft);
+      background: rgba(76, 29, 149, 0.42);
+      color: var(--lavender);
       border-radius: 999px;
       padding: 5px 10px;
       font-size: 0.73rem;
@@ -554,8 +550,8 @@
     /* Screen 3 Flow Mobilité Active */
     .mob-stage {
       position: relative;
-      background: radial-gradient(circle at 50% 52%, rgba(16, 185, 129, 0.22), rgba(157, 78, 221, 0.1) 55%, #0c0914 100%);
-      border: 1px solid rgba(16, 185, 129, 0.38);
+      background: radial-gradient(circle at 50% 52%, rgba(76, 29, 149, 0.32), rgba(36, 11, 76, 0.24) 55%, #0c0914 100%);
+      border: 1px solid rgba(157, 78, 221, 0.3);
       border-radius: 16px;
       padding: 10px;
       text-align: center;
@@ -576,19 +572,19 @@
       cursor: pointer;
     }
     .mob-zone-btn.active {
-      border-color: var(--emerald);
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--accent-soft);
+      color: var(--lavender);
+      background: rgba(76, 29, 149, 0.42);
     }
     .mob-note {
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(157, 78, 221, 0.32);
+      background: rgba(36, 11, 76, 0.38);
       border-radius: 12px;
       padding: 9px 11px;
       font-size: 0.74rem;
       color: var(--muted);
     }
-    .mob-note strong { color: #6ee7b7; display: block; font-size: 0.76rem; margin-bottom: 2px; }
+    .mob-note strong { color: var(--lavender); display: block; font-size: 0.76rem; margin-bottom: 2px; }
 
     .dock-mini {
       margin-top: auto;
@@ -608,8 +604,8 @@
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 20px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), rgba(12, 9, 20, 0.96) 58%);
-      border: 1px solid rgba(16, 185, 129, 0.42);
+      background: linear-gradient(135deg, rgba(36, 11, 76, 0.72) 0%, rgba(76, 29, 149, 0.26) 50%, #0c0914 100%);
+      border: 1px solid rgba(157, 78, 221, 0.36);
       border-radius: 22px;
       padding: 26px 26px;
       align-items: center;
@@ -618,8 +614,8 @@
       display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
+      border: 1px solid rgba(157, 78, 221, 0.38);
+      color: var(--accent-soft);
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -640,13 +636,13 @@
     }
     .vault-spec-item {
       background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      border: 1px solid rgba(157, 78, 221, 0.24);
       border-radius: 13px;
       padding: 11px 14px;
       font-size: 0.84rem;
     }
     .vault-spec-item strong {
-      color: #fde68a;
+      color: var(--lavender);
       display: block;
       font-size: 0.8rem;
       margin-bottom: 2px;
@@ -670,12 +666,12 @@
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
     .legal-card:hover {
-      border-color: var(--gold);
+      border-color: var(--accent-soft);
       transform: translateY(-2px);
     }
     .legal-card strong {
       display: block;
-      color: var(--gold);
+      color: var(--accent-soft);
       font-size: 0.78rem;
       letter-spacing: 0.1em;
       margin-bottom: 6px;
@@ -734,8 +730,8 @@
       border: 1px solid rgba(255, 255, 255, 0.06);
     }
     .ladder-step.peak {
-      border-color: rgba(212, 175, 55, 0.45);
-      background: rgba(212, 175, 55, 0.06);
+      border-color: rgba(199, 125, 255, 0.55);
+      background: linear-gradient(135deg, rgba(36, 11, 76, 0.72) 0%, rgba(76, 29, 149, 0.3) 100%);
     }
     .ladder-badge {
       font-size: 0.7rem;
@@ -750,9 +746,9 @@
       white-space: nowrap;
     }
     .ladder-step.peak .ladder-badge {
-      color: #fde68a;
-      border-color: rgba(212, 175, 55, 0.55);
-      background: rgba(212, 175, 55, 0.12);
+      color: #ffffff;
+      border-color: rgba(199, 125, 255, 0.65);
+      background: rgba(157, 78, 221, 0.32);
     }
     .ladder-step strong {
       display: block;
@@ -837,23 +833,23 @@
       <!-- Vrai Diagramme de Venn Proprioception (Step 00) -->
       <div class="venn-panel">
         <svg viewBox="0 0 320 245" width="100%" role="img" aria-label="Diagramme de Venn : Ressenti, Contrôle et Liberté convergent vers la Proprioception">
-          <circle cx="160" cy="82" r="62" fill="#C77DFF" fill-opacity="0.11" stroke="#E0AAFF" stroke-opacity="0.78" stroke-width="1.6">
-            <animate attributeName="fill-opacity" values="0.08;0.18;0.08" dur="4.2s" repeatCount="indefinite"/>
+          <circle cx="160" cy="82" r="62" fill="#9D4EDD" fill-opacity="0.16" stroke="#C77DFF" stroke-opacity="0.72" stroke-width="1.6">
+            <animate attributeName="fill-opacity" values="0.12;0.24;0.12" dur="4.2s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="116" cy="156" r="62" fill="#3B82F6" fill-opacity="0.11" stroke="#93C5FD" stroke-opacity="0.78" stroke-width="1.6">
-            <animate attributeName="fill-opacity" values="0.08;0.18;0.08" dur="4.2s" begin="0.9s" repeatCount="indefinite"/>
+          <circle cx="116" cy="156" r="62" fill="#4C1D95" fill-opacity="0.22" stroke="#9D4EDD" stroke-opacity="0.68" stroke-width="1.6">
+            <animate attributeName="fill-opacity" values="0.16;0.28;0.16" dur="4.2s" begin="0.9s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="204" cy="156" r="62" fill="#D4AF37" fill-opacity="0.11" stroke="#FDE68A" stroke-opacity="0.78" stroke-width="1.6">
-            <animate attributeName="fill-opacity" values="0.08;0.18;0.08" dur="4.2s" begin="1.8s" repeatCount="indefinite"/>
+          <circle cx="204" cy="156" r="62" fill="#240B4C" fill-opacity="0.34" stroke="#C77DFF" stroke-opacity="0.62" stroke-width="1.6">
+            <animate attributeName="fill-opacity" values="0.24;0.38;0.24" dur="4.2s" begin="1.8s" repeatCount="indefinite"/>
           </circle>
 
-          <text x="160" y="48" text-anchor="middle" fill="#E0AAFF" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.2">RESSENTI</text>
+          <text x="160" y="48" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.2">RESSENTI</text>
           <text x="160" y="63" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Écouter ses muscles</text>
 
-          <text x="86" y="172" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">CONTRÔLE</text>
+          <text x="86" y="172" text-anchor="middle" fill="#C77DFF" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">CONTRÔLE</text>
           <text x="86" y="187" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Geste précis &amp; sûr</text>
 
-          <text x="234" y="172" text-anchor="middle" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">LIBERTÉ</text>
+          <text x="234" y="172" text-anchor="middle" fill="#E9D8FD" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">LIBERTÉ</text>
           <text x="234" y="187" text-anchor="middle" fill="#D8D2E8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Force &amp; mobilité fluide</text>
 
           <rect x="88" y="114" width="144" height="28" rx="14" fill="#120826" stroke="#C77DFF" stroke-width="1.4"/>
@@ -882,8 +878,8 @@
         </div>
         <div class="density-row">
           <div class="density-label">
-            <span style="color:#fde68a;">FORMAT ANCHOR (Full Body : tout le corps en synergie, chaque zone respire à son tour)</span>
-            <span style="color:#6ee7b7;">Durée libre 30 à 75 min · jusqu'à 2× plus condensé</span>
+            <span style="color:var(--lavender);">FORMAT ANCHOR (Full Body : tout le corps en synergie, chaque zone respire à son tour)</span>
+            <span style="color:var(--accent-soft);">Durée libre 30 à 75 min · jusqu'à 2× plus condensé</span>
           </div>
           <div class="density-track"><div class="density-fill-anchor"></div></div>
         </div>
@@ -891,35 +887,35 @@
 
       <div class="defs-grid" style="margin-bottom:16px;">
         <article class="def-card">
-          <span class="def-tag" style="color:var(--gold);">01 · Full Body · Corps en synergie</span>
+          <span class="def-tag">01 · Full Body · Corps en synergie</span>
           <h3>Tout le corps, sans vous épuiser</h3>
           <p>Anchor entraîne votre corps comme un tout en synergie (Full Body)&nbsp;: chaque muscle récupère tranquillement pendant qu'une autre zone travaille. Des séances condensées, respectueuses de votre souffle, sur la durée de votre choix (30 à 75&nbsp;min).</p>
         </article>
         <article class="def-card">
-          <span class="def-tag" style="color:var(--accent-soft);">02 · Zéro charge mentale</span>
+          <span class="def-tag">02 · Zéro charge mentale</span>
           <h3>Vous ouvrez, vous êtes guidé</h3>
           <p>Après 2 minutes de mise en place lors de votre première ouverture (repères, rythme, zones sensibles), vous n'avez plus rien à planifier — à chaque séance, tout s'adapte ensuite automatiquement à votre temps disponible, votre lieu (salle, machines ou maison) et votre forme du jour.</p>
         </article>
         <article class="def-card">
-          <span class="def-tag" style="color:var(--emerald);">03 · Simple dès le 1ᵉʳ jour</span>
+          <span class="def-tag">03 · Simple dès le 1ᵉʳ jour</span>
           <h3>Accessible sans jargon</h3>
           <p>Voix claire par-dessus votre musique, animation lisible avant chaque série et ressenti en un tap&nbsp;: débutant ou confirmé, vous savez toujours quoi faire.</p>
         </article>
       </div>
 
       <div class="defs-grid">
-        <article class="def-card" style="border-color:rgba(16,185,129,0.38);">
-          <span class="def-tag" style="color:#6ee7b7;">04 · Adapté à vos zones sensibles</span>
+        <article class="def-card">
+          <span class="def-tag">04 · Adapté à vos zones sensibles</span>
           <h3>Vos articulations passent avant tout</h3>
           <p>Genou, épaule ou bas du dos fragile&nbsp;? Les mouvements trop contraignants sont écartés automatiquement, et vous pouvez remplacer n'importe quel exercice en un geste pendant la séance.</p>
         </article>
-        <article class="def-card" style="border-color:rgba(212,175,55,0.38);">
-          <span class="def-tag" style="color:var(--gold);">05 · Progresser sans lassitude</span>
+        <article class="def-card">
+          <span class="def-tag">05 · Progresser sans lassitude</span>
           <h3>Assez stable pour progresser, assez varié pour aimer</h3>
           <p>Vos séances évoluent par cycles avec des suggestions de poids basées sur votre ressenti réel — assez de continuité pour progresser, assez de variété pour ne jamais vivre le sport comme une corvée.</p>
         </article>
-        <article class="def-card" style="border-color:rgba(16,185,129,0.45);">
-          <span class="def-tag" style="color:#6ee7b7;">06 · Un Flow Mobilité pour les jours de repos</span>
+        <article class="def-card">
+          <span class="def-tag">06 · Un Flow Mobilité pour les jours de repos</span>
           <h3>Délier vos articulations sans forcer</h3>
           <p>Une routine guidée de 3 à 15&nbsp;min à lancer dès qu'une zone paraît raide&nbsp;; des variantes douces s'activent automatiquement selon votre niveau et vos sensibilités pour délier vos articulations sans forcer.</p>
         </article>
@@ -936,18 +932,18 @@
       </div>
 
       <div class="defs-grid" style="margin-bottom:28px;">
-        <article class="def-card" style="border-color:rgba(199,125,255,0.4);">
+        <article class="def-card">
           <span class="def-tag">1ʳᵉ Dimension · Avant / Arrière (plan sagittal)</span>
           <h3>Avancer, Fléchir, Pousser &amp; Tirer</h3>
           <p>Se baisser, pousser devant soi, tirer vers soi et avancer dans l'axe naturel du corps (ex.&nbsp;: <em>Goblet Squat, Soulevé Roumain, Tractions Anneaux, Pompes</em>).</p>
         </article>
-        <article class="def-card" style="border-color:rgba(96,165,250,0.4);">
-          <span class="def-tag" style="color:var(--cobalt);">2ᵉ Dimension · Gauche / Droite (plan frontal)</span>
+        <article class="def-card">
+          <span class="def-tag">2ᵉ Dimension · Gauche / Droite (plan frontal)</span>
           <h3>Équilibre sur les Côtés &amp; sur un Pied</h3>
           <p>Rester solide sur un appui, garder le bassin et le genou bien alignés dans les mouvements latéraux (ex.&nbsp;: <em>Fente Bulgare, Gainage Latéral, Marche Chargée</em>).</p>
         </article>
-        <article class="def-card" style="border-color:rgba(212,175,55,0.4);">
-          <span class="def-tag" style="color:var(--gold);">3ᵉ Dimension · Rotation / Anti-rotation (plan transverse)</span>
+        <article class="def-card">
+          <span class="def-tag">3ᵉ Dimension · Rotation / Anti-rotation (plan transverse)</span>
           <h3>Tourner &amp; Rester Stable</h3>
           <p>Tourner le buste avec aisance ou empêcher le dos de vriller quand une force vous tire sur le côté (ex.&nbsp;: <em>Pallof Press, Bird-Dog, Ouverture Thoracique</em>).</p>
         </article>
@@ -968,12 +964,12 @@
           <p>La capacité de votre cerveau à percevoir en temps réel la position, le mouvement et la tension de chaque articulation dans les trois dimensions de l'espace — sans avoir besoin de la regarder. C'est elle qui orchestre la précision et la stabilité de vos gestes.</p>
         </article>
         <article class="def-card">
-          <span class="def-tag" style="color:#6ee7b7;">Étape 2 · Éveiller sans fatigue</span>
+          <span class="def-tag">Étape 2 · Éveiller sans fatigue</span>
           <h3>La Mobilisation Articulaire</h3>
           <p>Premier temps de la mobilité, la mobilisation articulaire met vos articulations en mouvement contrôlé pour éveiller leurs capteurs et ouvrir vos amplitudes sans fatigue nerveuse, avant que vos séances n'y construisent la force.</p>
         </article>
         <article class="def-card">
-          <span class="def-tag" style="color:var(--gold);">Étape 3 · Ancrer la force</span>
+          <span class="def-tag">Étape 3 · Ancrer la force</span>
           <h3>La Mobilité</h3>
           <p>La mobilité est l'amplitude dans laquelle vous possédez de la force et du contrôle. Lorsqu'une articulation manque de repères, le cerveau la verrouille par réflexe de protection : affiner votre proprioception rassure le système nerveux, lève ces freins et permet d'ancrer une mobilité durable sous tension maîtrisée.</p>
         </article>
@@ -1095,12 +1091,12 @@
 
             <div class="choice-list">
               <button class="choice-btn" type="button" data-goal="silhouette">
-                <small style="color:#6ee7b7;">AFFÛTAGE · DÉPENSE ACTIVE</small>
+                <small>AFFÛTAGE · DÉPENSE ACTIVE</small>
                 <strong>Affiner sa Silhouette</strong>
                 <span>Rythme soutenu pour tonifier tout le corps.</span>
               </button>
               <button class="choice-btn" type="button" data-goal="spine">
-                <small style="color:#93c5fd;">DÉCOMPRESSION · DOS PROTÉGÉ</small>
+                <small>DÉCOMPRESSION · DOS PROTÉGÉ</small>
                 <strong>Préserver le Dos &amp; la Posture</strong>
                 <span>Renforce la sangle profonde en protégeant le dos.</span>
               </button>
@@ -1110,7 +1106,7 @@
                 <span>Mouvements fluides pour bouger sans raideur.</span>
               </button>
               <button class="choice-btn active" type="button" data-goal="hypertrophy">
-                <small style="color:#c77dff;">MUSCLE DENSE · TENSION CONTRÔLÉE</small>
+                <small>MUSCLE DENSE · TENSION CONTRÔLÉE</small>
                 <strong>Hypertrophie Proprioceptive</strong>
                 <span>Construire du muscle solide grâce à un geste précis.</span>
               </button>
@@ -1131,12 +1127,12 @@
 
             <div class="choice-list">
               <button class="choice-btn choice-btn--emerald active" type="button" data-level="beginner">
-                <small style="color:#6ee7b7;">GUIDAGE RENFORCÉ · BASES SÛRES</small>
+                <small>GUIDAGE RENFORCÉ · BASES SÛRES</small>
                 <strong>Initiation &amp; Reprise</strong>
                 <span>Débutant ou reprise après une pause : consignes très simples et zéro jargon.</span>
               </button>
               <button class="choice-btn choice-btn--emerald" type="button" data-level="intermediate">
-                <small style="color:#c77dff;">ENCHAÎNEMENTS RYTHMÉS · PROGRESSION</small>
+                <small>ENCHAÎNEMENTS RYTHMÉS · PROGRESSION</small>
                 <strong>Pratiquant Régulier</strong>
                 <span>Séances fluides avec montée en charge progressive et variété équilibrée.</span>
               </button>
@@ -1156,7 +1152,7 @@
       </div>
 
       <div class="density-card" style="max-width:780px;margin:0 auto 28px;border-color:rgba(157,78,221,0.38);">
-        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);">En option · Transfert sportif &amp; Mouvements clés</div>
+        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-soft);">En option · Transfert sportif &amp; Mouvements clés</div>
         <p style="color:var(--muted);font-size:0.9rem;margin:0;">Vous pratiquez un sport (ou vous vous en inspirez&nbsp;: course, raquette, escalade, natation, combat…) ou vous rêvez de débloquer un mouvement clé (première traction, squat sur une jambe, dips…)&nbsp;? Choisissez jusqu'à 2 sports ou 2 mouvements clés&nbsp;: Anchor intègre automatiquement les étapes progressives dans vos séances.</p>
       </div>
 
@@ -1184,34 +1180,34 @@
                     <line x1="0" y1="0" x2="-54" y2="-30"/>
                   </g>
                   <g class="pole-node" data-pole="foundation">
-                    <circle r="13" fill="#9d4edd" fill-opacity="0.38" stroke="#d4af37" stroke-width="1.8">
+                    <circle r="13" fill="#9d4edd" fill-opacity="0.38" stroke="#c77dff" stroke-width="1.8">
                       <animate attributeName="r" values="11.5;14;11.5" dur="3s" repeatCount="indefinite"/>
                     </circle>
                     <circle cx="0" cy="0" r="2.6" fill="#ffffff"/>
                   </g>
                   <g class="pole-node" data-pole="squat">
-                    <circle cx="0" cy="-60" r="10.5" fill="#10b981" fill-opacity="0.28" stroke="#10b981" stroke-width="1.5"/>
-                    <circle cx="0" cy="-60" r="2.6" fill="#6ee7b7"/>
+                    <circle cx="0" cy="-60" r="10.5" fill="#4c1d95" fill-opacity="0.52" stroke="#9d4edd" stroke-width="1.5"/>
+                    <circle cx="0" cy="-60" r="2.6" fill="#e9d8fd"/>
                   </g>
                   <g class="pole-node" data-pole="hinge">
-                    <circle cx="54" cy="-30" r="9.5" fill="#d4af37" fill-opacity="0.25" stroke="#d4af37" stroke-width="1.5"/>
-                    <circle cx="54" cy="-30" r="2.6" fill="#fde68a"/>
+                    <circle cx="54" cy="-30" r="9.5" fill="#240b4c" fill-opacity="0.72" stroke="#c77dff" stroke-width="1.5"/>
+                    <circle cx="54" cy="-30" r="2.6" fill="#c77dff"/>
                   </g>
                   <g class="pole-node" data-pole="pull">
-                    <circle cx="54" cy="30" r="9.5" fill="#3b82f6" fill-opacity="0.25" stroke="#60a5fa" stroke-width="1.5"/>
-                    <circle cx="54" cy="30" r="2.6" fill="#93c5fd"/>
+                    <circle cx="54" cy="30" r="9.5" fill="#4c1d95" fill-opacity="0.52" stroke="#9d4edd" stroke-width="1.5"/>
+                    <circle cx="54" cy="30" r="2.6" fill="#e9d8fd"/>
                   </g>
                   <g class="pole-node" data-pole="push">
                     <circle cx="0" cy="60" r="10" fill="#9d4edd" fill-opacity="0.28" stroke="#c77dff" stroke-width="1.5"/>
                     <circle cx="0" cy="60" r="2.6" fill="#e9d8fd"/>
                   </g>
                   <g class="pole-node" data-pole="arms">
-                    <circle cx="-54" cy="30" r="9" fill="#d4af37" fill-opacity="0.24" stroke="#d4af37" stroke-width="1.5"/>
-                    <circle cx="-54" cy="30" r="2.6" fill="#fde68a"/>
+                    <circle cx="-54" cy="30" r="9" fill="#240b4c" fill-opacity="0.72" stroke="#c77dff" stroke-width="1.5"/>
+                    <circle cx="-54" cy="30" r="2.6" fill="#c77dff"/>
                   </g>
                   <g class="pole-node" data-pole="velocity">
-                    <circle cx="-54" cy="-30" r="9" fill="#10b981" fill-opacity="0.24" stroke="#10b981" stroke-width="1.5"/>
-                    <circle cx="-54" cy="-30" r="2.6" fill="#6ee7b7"/>
+                    <circle cx="-54" cy="-30" r="9" fill="#4c1d95" fill-opacity="0.52" stroke="#9d4edd" stroke-width="1.5"/>
+                    <circle cx="-54" cy="-30" r="2.6" fill="#e9d8fd"/>
                   </g>
                 </g>
               </svg>
@@ -1261,7 +1257,7 @@
                       values="M112 34 L108 72 L130 96 L112 120; M98 58 L82 94 L128 94 L112 120; M112 34 L108 72 L130 96 L112 120"
                       dur="4s" repeatCount="indefinite"/>
                   </path>
-                  <path stroke="#d4af37" stroke-width="3.2">
+                  <path stroke="#c77dff" stroke-width="3.2">
                     <animate attributeName="d"
                       values="M110 44 L128 53 L133 45; M96 68 L118 75 L122 65; M110 44 L128 53 L133 45"
                       dur="4s" repeatCount="indefinite"/>
@@ -1270,7 +1266,7 @@
                     <animate attributeName="cx" values="114;102;114" dur="4s" repeatCount="indefinite"/>
                     <animate attributeName="cy" values="20;44;20" dur="4s" repeatCount="indefinite"/>
                   </circle>
-                  <circle r="4" fill="#10b981">
+                  <circle r="4" fill="#e9d8fd">
                     <animate attributeName="cx" values="108;82;108" dur="4s" repeatCount="indefinite"/>
                     <animate attributeName="cy" values="72;94;72" dur="4s" repeatCount="indefinite"/>
                   </circle>
@@ -1282,12 +1278,12 @@
               <div>
                 <span style="color:var(--muted);font-size:0.74rem;">Charge série :</span>
                 <strong id="currentLoad" style="font-size:0.95rem;">44 kg</strong>
-                <div id="loadReason" style="font-size:0.7rem;color:#fde68a;">Palier haltères : 2 kg</div>
+                <div id="loadReason" style="font-size:0.7rem;color:var(--accent-soft);">Palier haltères : 2 kg</div>
               </div>
               <button class="apply-chip" id="applyLoadBtn" type="button">➔ Appliquer 46 kg</button>
             </div>
 
-            <div style="font-size:0.68rem;color:var(--gold);font-weight:700;letter-spacing:0.08em;">RESSENTI DE LA SÉRIE (1-TAP)</div>
+            <div style="font-size:0.68rem;color:var(--accent-soft);font-weight:700;letter-spacing:0.08em;">RESSENTI DE LA SÉRIE (1-TAP)</div>
             <div class="rpe-grid">
               <button class="rpe-btn" type="button" data-rpe="6">Facile</button>
               <button class="rpe-btn active" type="button" data-rpe="8">Juste bien</button>
@@ -1301,44 +1297,44 @@
         <div class="phone-frame mobility">
           <div class="phone-screen">
             <div class="notch"></div>
-            <div class="screen-kicker" style="color:#6ee7b7;">Sas Mobilité · Jours off &amp; au besoin (3–15 min)</div>
+            <div class="screen-kicker">Sas Mobilité · Jours off &amp; au besoin (3–15 min)</div>
             <div class="screen-title" id="mobTitle">World's Greatest Stretch</div>
 
             <div class="mob-stage">
-              <div style="font-size:0.68rem;font-weight:700;color:#6ee7b7;margin-bottom:4px;" id="mobBreath">RESPIRATION 4 · 2 · 6 · AMPLE &amp; FLUIDE</div>
+              <div style="font-size:0.68rem;font-weight:700;color:var(--lavender);margin-bottom:4px;" id="mobBreath">RESPIRATION 4 · 2 · 6 · AMPLE &amp; FLUIDE</div>
               <svg viewBox="0 0 220 140" width="100%" height="132" aria-label="Flow Mobilité Active">
-                <circle cx="110" cy="70" r="52" fill="#10b981" fill-opacity="0.14">
+                <circle cx="110" cy="70" r="52" fill="#4c1d95" fill-opacity="0.24">
                   <animate attributeName="r" values="36;56;36" dur="6s" repeatCount="indefinite"/>
                 </circle>
-                <circle cx="110" cy="70" r="46" fill="none" stroke="#10b981" stroke-opacity="0.4" stroke-dasharray="4 4">
+                <circle cx="110" cy="70" r="46" fill="none" stroke="#9d4edd" stroke-opacity="0.45" stroke-dasharray="4 4">
                   <animate attributeName="r" values="34;52;34" dur="6s" repeatCount="indefinite"/>
                 </circle>
-                <line x1="28" y1="120" x2="192" y2="120" stroke="#10b981" stroke-opacity="0.38" stroke-width="1.5"/>
+                <line x1="28" y1="120" x2="192" y2="120" stroke="#9d4edd" stroke-opacity="0.38" stroke-width="1.5"/>
                 <g stroke-linecap="round" stroke-linejoin="round" fill="none">
                   <!-- Jambe arrière tendue + jambe avant fléchie (fente propre à 2 jambes) -->
                   <path d="M54 118 L78 102 L102 86 L132 84 L132 118" stroke="#a6a0b8" stroke-width="3.6"/>
                   <!-- Buste incliné -->
                   <path d="M102 86 L132 68" stroke="#f3f1f8" stroke-width="4.2"/>
                   <!-- Bras d'appui posé au sol près du pied avant -->
-                  <path d="M132 68 L122 118" stroke="#d4af37" stroke-width="3.0"/>
-                  <circle cx="122" cy="118" r="2.8" fill="#d4af37"/>
+                  <path d="M132 68 L122 118" stroke="#c77dff" stroke-width="3.0"/>
+                  <circle cx="122" cy="118" r="2.8" fill="#c77dff"/>
                   <!-- Bras libre qui descend puis ouvre le thorax vers le ciel -->
                   <path stroke="#f3f1f8" stroke-width="3.4">
                     <animate attributeName="d"
                       values="M132 68 L138 94 L136 108; M132 68 L134 42 L130 18; M132 68 L138 94 L136 108"
                       dur="6s" repeatCount="indefinite"/>
                   </path>
-                  <circle r="3.2" fill="#6ee7b7">
+                  <circle r="3.2" fill="#e9d8fd">
                     <animate attributeName="cx" values="136;130;136" dur="6s" repeatCount="indefinite"/>
                     <animate attributeName="cy" values="108;18;108" dur="6s" repeatCount="indefinite"/>
                   </circle>
                   <!-- Tête -->
-                  <circle cx="144" cy="58" r="7.5" fill="#0c0914" stroke="#6ee7b7" stroke-width="2.4"/>
+                  <circle cx="144" cy="58" r="7.5" fill="#0c0914" stroke="#9d4edd" stroke-width="2.4"/>
                 </g>
               </svg>
             </div>
 
-            <div style="font-size:0.68rem;color:var(--gold);font-weight:700;letter-spacing:0.08em;">5 ZONES CIBLÉES · DOUX / STANDARD</div>
+            <div style="font-size:0.68rem;color:var(--accent-soft);font-weight:700;letter-spacing:0.08em;">5 ZONES CIBLÉES · DOUX / STANDARD</div>
             <div class="mob-zones">
               <button class="mob-zone-btn active" type="button" data-mob="full">Complet</button>
               <button class="mob-zone-btn" type="button" data-mob="hips">Hanches</button>
@@ -1353,7 +1349,7 @@
             </div>
 
             <div class="dock-mini">
-              <span>Motricité</span><span class="on" style="color:#6ee7b7;">Mobilité</span><span>Coffre</span>
+              <span>Motricité</span><span class="on">Mobilité</span><span>Coffre</span>
             </div>
           </div>
         </div>
@@ -1377,12 +1373,12 @@
           <p><strong>Uwe Proske &amp; Simon C. Gandevia</strong> (<em>Physiological Reviews</em>, 2012) — Montre comment les capteurs musculaires et articulaires informent le cerveau en temps réel sur la position, la tension et l'effort de chaque geste.</p>
         </article>
         <article class="def-card">
-          <span class="def-tag" style="color:#6ee7b7;">02 · Mobilité &amp; Maîtrise</span>
+          <span class="def-tag">02 · Mobilité &amp; Maîtrise</span>
           <h3>Movement &amp; Supple Leopard</h3>
           <p><strong>Gray Cook</strong> (<em>Movement</em>, 2010) &amp; <strong>Kelly Starrett</strong> (<em>Becoming a Supple Leopard</em>, 2013) — «&nbsp;D'abord bien bouger, ensuite bouger souvent&nbsp;»&nbsp;: délier et contrôler ses amplitudes avant d'ajouter de la charge.</p>
         </article>
         <article class="def-card">
-          <span class="def-tag" style="color:var(--gold);">03 · Dos Protégé &amp; Efficacité</span>
+          <span class="def-tag">03 · Dos Protégé &amp; Efficacité</span>
           <h3>Low Back Disorders &amp; No Time to Lift</h3>
           <p><strong>Pr Stuart McGill</strong> (2015) &amp; <strong>V. M. Iversen et al.</strong> (<em>Sports Medicine</em>, 2021) — Protéger la colonne par un gainage propre et condenser les séances en alternant des groupes musculaires complémentaires.</p>
         </article>
@@ -1624,17 +1620,17 @@
       var goals = {
         silhouette: {
           badge: 'AFFÛTAGE · DÉPENSE ACTIVE · RYTHME SOUTENU',
-          color: '#10b981',
+          color: '#c77dff',
           effect: 'Séances dynamiques et fluides pour affiner la silhouette tout en gardant des gestes propres.'
         },
         spine: {
           badge: 'DÉCOMPRESSION · DOS PROTÉGÉ · POSTURE CALME',
-          color: '#60a5fa',
+          color: '#9d4edd',
           effect: 'Priorité aux appuis stables, au gainage profond et au relâchement des tensions du quotidien.'
         },
         joints: {
           badge: 'ZÉRO FROTTEMENT · MOBILITÉ & LONGÉVITÉ',
-          color: '#d4af37',
+          color: '#e9d8fd',
           effect: 'Travail doux et contrôlé sur toute l\'amplitude pour garder des articulations libres durablement.'
         },
         hypertrophy: {
