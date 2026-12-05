@@ -1806,7 +1806,7 @@
 
         <div class="hero-badge"><span class="pulse-dot"></span> Application mobile iOS &amp; Android · À télécharger en bêta</div>
         <h1>Réveillez votre 6ᵉ sens&nbsp;:<br /><span>la proprioception.</span></h1>
-        <p class="hero-lead">Guidé à la voix, adapté à votre corps et à vos zones sensibles — pour construire une force durable et fluide, à votre rythme, sans charge mentale.</p>
+        <p class="hero-lead">Tempo guidé à la voix, séances adaptées à votre corps et à vos zones sensibles — pour construire une force durable et fluide, à votre rythme, sans charge mentale.</p>
         <p class="hero-sub">Là où les exercices classiques restent figés sur un seul axe, Anchor explore les trois dimensions de votre corps pour construire force, mobilité et maîtrise dans l'espace.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" data-beta-cta href="mailto:support.anchor@etik.com?subject=Acc%C3%A8s%20B%C3%AAta%20ANCHOR&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20rejoindre%20la%20b%C3%AAta%20priv%C3%A9e%20ANCHOR.%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20iOS%20%2F%20Android">Rejoindre la bêta</a>
@@ -2112,12 +2112,19 @@
               <span class="transfer-count" id="sportCount">1/2</span>
             </div>
             <div class="transfer-chips">
-              <button class="transfer-chip" type="button" data-transfer-sport="Course" aria-pressed="false">Course</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Raquette" aria-pressed="false">Raquette</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Posture &amp; Anti-raideur" aria-pressed="false">Posture &amp; Anti-raideur</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Pilates / De Gasquet" aria-pressed="false">Pilates / De Gasquet</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Running / Trail" aria-pressed="false">Running / Trail</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Football / Rugby" aria-pressed="false">Football / Rugby</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Basket / Volley" aria-pressed="false">Basket / Volley</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Cyclisme / VTT" aria-pressed="false">Cyclisme / VTT</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Tennis / Padel / Golf" aria-pressed="false">Tennis / Padel / Golf</button>
               <button class="transfer-chip is-active" type="button" data-transfer-sport="Escalade" aria-pressed="true">Escalade</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Pole Dance &amp; Danse" aria-pressed="false">Pole Dance &amp; Danse</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Sports de Combat" aria-pressed="false">Sports de Combat</button>
               <button class="transfer-chip" type="button" data-transfer-sport="Natation" aria-pressed="false">Natation</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Combat" aria-pressed="false">Combat</button>
-              <button class="transfer-chip" type="button" data-transfer-sport="Cyclisme" aria-pressed="false">Cyclisme</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Ski / Board / Surf" aria-pressed="false">Ski / Board / Surf</button>
+              <button class="transfer-chip" type="button" data-transfer-sport="Équitation" aria-pressed="false">Équitation</button>
             </div>
           </div>
 
@@ -2800,12 +2807,19 @@
       var transferImpactEl = document.getElementById('transferImpact');
 
       var sportFocus = {
-        'Course': 'stabilité hanche-genou-cheville et propulsion unilatérale',
-        'Raquette': 'changements d\'appui rapides, rotation thoracique et épaule solide',
-        'Escalade': 'force de traction, fixation des omoplates et gainage anti-rotation',
-        'Natation': 'ouverture d\'épaule, extension dorsale et gainage long',
-        'Combat': 'ancrage au sol, transfert de rotation et explosivité maîtrisée',
-        'Cyclisme': 'équilibre bassin-lombaires et ouverture des fléchisseurs de hanches'
+        'Posture & Anti-raideur': 'décompression du dos et ouverture des hanches',
+        'Pilates / De Gasquet': 'auto-grandissement, respiration et centre profond',
+        'Running / Trail': 'stabilité sur un pied, bassin et chaîne postérieure',
+        'Football / Rugby': 'appuis explosifs, freinage et protection des ischios',
+        'Basket / Volley': 'réceptions de sauts, chevilles et détente verticale',
+        'Cyclisme / VTT': 'ouverture des hanches, dos et endurance posturale',
+        'Tennis / Padel / Golf': 'anti-rotation, épaule solide et appuis croisés',
+        'Escalade': 'force de traction, verrouillage des omoplates et antagonistes',
+        'Pole Dance & Danse': 'force en grande amplitude, tirage et fluidité',
+        'Sports de Combat': 'ancrage au sol, transfert de hanche et protection des épaules',
+        'Natation': 'mobilité des épaules, gainage long et glisse dorsale',
+        'Ski / Board / Surf': 'freinage des genoux, équilibre et chevilles',
+        'Équitation': 'indépendance du bassin, adducteurs et axe vertical'
       };
       var skillFocus = {
         'Première traction': 'progression des tirages et verrouillage scapulaire',
